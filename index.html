@@ -91,6 +91,7 @@
 
 <script>
 (function(){var d=document,k="lang",s;try{s=localStorage.getItem(k)}catch(e){}
+document.documentElement.classList.add("js");
 var zh=s?s==="zh":/^zh/i.test(navigator.language||"");
 if(zh)d.getElementById("l-zh").checked=true;
 d.documentElement.lang=zh?"zh-CN":"en";
@@ -136,8 +137,8 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
     </ul>
     <dl class="stats">
       <div><dt><span class="en">Undergrad rank</span><span class="zh" lang="zh-CN">本科专业排名</span></dt><dd>1/74</dd></div>
-      <div><dt><span class="en">GPA</span><span class="zh" lang="zh-CN">学分绩点</span></dt><dd>4.10<small>/5.0</small></dd></div>
-      <div><dt><span class="en">Benchmark tasks</span><span class="zh" lang="zh-CN">评测任务</span></dt><dd>4017</dd></div>
+      <div><dt><span class="en">GPA</span><span class="zh" lang="zh-CN">学分绩点</span></dt><dd><span data-count="4.10" data-dec="2">4.10</span><small>/5.0</small></dd></div>
+      <div><dt><span class="en">Benchmark tasks</span><span class="zh" lang="zh-CN">评测任务</span></dt><dd data-count="4017">4017</dd></div>
       <div><dt><span class="en">Queue, min</span><span class="zh" lang="zh-CN">排队时间（分钟）</span></dt><dd>32<small>&rarr;1.8</small></dd></div>
     </dl>
     <nav class="contact" aria-label="Contact">
@@ -148,7 +149,13 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
       <!-- <a href="https://scholar.google.com/citations?user=SCHOLAR_ID">Scholar</a> -->
     </nav>
   </div>
+  <p class="cue" aria-hidden="true"><span class="en">Scroll</span><span class="zh" lang="zh-CN">向下滚动</span></p>
 </header>
+
+<div class="band" aria-hidden="true"><div class="band-track">
+  <span>Multimodal AI</span><span>AI Agents</span><span>Retrieval-augmented generation</span><span>Browser-agent benchmarks</span><span>Vision&ndash;language models</span><span>LangGraph</span><span>Small-object detection</span>
+  <span>Multimodal AI</span><span>AI Agents</span><span>Retrieval-augmented generation</span><span>Browser-agent benchmarks</span><span>Vision&ndash;language models</span><span>LangGraph</span><span>Small-object detection</span>
+</div></div>
 
 <nav class="index" aria-label="Sections">
   <a href="#about"><span>01</span><b class="en">About</b><b class="zh" lang="zh-CN">简介</b></a>
@@ -164,7 +171,8 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
 <main id="main">
 
 <section id="about">
-  <h2><span class="num">01</span><span class="en">About</span><span class="zh" lang="zh-CN">简介</span></h2>
+  <div class="rail"><h2><span class="num">01</span><span class="en">About</span><span class="zh" lang="zh-CN">简介</span></h2>
+    <p class="note"><span class="en">Who I am</span><span class="zh" lang="zh-CN">我是谁</span></p></div>
   <div class="body">
     <p class="pull en">Between perception and agents: can a model use the fact it already has, and can an agent be trusted with the tool it calls?</p>
     <p class="pull zh" lang="zh-CN">介于感知与智能体之间：模型能否用上它已掌握的事实？调用工具的智能体是否值得信任？</p>
@@ -184,7 +192,8 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
 </section>
 
 <section id="research">
-  <h2><span class="num">02</span><span class="en">Research</span><span class="zh" lang="zh-CN">研究</span></h2>
+  <div class="rail"><h2><span class="num">02</span><span class="en">Research</span><span class="zh" lang="zh-CN">研究</span></h2>
+    <p class="note"><span class="en">Three questions I keep asking.</span><span class="zh" lang="zh-CN">我反复追问的三个问题。</span></p></div>
   <div class="body">
     <ol class="interests">
       <li>
@@ -214,7 +223,8 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
 </section>
 
 <section id="education">
-  <h2><span class="num">03</span><span class="en">Education</span><span class="zh" lang="zh-CN">教育</span></h2>
+  <div class="rail"><h2><span class="num">03</span><span class="en">Education</span><span class="zh" lang="zh-CN">教育</span></h2>
+    <p class="note"><span class="en">Ranked 1/74, then recommended to CSU.</span><span class="zh" lang="zh-CN">专业第一（1/74），推免至中南大学。</span></p></div>
   <div class="body">
     <ol class="rows">
       <li>
@@ -245,7 +255,8 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
 </section>
 
 <section id="experience">
-  <h2><span class="num">04</span><span class="en">Experience</span><span class="zh" lang="zh-CN">经历</span></h2>
+  <div class="rail"><h2><span class="num">04</span><span class="en">Experience</span><span class="zh" lang="zh-CN">经历</span></h2>
+    <p class="note"><span class="en">Where research meets production.</span><span class="zh" lang="zh-CN">研究落地到生产的地方。</span></p></div>
   <div class="body">
     <ol class="rows">
       <li>
@@ -296,7 +307,8 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
 </section>
 
 <section id="work">
-  <h2><span class="num">05</span><span class="en">Selected work</span><span class="zh" lang="zh-CN">代表项目</span></h2>
+  <div class="rail"><h2><span class="num">05</span><span class="en">Selected work</span><span class="zh" lang="zh-CN">代表项目</span></h2>
+    <p class="note"><span class="en">Systems I have built.</span><span class="zh" lang="zh-CN">我做过的系统。</span></p></div>
   <div class="body cards">
 
     <article class="card" id="work-lexbench">
@@ -377,7 +389,8 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
 </section>
 
 <section id="publications">
-  <h2><span class="num">06</span><span class="en">Publications</span><span class="zh" lang="zh-CN">论文</span></h2>
+  <div class="rail"><h2><span class="num">06</span><span class="en">Publications</span><span class="zh" lang="zh-CN">论文</span></h2>
+    <p class="note"><span class="en">Papers, published and in submission.</span><span class="zh" lang="zh-CN">已发表与投稿中的论文。</span></p></div>
   <div class="body">
     <ol class="pubs">
       <li>
@@ -423,7 +436,8 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
 </section>
 
 <section id="honors">
-  <h2><span class="num">07</span><span class="en">Honors</span><span class="zh" lang="zh-CN">荣誉</span></h2>
+  <div class="rail"><h2><span class="num">07</span><span class="en">Honors</span><span class="zh" lang="zh-CN">荣誉</span></h2>
+    <p class="note"><span class="en">Recognition along the way.</span><span class="zh" lang="zh-CN">一路走来的认可。</span></p></div>
   <div class="body">
     <ul class="honors">
       <li><span class="yr">2025</span><div><strong class="en">President&rsquo;s Scholarship</strong><strong class="zh" lang="zh-CN">校长奖学金</strong> <span class="en">&mdash; nine students university-wide</span><span class="zh" lang="zh-CN">——全校 9 人</span></div></li>
@@ -441,7 +455,8 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
 </section>
 
 <section id="elsewhere">
-  <h2><span class="num">08</span><span class="en">Elsewhere</span><span class="zh" lang="zh-CN">更多链接</span></h2>
+  <div class="rail"><h2><span class="num">08</span><span class="en">Elsewhere</span><span class="zh" lang="zh-CN">更多链接</span></h2>
+    <p class="note"><span class="en">Find me here.</span><span class="zh" lang="zh-CN">在这里找到我。</span></p></div>
   <div class="body">
     <ul class="elsewhere">
       <li><a href="https://github.com/buzhimingLF">GitHub</a><span class="en">Code, benchmarks, experiments</span><span class="zh" lang="zh-CN">代码、基准与实验</span></li>
@@ -457,9 +472,13 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
 
 <footer>
   <p>Haijun Huang &middot; 黄海军</p>
-  <p class="colophon"><span class="en">Hand-written HTML and CSS. One tiny script remembers your language; no cookies, no analytics.</span><span class="zh" lang="zh-CN">纯手写 HTML 与 CSS。仅一段脚本记住语言偏好；无 Cookie、无统计。</span></p>
+  <p class="colophon"><span class="en">Hand-written HTML and CSS; motion by GSAP and Lenis. No cookies, no analytics.</span><span class="zh" lang="zh-CN">纯手写 HTML 与 CSS；动效基于 GSAP 与 Lenis。无 Cookie、无统计。</span></p>
 </footer>
 
 </div>
+<script src="/assets/vendor/gsap.min.js"></script>
+<script src="/assets/vendor/ScrollTrigger.min.js"></script>
+<script src="/assets/vendor/lenis.min.js"></script>
+<script src="/assets/site.js"></script>
 </body>
 </html>
