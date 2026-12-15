@@ -135,11 +135,11 @@ M.S. Student in Computer Science @ Central South University | Multimodal AI & AI
 英文：
 
 ```
-I am an M.S. student in Computer Science at Central South University, working on multimodal AI and AI agents. My current focus is multimodal representation learning, vision-language models, and agents that plan, call tools and act over long horizons.
+I am an M.S. student in Computer Science at Central South University, advised by Prof. Minlie Huang (Tsinghua University), working on multimodal AI and AI agents. My focus is multimodal representation learning, vision-language models, and agents that plan, call tools and act over long horizons. I built a 4017-task browser-agent benchmark (LexBenchServer), a multi-agent platform for ADHD families, and an AI standardised-patient platform for clinical teaching, and at ByteDance I shipped a RAG assistant and AI image generation for merchant tools.
 
 I completed my B.Eng. in Network Engineering at South-Central Minzu University, graduating ranked 1/74 in my major with a GPA of 4.10/5.0. I was recommended for graduate admission to Central South University and received the university's President's Scholarship (2025), the National Scholarship (2023-2024) and the National Inspirational Scholarship (2024-2025). As project lead of a national undergraduate innovation program, I built an edge-intelligent shuttlecock analysis platform that reached 96.2% counting accuracy; related work was published at CGI 2025 (CCF-C).
 
-In industry I have worked as an algorithm engineering intern at JD.com, an autonomous-driving algorithm intern at Momenta, and an AI application development intern at ByteDance, where I received a return offer.
+In industry I have worked on camera-only 3D occupancy prediction and LiDAR segmentation at Momenta, and as an AI application development intern at ByteDance, where I received a return offer. I have also interned at JD.com.
 
 Homepage: https://buzhimingLF.github.io/
 ```
@@ -147,11 +147,11 @@ Homepage: https://buzhimingLF.github.io/
 中文：
 
 ```
-我是中南大学计算机学院硕士研究生，研究方向为多模态人工智能与 AI Agent，关注多模态表征学习、视觉-语言大模型，以及具备规划、工具调用与长程执行能力的智能体。
+我是中南大学计算机学院硕士研究生（导师：清华大学黄民烈教授），研究方向为多模态人工智能与 AI Agent，关注多模态表征学习、视觉-语言大模型，以及具备规划、工具调用与长程执行能力的智能体。已搭建 4017 条任务的浏览器 Agent 基准评测平台（LexBenchServer）、面向 ADHD 儿童家庭的多智能体平台与面向临床教学的 AI 标准化病人平台，并在字节跳动落地经营平台 RAG 问答机器人与直播间 AI 生图能力。
 
 本科就读于中南民族大学网络工程专业，学分绩点 4.10/5.0，专业排名 1/74，获推免资格保研至中南大学；曾获校长奖学金（2025）、国家奖学金（2023-2024 学年）与国家励志奖学金（2024-2025 学年）。作为国家级大创项目负责人，研发基于边缘智能的多模态智慧毽球服务平台，计数准确率达到 96.2%，相关成果发表于 CGI 2025（CCF-C 类会议）。
 
-在工业界，我先后在字节跳动、Momenta 与京东从事 AI 应用开发、自动驾驶算法与算法工程实习，并在字节跳动获得转正 Offer。
+在工业界，我在 Momenta 从事纯视觉 3D 占用预测与激光雷达语义分割，在字节跳动负责经营平台 RAG 问答机器人与直播间 AI 生图并获转正 Offer，也曾在京东实习。
 
 个人主页：https://buzhimingLF.github.io/
 ```

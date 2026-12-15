@@ -4,8 +4,12 @@ M.S. student in Computer Science at **Central South University** (2026–).
 Multimodal AI · AI Agents · Vision–Language Models
 
 I work on multimodal models, vision–language models and AI agents that plan,
-call tools and act over long horizons. My published work applies small-object
-detection to sports video; my work at OxSci applies agentic retrieval to DeepResearch. Before
+call tools and act over long horizons. I built **LexBenchServer**, a 4017-task
+browser-agent benchmark, a multi-agent platform for ADHD families, and an AI
+standardised-patient platform for clinical teaching; at ByteDance I shipped a
+RAG assistant and AI image generation for merchant tools. My published work
+applies small-object detection to sports video, and a fact-correction study on
+multimodal LLM reasoning is under review at ACL. Before
 CSU I studied Network Engineering at **South-Central Minzu University**, where I
 ranked **1/74** in my major (GPA 4.10/5.0) and received the university's
 President's Scholarship. I have worked as an algorithm/AI intern at **JD.com**,
@@ -18,10 +22,8 @@ President's Scholarship. I have worked as an algorithm/AI intern at **JD.com**,
 工程实习，并在牛津大学校企 OxSci 杭州子公司参与 DeepResearch 研究。
 
 - Homepage: <https://buzhimingLF.github.io/>
+- Email: 264712142@csu.edu.cn
 - Publication: [CGI 2025 — An Improved Small Object Detection Method for Shuttlecock Activity Analysis](https://doi.org/10.1007/978-3-032-22264-0_8)
 - DBLP: <https://dblp.org/rec/conf/cgi/MaZHCSHSZYZ25>
-
-<!-- Add a public email line here once the address is confirmed:
-- Email: you@example.edu -->
 
 <sub>This is the personal account of Haijun Huang at Central South University, working on multimodal AI — not the professor of the same name at Beihang University.</sub>
