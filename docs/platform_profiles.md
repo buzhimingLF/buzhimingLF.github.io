@@ -38,10 +38,10 @@
 
 ```
 Multimodal Learning
+AI Agents
 Vision-Language Models
-Small Object Detection
+LLM-based Agents
 Computer Vision
-DeepResearch
 ```
 
 5. 邮箱验证通过后，把主页地址里的 `user=` 参数复制出来，替换 `index.html` 中被注释的
@@ -121,13 +121,13 @@ M.S. Student, School of Computer Science, Central South University, Changsha 410
 英文：
 
 ```
-M.S. Student in Computer Science @ Central South University | Multimodal AI & Vision-Language Models | Ex-ByteDance, Momenta, JD.com
+M.S. Student in Computer Science @ Central South University | Multimodal AI & AI Agents | Ex-ByteDance, Momenta, JD.com
 ```
 
 中文：
 
 ```
-中南大学计算机学院硕士生｜多模态 AI 与视觉-语言大模型｜曾于字节跳动、Momenta、京东实习
+中南大学计算机学院硕士生｜多模态 AI 与 AI Agent｜曾于字节跳动、Momenta、京东实习
 ```
 
 ### About
@@ -135,9 +135,9 @@ M.S. Student in Computer Science @ Central South University | Multimodal AI & Vi
 英文：
 
 ```
-I am an M.S. student in Computer Science at Central South University, working on multimodal AI and vision-language models. My current focus is small object detection in video, multimodal representation learning, and DeepResearch systems that combine retrieval with long-horizon reasoning.
+I am an M.S. student in Computer Science at Central South University, working on multimodal AI and AI agents. My current focus is multimodal representation learning, vision-language models, and agents that plan, call tools and act over long horizons.
 
-I completed my B.Eng. in Network Engineering at South-Central Minzu University, graduating ranked 1/74 in my major with a GPA of 4.06/5.0. I was recommended for graduate admission to Central South University and received the university's President's Scholarship (2025), the National Scholarship (2023-2024) and the National Inspirational Scholarship (2024-2025). As project lead of a national undergraduate innovation program, I built an edge-intelligent shuttlecock analysis platform that reached 96.2% counting accuracy; related work was published at CGI 2025 (CCF-C).
+I completed my B.Eng. in Network Engineering at South-Central Minzu University, graduating ranked 1/74 in my major with a GPA of 4.10/5.0. I was recommended for graduate admission to Central South University and received the university's President's Scholarship (2025), the National Scholarship (2023-2024) and the National Inspirational Scholarship (2024-2025). As project lead of a national undergraduate innovation program, I built an edge-intelligent shuttlecock analysis platform that reached 96.2% counting accuracy; related work was published at CGI 2025 (CCF-C).
 
 In industry I have worked as an algorithm engineering intern at JD.com, an autonomous-driving algorithm intern at Momenta, and an AI application development intern at ByteDance, where I received a return offer.
 
@@ -147,9 +147,9 @@ Homepage: https://buzhimingLF.github.io/
 中文：
 
 ```
-我是中南大学计算机学院硕士研究生，研究方向为多模态人工智能与视觉-语言大模型，关注视频中的小目标检测、多模态表征学习，以及结合检索与长程推理的 DeepResearch 系统。
+我是中南大学计算机学院硕士研究生，研究方向为多模态人工智能与 AI Agent，关注多模态表征学习、视觉-语言大模型，以及具备规划、工具调用与长程执行能力的智能体。
 
-本科就读于中南民族大学网络工程专业，学分绩点 4.06/5.0，专业排名 1/74，获推免资格保研至中南大学；曾获校长奖学金（2025）、国家奖学金（2023-2024 学年）与国家励志奖学金（2024-2025 学年）。作为国家级大创项目负责人，研发基于边缘智能的多模态智慧毽球服务平台，计数准确率达到 96.2%，相关成果发表于 CGI 2025（CCF-C 类会议）。
+本科就读于中南民族大学网络工程专业，学分绩点 4.10/5.0，专业排名 1/74，获推免资格保研至中南大学；曾获校长奖学金（2025）、国家奖学金（2023-2024 学年）与国家励志奖学金（2024-2025 学年）。作为国家级大创项目负责人，研发基于边缘智能的多模态智慧毽球服务平台，计数准确率达到 96.2%，相关成果发表于 CGI 2025（CCF-C 类会议）。
 
 在工业界，我先后在字节跳动、Momenta 与京东从事 AI 应用开发、自动驾驶算法与算法工程实习，并在字节跳动获得转正 Offer。
 
@@ -172,8 +172,8 @@ Homepage: https://buzhimingLF.github.io/
 - 中文版：负责算法落地与 AI 工程化相关工作。
 
 **OxSci (Hangzhou) — Research Team Member**
-- Research on DeepResearch technologies at the Hangzhou subsidiary of an Oxford University enterprise.
-- 中文版：在牛津大学校企 OxSci 杭州子公司从事 DeepResearch 相关研究。
+- Research on DeepResearch and agentic retrieval at the Hangzhou subsidiary of an Oxford University enterprise.
+- 中文版：在牛津大学校企 OxSci 杭州子公司从事 DeepResearch 与智能体式检索推理相关研究。
 
 > 时间列留空，等确认后再填。**不要**填写未公开的起止月份。
 
@@ -195,7 +195,7 @@ Homepage: https://buzhimingLF.github.io/
 ### 一句话简介（个人资料"一句话介绍"，限 60 字内）
 
 ```
-中南大学计算机学院硕士生，多模态 AI 方向；本科专业第一（1/74）保研；主页 buzhimingLF.github.io
+中南大学计算机学院硕士生，多模态 AI 与 AI Agent 方向；专业第一（1/74）保研；主页 buzhimingLF.github.io
 ```
 
 ### 资料页填写
@@ -229,7 +229,7 @@ Homepage: https://buzhimingLF.github.io/
 ```markdown
 ## 先把"专业第一"这件事讲清楚
 
-我是中南民族大学计算机学院（人工智能学院）2022 级网络工程专业的黄海军，2026 年推免到中南大学计算机学院读硕士，方向是多模态人工智能。本科四年，学分绩点 4.06/5.0，专业排名 1/74，拿到过校长奖学金、国家奖学金和国家励志奖学金，也做过国家级大创、发过一篇 CCF-C 会议论文，在字节跳动、Momenta 和京东做过算法与 AI 工程实习。
+我是中南民族大学计算机学院（人工智能学院）2022 级网络工程专业的黄海军，2026 年推免到中南大学计算机学院读硕士，方向是多模态人工智能与 AI Agent。本科四年，学分绩点 4.10/5.0，专业排名 1/74，拿到过校长奖学金、国家奖学金和国家励志奖学金，也做过国家级大创、发过一篇 CCF-C 会议论文，在字节跳动、Momenta 和京东做过算法与 AI 工程实习。
 
 写这篇不是卖课，也不做咨询。只是当年我在网上搜"双非怎么保研""大二能不能去大厂实习"时，看到的多数回答要么太玄，要么只讲结果不讲过程。所以我把能复现的部分写下来。
 
@@ -245,7 +245,7 @@ Homepage: https://buzhimingLF.github.io/
 
 期末用"目录回忆法"。合上书，把整本书的章节标题默写出来，再往下填每一节的核心公式和结论。填不出来的地方就是漏洞，比从头看第二遍效率高得多。
 
-结果是 GPA 4.06/5.0，排名 1/74。这个排名最大的作用不是荣誉，而是它让我在大三下学期有资格去投夏令营和预推免——保研的第一道门槛是硬指标，进不去就谈不上后面的选择。
+结果是 GPA 4.10/5.0，排名 1/74。这个排名最大的作用不是荣誉，而是它让我在大三下学期有资格去投夏令营和预推免——保研的第一道门槛是硬指标，进不去就谈不上后面的选择。
 
 ### 二、保研：信息差比努力更早决定结果
 
