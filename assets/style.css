@@ -121,10 +121,10 @@ a:hover {
   transition: color .2s ease, border-color .3s ease;
 }
 .lang label:hover { color: var(--accent); }
-#l-en:checked ~ .lang label[for="l-en"],
-#l-zh:checked ~ .lang label[for="l-zh"] { color: var(--ink); border-bottom-color: var(--accent); }
-#l-en:focus-visible ~ .lang label[for="l-en"],
-#l-zh:focus-visible ~ .lang label[for="l-zh"] { outline: 1.5px solid var(--accent); outline-offset: 3px; }
+#l-en:checked ~ .topbar .lang label[for="l-en"],
+#l-zh:checked ~ .topbar .lang label[for="l-zh"] { color: var(--ink); border-bottom-color: var(--accent); }
+#l-en:focus-visible ~ .topbar .lang label[for="l-en"],
+#l-zh:focus-visible ~ .topbar .lang label[for="l-zh"] { outline: 1.5px solid var(--accent); outline-offset: 3px; }
 
 #l-zh:checked ~ .shell { letter-spacing: .012em; }
 #l-zh:checked ~ .shell h2 { letter-spacing: .08em; }
@@ -1059,3 +1059,109 @@ h2 .num {
   .card { padding: 1.35rem 1.2rem; }
   .bento-tile.wide img { aspect-ratio: 16 / 10; }
 }
+
+/* =====================================================================
+   v5 — Awwwards / FWA polish: topbar, pill CTAs, card spotlight, footer
+   ===================================================================== */
+
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .85rem clamp(1.25rem, 3vw, 2.5rem);
+  background: rgba(252, 251, 249, .82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(231, 227, 219, .6);
+}
+.topbar .brand {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  letter-spacing: -.03em;
+  text-decoration: none;
+  color: var(--ink);
+}
+.topbar .brand .dot { color: var(--accent); }
+.topbar .lang {
+  position: static;
+  padding: 0;
+  background: transparent;
+}
+
+.shell { padding-top: clamp(5rem, 9vh, 6.5rem); }
+
+/* tactile hairline pill CTAs */
+.contact { gap: .6rem; margin-top: 2rem; }
+.contact a {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .48rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper);
+  transition: color .28s ease, border-color .28s ease, transform .28s cubic-bezier(.2, .7, .2, 1);
+}
+.contact a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: translateY(101%);
+  transition: transform .32s cubic-bezier(.2, .7, .2, 1);
+  z-index: 0;
+}
+.contact a span, .contact a { position: relative; z-index: 1; }
+.contact a::after {
+  content: "\2197";
+  position: relative;
+  z-index: 1;
+  margin-left: .15em;
+  opacity: .55;
+  transform: none;
+  transition: transform .28s cubic-bezier(.2, .7, .2, 1), opacity .28s ease;
+}
+.contact a:hover {
+  color: var(--paper);
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+.contact a:hover::before { transform: translateY(0); }
+.contact a:hover::after { opacity: 1; transform: translate(2px, -2px); }
+
+/* card cursor spotlight + crisp elevation */
+.card {
+  position: relative;
+  overflow: hidden;
+  transition: border-color .35s ease, transform .4s cubic-bezier(.2, .7, .2, 1), box-shadow .4s ease;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), rgba(140, 47, 33, .045), transparent 65%);
+  transition: opacity .35s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -28px rgba(23, 24, 28, .22);
+}
+.card:hover::after { opacity: 1; }
+
+/* clean footer */
+footer {
+  align-items: center;
+  padding: 2rem 0 1rem;
+}
+.foot-name { font-family: var(--serif); font-size: .95rem; color: var(--ink); }
+.foot-meta { font-family: var(--mono); font-size: .72rem; color: var(--muted); letter-spacing: .02em; }
+.foot-meta a { text-decoration-color: var(--rule); }

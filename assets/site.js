@@ -119,3 +119,15 @@
   $(".sw").forEach(function (r) { r.addEventListener("change", function () { setTimeout(ScrollTrigger.refresh, 60); }); });
   addEventListener("load", function () { ScrollTrigger.refresh(); });
 })();
+
+/* Card cursor spotlight */
+(function () {
+  if (matchMedia("(hover: none)").matches) return;
+  [].forEach.call(document.querySelectorAll(".card"), function (card) {
+    card.addEventListener("pointermove", function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+})();
