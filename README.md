@@ -22,14 +22,18 @@ docs/launch-checklist.md        5-minute launch + submission checklist
 
 ## Before publishing
 
-Replace these placeholders (they appear verbatim in the HTML):
+The public email and the ORCID / Google Scholar links are commented out in
+`index.html`, because none of those addresses has been confirmed yet. The page
+renders correctly with all three blocks commented out.
 
-| Placeholder | Where | Notes |
+| Marker | Where | What to do |
 |---|---|---|
-| `__EMAIL__` | hero link, Contact section | public academic/work email, 4 occurrences |
+| `YOUR_PUBLIC_EMAIL` | hero link, Contact section | insert the public academic/work email, then uncomment |
+| ORCID link | hero | create the ORCID record, insert the iD, then uncomment |
+| Google Scholar link | hero | create the Scholar profile, insert the `user=` id, then uncomment |
 
-Optional links are commented out in the hero: ORCID and Google Scholar.
-Create the profile first, then uncomment and insert the real ID.
+Never leave a placeholder visible on the live site: search for `YOUR_PUBLIC_EMAIL`
+and the `Uncomment after creating` comment before publishing.
 
 ## Local preview
 

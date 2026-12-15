@@ -1,13 +1,16 @@
 # 5 分钟上线核对清单
 
-前提：`index.html` 里的 `__EMAIL__` 已替换成真实公开邮箱（4 处）。
+前提：`index.html` 里的 `YOUR_PUBLIC_EMAIL` 已替换成真实公开邮箱，
+并已取消 hero 与 Contact 两处 Email 的注释。如果暂时不公开邮箱，
+保持注释即可，页面不会出现空链接或占位文字。
+
 检查命令：
 
 ```bash
-grep -n "__EMAIL__\|__ORCID__\|__SCHOLAR_ID__" index.html
+grep -n "YOUR_PUBLIC_EMAIL\|mailto:" index.html
 ```
 
-没有输出才允许推送。
+输出里只允许出现 mailto 的真实地址；出现 `YOUR_PUBLIC_EMAIL` 就还没改完。
 
 ---
 

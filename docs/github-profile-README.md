@@ -19,6 +19,8 @@ President's Scholarship. I have worked as an algorithm/AI intern at **JD.com**,
 - Homepage: <https://buzhimingLF.github.io/>
 - Publication: [CGI 2025 — An Improved Small Object Detection Method for Shuttlecock Activity Analysis](https://doi.org/10.1007/978-3-032-22264-0_8)
 - DBLP: <https://dblp.org/rec/conf/cgi/MaZHCSHSZYZ25>
-- Email: `__EMAIL__`
+
+<!-- Add a public email line here once the address is confirmed:
+- Email: you@example.edu -->
 
 <sub>This is the personal account of Haijun Huang at Central South University, working on multimodal AI — not the professor of the same name at Beihang University.</sub>
