@@ -5,16 +5,23 @@ Central South University.
 
 Plain static HTML + CSS. No build step, no JavaScript, no external requests.
 
+**[docs/HANDOFF.md](docs/HANDOFF.md) is the file to read first** — it covers the
+file map, the facts that must not change, the privacy rules, the design system,
+how to preview, verify and publish, and the open TODOs.
+
 ## Structure
 
 ```
 index.html              single page, all content in plain HTML
-assets/style.css        ~4.6 KB stylesheet
+assets/style.css        ~12 KB stylesheet
 assets/og.png           1200x630 social preview card
 assets/favicon.svg      favicon
 robots.txt              crawler policy + sitemap pointer
 sitemap.xml             single-URL sitemap
 .nojekyll               skip Jekyll processing on GitHub Pages
+google03f8b13e3c5e706d.html   Google Search Console verification — do not delete
+f4356bffcffb9b8f73ac0debfa5263a7.txt   IndexNow key — do not delete
+docs/HANDOFF.md                 handoff notes: read this first
 docs/github-profile-README.md   README for the buzhimingLF/buzhimingLF profile repo
 docs/platform_profiles.md       Google Scholar profile setup (the only platform used)
 docs/launch-checklist.md        5-minute launch + submission checklist
