@@ -475,6 +475,7 @@ h3 .zh-inline {
   object-position: 50% 40%;
 }
 .photo figcaption {
+  text-align: center;
   margin-top: .45rem;
   font-family: var(--mono);
   font-size: .62rem;
