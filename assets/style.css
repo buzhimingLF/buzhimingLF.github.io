@@ -134,6 +134,32 @@ p:last-child { margin-bottom: 0; }
   color: var(--muted);
 }
 
+.bullets {
+  margin: .55rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bullets li {
+  position: relative;
+  margin: 0 0 .55rem;
+  padding-left: 1rem;
+  font-size: .94rem;
+  line-height: 1.62;
+  color: #2b2f36;
+}
+.bullets li:last-child { margin-bottom: 0; }
+.bullets + p { margin-top: .8rem; }
+.bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .62em;
+  width: .26rem;
+  height: .26rem;
+  background: #b9bec7;
+  border-radius: 50%;
+}
+
 .zh {
   font-family: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", serif;
   font-size: .95rem;

@@ -146,7 +146,7 @@ PY
    把 `docs/github-profile-README.md` 的内容作为 `README.md` 提交，个人主页会自动展示。
 2. **改 GitHub 资料栏**（Settings → Public profile）：
    - Name：`Haijun Huang (黄海军)`
-   - Bio：`M.S. student @ Central South University · Multimodal AI, VLM, small object detection · Ex-ByteDance/Momenta/JD`
+   - Bio：`M.S. student @ Central South University · Multimodal AI & AI Agents · Ex-ByteDance/Momenta/JD`
    - Company：`@Central South University`
    - Location：`Changsha, China`
    - Website：`https://buzhimingLF.github.io/`
