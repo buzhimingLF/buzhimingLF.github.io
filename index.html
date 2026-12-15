@@ -107,8 +107,7 @@
       <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li>
     <li><a href="mailto:264712142@csu.edu.cn">Email</a></li>
     <li><a href="https://dblp.org/rec/conf/cgi/MaZHCSHSZYZ25">DBLP</a></li>
-    <!-- Uncomment after creating the profile; replace the placeholder IDs first.
-    <li><a href="https://orcid.org/0000-0000-0000-0000">ORCID</a></li>
+    <!-- Uncomment once the Google Scholar profile exists.
     <li><a href="https://scholar.google.com/citations?user=SCHOLAR_ID">Google Scholar</a></li>
     -->
   </ul>
@@ -184,17 +183,17 @@
         <ul class="bullets">
           <li><strong>STCOcc camera-only 3D occupancy prediction</strong> &mdash; 10-frame temporal input to fix
               depth ambiguity and blurred spatial features in single-frame prediction. Strengthened inheritance of
-              coarse predictions with a configurable weight to recover static-object and long-tail accuracy:
-              +6.6% overall mIoU, static hit rate 9.56% &rarr; 25.51%, small-object RayIoU +2.7%, boundary RayIoU +3.2%.</li>
+              coarse predictions with a configurable weight to recover accuracy on static objects and
+              long-tail classes.</li>
           <li><strong>LiDAR semantic segmentation</strong> &mdash; compared 4 space-filling curves (Z-order, Hilbert)
-              across 16&ndash;4096 patch granularity, with weighted loss and Copy-Paste augmentation:
-              +1.9% mIoU, small-object IoU +2.3%, latency 146 ms &rarr; 44 ms, VRAM 12.3 GB &rarr; 1.2 GB.</li>
+              across 16&ndash;4096 patch granularity, with weighted loss and Copy-Paste augmentation,
+              improving small-object accuracy while cutting inference latency and memory.</li>
           <li><strong>Ground-truth pipeline</strong> &mdash; 25 scene classes, 2D BEV / 3D visualisation, and the
               QC &rarr; send-to-label &rarr; return loop.</li>
         </ul>
-        <p class="zh" lang="zh-CN">纯视觉 3D 占用预测：10 帧时序输入解决单帧深度不准与空间特征模糊问题；增强粗粒度预测继承性并加入可配置权重，
-           整体 mIoU +6.6%，静态物体命中率 9.56% &rarr; 25.51%，小目标 RayIoU +2.7%。激光雷达语义分割：4 种空间填充曲线 ×
-           16~4096 patch 粒度，mIoU +1.9%，推理延迟 146 ms &rarr; 44 ms，显存 12.3 GB &rarr; 1.2 GB。
+        <p class="zh" lang="zh-CN">纯视觉 3D 占用预测：10 帧时序输入解决单帧深度不准与空间特征模糊问题；增强粗粒度预测继承性
+           并加入可配置权重，改善静态物体与长尾类别精度。激光雷达语义分割：4 种空间填充曲线 ×
+           16~4096 patch 粒度，结合加权损失与 Copy-Paste 增强，在提升小目标精度的同时降低推理延迟与显存占用。
            另搭建 25 类场景真值产线与 2D BEV / 3D 可视化流程。</p>
       </div>
     </li>
@@ -208,16 +207,16 @@
               owned the product design and the full RAG pipeline: a 1000+ entry knowledge base chunked at 200&ndash;500
               tokens with 15% overlap and bound to route IDs, permissions and industry tags; Milvus 2.3 with 1024-d
               embeddings; hybrid vector Top-10 + BM25 Top-10 recall, reranked to Top-3; intent routing and query
-              rewriting. Feature lookup went from 6 steps to 1, feature reach 38% &rarr; 91%, answer accuracy 92.3%,
-              intent-to-page accuracy 95.7%, merchant onboarding time &minus;32%.</li>
+              rewriting. Feature lookup collapsed from multi-step navigation to a single question, with
+              route-accurate deep links into the right page.</li>
           <li><strong>Douyin livestream AI explainer cards</strong> &mdash; shipped AI image generation, Doubao API
               integration and the editing UI: 12 industry prompt templates, 9:16 and 1:1 output at 2K, image-to-image
               style transfer and element edits, preview / publish / reuse, with content-safety review.</li>
         </ul>
         <p class="zh" lang="zh-CN">经营平台 RAG 问答机器人：独立负责产品方案与 RAG 全链路，1000+ 条结构化知识库（200~500 token、
            15% 重叠，绑定路由 / 权限 / 行业标签），Milvus 2.3 + 1024 维向量，向量 Top10 + BM25 Top10 双路召回后 Rerank Top3，
-           叠加意图识别与 Query 改写；功能查找 6 步 &rarr; 1 步，触达率 91%，问答准确率 92.3%，页面跳转准确率 95.7%，
-           新商家上手周期 &minus;32%。另落地抖音直播间 AI 讲解卡片：豆包 API、12 行业 Prompt 模板、9:16 / 1:1、2K 直出与图生图编辑。</p>
+           叠加意图识别与 Query 改写，把原本多步翻找的功能查找收敛为一次提问，并支持路由级深链跳转。
+           另落地抖音直播间 AI 讲解卡片：豆包 API、12 行业 Prompt 模板、9:16 / 1:1、2K 直出与图生图编辑。</p>
       </div>
     </li>
     <li>
@@ -243,10 +242,10 @@
   <h2>Publications</h2>
   <ol class="entries">
     <li>
-      <p class="when">Under review</p>
+      <p class="when">In preparation</p>
       <div class="what">
         <h3>Language-Prior Correction Beyond Error Rates: A Controlled Study of Scores and Wording</h3>
-        <p class="meta">Manuscript under review (ACL).</p>
+        <p class="meta"><strong>Haijun Huang</strong> (first author) &middot; manuscript in preparation, targeting ACL.</p>
         <p>Multimodal LLMs often hold the correct visual fact and still answer incorrectly. Error-rate-only evaluation
            cannot tell a missing fact from a fact that was extracted but never used. The method extracts the facts a
            question needs (objects, attributes, relations) in one pass, then executes the question&rsquo;s and / or / not
@@ -338,15 +337,28 @@
       </div>
     </li>
     <li>
+      <p class="when">Research</p>
+      <div class="what">
+        <h3>N&uuml;shu script recognition <span class="zh-inline" lang="zh-CN">女书文字识别</span></h3>
+        <p>Contributed the interaction design and the error-correction module to a N&uuml;shu character recognition
+           system, raising recognition accuracy to 92%. The underlying paper was accepted at a computer-graphics
+           conference; I am credited for the system development rather than for paper authorship.</p>
+        <p class="zh" lang="zh-CN">参与女书文字识别研究的交互方案与纠错功能开发，识别准确率提升至 92%；相关论文被计算机图形学会议录用。
+           本人负责系统开发工作，非论文署名作者。</p>
+      </div>
+    </li>
+    <li>
       <p class="when">2024.09 &ndash; 2025.04</p>
       <div class="what">
         <h3>Smart shuttlecock platform <span class="zh-inline" lang="zh-CN">基于边缘智能的多模态智慧毽球服务平台</span></h3>
         <p>Project lead of a national undergraduate innovation and entrepreneurship program (国家级大学生创新创业训练项目),
            rated an excellent completion. Built a dual counting engine that fuses sensor and vision models, reaching
            96.2% counting accuracy, with personalised coaching on top. The project was granted a software copyright
-           registration, and its detection work became the CGI 2025 paper above.</p>
+           registration for <em>基于边缘智能的多模态智慧毽球服务平台</em>, and its detection work became the
+           CGI 2025 paper above.</p>
         <p class="zh" lang="zh-CN">国家级大学生创新创业训练项目负责人，获评优秀结项。研发传感器 / 视觉双计数引擎，
-           计数准确率提升至 96.2%，并实现个性化教学；项目取得计算机软件著作权，检测工作形成上述 CGI 2025 论文。</p>
+           计数准确率提升至 96.2%，并实现个性化教学；项目取得计算机软件著作权《基于边缘智能的多模态智慧毽球服务平台》，
+           检测工作形成上述 CGI 2025 论文。</p>
       </div>
     </li>
   </ol>

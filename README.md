@@ -16,24 +16,18 @@ robots.txt              crawler policy + sitemap pointer
 sitemap.xml             single-URL sitemap
 .nojekyll               skip Jekyll processing on GitHub Pages
 docs/github-profile-README.md   README for the buzhimingLF/buzhimingLF profile repo
-docs/platform_profiles.md       copy-paste text for Scholar, ORCID, LinkedIn, Zhihu
+docs/platform_profiles.md       Google Scholar profile setup (the only platform used)
 docs/launch-checklist.md        5-minute launch + submission checklist
 ```
 
-## Before publishing
+## One remaining placeholder
 
-The public email and the ORCID / Google Scholar links are commented out in
-`index.html`, because none of those addresses has been confirmed yet. The page
-renders correctly with all three blocks commented out.
+The Google Scholar link in the hero is still commented out, waiting for the
+profile to exist. Everything else (email, DBLP, GitHub) is live.
 
 | Marker | Where | What to do |
 |---|---|---|
-| `YOUR_PUBLIC_EMAIL` | hero link, Contact section | insert the public academic/work email, then uncomment |
-| ORCID link | hero | create the ORCID record, insert the iD, then uncomment |
-| Google Scholar link | hero | create the Scholar profile, insert the `user=` id, then uncomment |
-
-Never leave a placeholder visible on the live site: search for `YOUR_PUBLIC_EMAIL`
-and the `Uncomment after creating` comment before publishing.
+| `SCHOLAR_ID` | hero | create the Scholar profile, insert the `user=` id, then uncomment |
 
 ## Local preview
 
