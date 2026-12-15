@@ -86,18 +86,26 @@
 </head>
 
 <body>
+<script>
+(function(){var d=document,k="lang",s;try{s=localStorage.getItem(k)}catch(e){}
+var zh=s?s==="zh":/^zh/i.test(navigator.language||"");
+d.documentElement.classList.add("js");
+d.documentElement.lang=zh?"zh-CN":"en";
+d.addEventListener("DOMContentLoaded",function(){
+  if(zh){var r=d.getElementById("l-zh");if(r)r.checked=true;}
+  [].forEach.call(d.querySelectorAll(".sw"),function(r){
+    r.addEventListener("change",function(){
+      var z=r.id==="l-zh";
+      d.documentElement.lang=z?"zh-CN":"en";
+      try{localStorage.setItem(k,z?"zh":"en")}catch(e){}
+    });
+  });
+});
+})();
+</script>
 <input class="sw" type="radio" name="lang" id="l-en" checked aria-label="English">
 <input class="sw" type="radio" name="lang" id="l-zh" aria-label="中文">
 
-<script>
-(function(){var d=document,k="lang",s;try{s=localStorage.getItem(k)}catch(e){}
-document.documentElement.classList.add("js");
-var zh=s?s==="zh":/^zh/i.test(navigator.language||"");
-if(zh)d.getElementById("l-zh").checked=true;
-d.documentElement.lang=zh?"zh-CN":"en";
-[].forEach.call(d.querySelectorAll(".sw"),function(r){r.addEventListener("change",function(){
-var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setItem(k,z?"zh":"en")}catch(e){}})});})();
-</script>
 <a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh" lang="zh-CN">跳到正文</span></a>
 <div class="progress" aria-hidden="true"></div>
 
@@ -108,48 +116,64 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
 <div class="shell">
 
 <header class="hero">
-  <div class="hero-copy">
-    <p class="kicker"><span class="en">Personal homepage</span><span class="zh" lang="zh-CN">个人主页</span></p>
-    <h1>Haijun&nbsp;Huang <span class="cjk" lang="zh-CN">黄海军</span></h1>
-    <p class="role">
-      <span class="en">M.S. student in Computer Science, <a href="https://www.csu.edu.cn/">Central South University</a></span>
-      <span class="zh" lang="zh-CN"><a href="https://www.csu.edu.cn/">中南大学</a>计算机学院硕士研究生</span>
-    </p>
-    <p class="lede en">I build multimodal models and AI agents &mdash; systems that read images and
-      documents, plan, call tools and act over long horizons. Lately: browser-agent benchmarks,
-      retrieval-augmented assistants, and clinical and family-facing multi-agent platforms.</p>
-    <p class="lede zh" lang="zh-CN">我研究多模态模型与 AI Agent——能读图、读文档，会规划、调用工具并在长程任务中行动的系统。近期工作包括浏览器 Agent 评测基准、检索增强助手，以及面向临床与家庭的多智能体平台。</p>
-    <p class="lede sec en">B.Eng. from South-Central Minzu University, ranked 1/74 with a GPA of 4.10/5.0; admitted to CSU through the recommendation track.</p>
-    <p class="lede sec zh" lang="zh-CN">本科毕业于中南民族大学网络工程专业，学分绩点 4.10/5.0，专业排名 1/74，以推免资格保研至中南大学。</p>
-    <ul class="glance en">
-      <li>First-author ACL manuscript on multimodal LLM reasoning</li>
-      <li>CGI 2025 paper (Springer LNCS, CCF-C), third author</li>
-      <li>ByteDance AI intern with a return offer; Momenta algorithm intern</li>
-      <li>Built LexBenchServer, a 4017-task browser-agent benchmark</li>
-      <li>President&rsquo;s Scholarship (nine students university-wide) and National Scholarship</li>
-    </ul>
-    <ul class="glance zh" lang="zh-CN">
-      <li>多模态大模型推理方向 ACL 投稿，第一作者</li>
-      <li>CGI 2025 论文（Springer LNCS，CCF-C），第三作者</li>
-      <li>字节跳动 AI 应用开发实习，获转正 offer；Momenta 算法实习</li>
-      <li>独立构建 4017 项任务的浏览器 Agent 评测基准 LexBenchServer</li>
-      <li>校长奖学金（全校 9 人）、国家奖学金</li>
-    </ul>
-    <dl class="stats">
-      <div><dt><span class="en">Undergrad rank</span><span class="zh" lang="zh-CN">本科专业排名</span></dt><dd>1/74</dd></div>
-      <div><dt><span class="en">GPA</span><span class="zh" lang="zh-CN">学分绩点</span></dt><dd><span data-count="4.10" data-dec="2">4.10</span><small>/5.0</small></dd></div>
-      <div><dt><span class="en">Benchmark tasks</span><span class="zh" lang="zh-CN">评测任务</span></dt><dd data-count="4017">4017</dd></div>
-      <div><dt><span class="en">Queue, min</span><span class="zh" lang="zh-CN">排队时间（分钟）</span></dt><dd>32<small>&rarr;1.8</small></dd></div>
-    </dl>
-    <nav class="contact" aria-label="Contact">
-      <a href="mailto:264712142@csu.edu.cn"><span class="en">Email</span><span class="zh" lang="zh-CN">邮箱</span></a>
-      <a href="https://github.com/buzhimingLF">GitHub</a>
-      <a href="https://dblp.org/rec/conf/cgi/MaZHCSHSZYZ25">DBLP</a>
-      <a href="https://doi.org/10.1007/978-3-032-22264-0_8">DOI</a>
-      <!-- <a href="https://scholar.google.com/citations?user=SCHOLAR_ID">Scholar</a> -->
-    </nav>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="kicker"><span class="en">Central South University &middot; CS M.S.</span><span class="zh" lang="zh-CN">中南大学 &middot; 计算机学院硕士</span></p>
+      <h1>Haijun&nbsp;Huang <span class="cjk" lang="zh-CN">黄海军</span></h1>
+      <p class="role">
+        <span class="en">Multimodal AI &amp; AI Agents &mdash; advised by <strong>Prof. Minlie Huang</strong> (Tsinghua)</span>
+        <span class="zh" lang="zh-CN">多模态人工智能与 AI Agent &mdash; 导师：<strong>黄民烈教授</strong>（清华大学）</span>
+      </p>
+      <p class="lede en">I build multimodal models and AI agents &mdash; systems that read images and
+        documents, plan, call tools and act over long horizons. Lately: browser-agent benchmarks,
+        retrieval-augmented assistants, and clinical and family-facing multi-agent platforms.</p>
+      <p class="lede zh" lang="zh-CN">我研究多模态模型与 AI Agent——能读图、读文档，会规划、调用工具并在长程任务中行动的系统。近期工作包括浏览器 Agent 评测基准、检索增强助手，以及面向临床与家庭的多智能体平台。</p>
+      <ul class="glance en">
+        <li>First-author ACL manuscript on multimodal LLM reasoning</li>
+        <li>CGI 2025 paper (Springer LNCS, CCF-C), third author</li>
+        <li>ByteDance AI intern (return offer) &middot; Momenta &middot; JD.com</li>
+        <li>Built LexBenchServer, a 4017-task browser-agent benchmark</li>
+        <li>President&rsquo;s Scholarship (9/university) &amp; National Scholarship</li>
+      </ul>
+      <ul class="glance zh" lang="zh-CN">
+        <li>多模态大模型推理方向 ACL 投稿，第一作者</li>
+        <li>CGI 2025 论文（Springer LNCS，CCF-C），第三作者</li>
+        <li>字节跳动 AI 实习（获转正 offer）&middot; Momenta &middot; 京东</li>
+        <li>独立构建 4017 项任务的浏览器 Agent 评测基准 LexBenchServer</li>
+        <li>校长奖学金（全校 9 人）、国家奖学金</li>
+      </ul>
+      <nav class="contact" aria-label="Contact">
+        <a href="mailto:264712142@csu.edu.cn"><span class="en">Email</span><span class="zh" lang="zh-CN">邮箱</span></a>
+        <a href="https://github.com/buzhimingLF">GitHub</a>
+        <a href="https://dblp.org/rec/conf/cgi/MaZHCSHSZYZ25">DBLP</a>
+        <a href="https://doi.org/10.1007/978-3-032-22264-0_8">DOI</a>
+        <!-- <a href="https://scholar.google.com/citations?user=SCHOLAR_ID">Scholar</a> -->
+      </nav>
+    </div>
+
+    <div class="hero-visual">
+      <div class="bento-photos">
+        <figure class="bento-tile wide">
+          <img src="/assets/img/lidar.jpg" width="1100" height="618" decoding="async" alt="3D LiDAR point cloud perception">
+          <figcaption><span class="en">3D Perception &amp; Agents</span><span class="zh" lang="zh-CN">3D 感知与智能体</span></figcaption>
+        </figure>
+        <figure class="bento-tile">
+          <img src="/assets/img/csu-gate.jpg" width="1100" height="733" decoding="async" alt="Central South University main gate">
+          <figcaption><span class="en">CSU &middot; M.S.</span><span class="zh" lang="zh-CN">中南大学 &middot; 硕士</span></figcaption>
+        </figure>
+        <figure class="bento-tile">
+          <img src="/assets/img/scmu.jpg" width="1100" height="733" decoding="async" alt="South-Central Minzu University Twin Towers">
+          <figcaption><span class="en">SCMU &middot; 1/74</span><span class="zh" lang="zh-CN">中南民族大学 &middot; 1/74</span></figcaption>
+        </figure>
+      </div>
+      <dl class="stats">
+        <div><dt><span class="en">Undergrad rank</span><span class="zh" lang="zh-CN">本科专业排名</span></dt><dd>1/74</dd></div>
+        <div><dt><span class="en">GPA</span><span class="zh" lang="zh-CN">学分绩点</span></dt><dd><span data-count="4.10" data-dec="2">4.10</span><small>/5.0</small></dd></div>
+        <div><dt><span class="en">Benchmark tasks</span><span class="zh" lang="zh-CN">评测任务</span></dt><dd data-count="4017">4017</dd></div>
+        <div><dt><span class="en">Queue, min</span><span class="zh" lang="zh-CN">排队时间（分）</span></dt><dd>32<small>&rarr;1.8</small></dd></div>
+      </dl>
+    </div>
   </div>
-  <p class="cue" aria-hidden="true"><span class="en">Scroll</span><span class="zh" lang="zh-CN">向下滚动</span></p>
 </header>
 
 <div class="band" aria-hidden="true"><div class="band-track">
@@ -176,18 +200,24 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
   <div class="body">
     <p class="pull en">Between perception and agents: can a model use the fact it already has, and can an agent be trusted with the tool it calls?</p>
     <p class="pull zh" lang="zh-CN">介于感知与智能体之间：模型能否用上它已掌握的事实？调用工具的智能体是否值得信任？</p>
-    <p class="en">I am a graduate student in the School of Computer Science at Central South University, advised by
-      <strong>Prof. Minlie Huang</strong> of Tsinghua University. My work sits between multimodal
-      perception and agentic systems: I care about whether a model that has the right fact can actually
-      use it, and about whether an agent that can call a tool can be trusted to call the right one.</p>
-    <p class="zh" lang="zh-CN">我就读于中南大学计算机学院，导师为清华大学<strong>黄民烈教授</strong>。我的工作位于多模态感知与智能体系统之间：
-      关心掌握了正确事实的模型能否真正用上它，也关心能调用工具的智能体能否被信任去调用正确的那一个。</p>
-    <p class="en">Before CSU I studied Network Engineering at <strong>South-Central Minzu University</strong>, graduating
-      <strong>ranked 1/74</strong> with a GPA of <strong>4.10/5.0</strong> and the Outstanding Graduate award.
-      I was recommended for admission without the entrance exam, and received the President&rsquo;s Scholarship, the
-      National Scholarship and the National Inspirational Scholarship.</p>
-    <p class="zh" lang="zh-CN">读研之前，我在<strong>中南民族大学</strong>学习网络工程，毕业时<strong>专业排名 1/74</strong>，学分绩点 <strong>4.10/5.0</strong>，
-      获优秀毕业生。我以推免（保研）资格进入中南大学，并获得校长奖学金、国家奖学金与国家励志奖学金。</p>
+    <div class="cols-2">
+      <div>
+        <p class="en">I am a graduate student in the School of Computer Science at Central South University, advised by
+          <strong>Prof. Minlie Huang</strong> of Tsinghua University. My work sits between multimodal
+          perception and agentic systems: I care about whether a model that has the right fact can actually
+          use it, and about whether an agent that can call a tool can be trusted to call the right one.</p>
+        <p class="zh" lang="zh-CN">我就读于中南大学计算机学院，导师为清华大学<strong>黄民烈教授</strong>。我的工作位于多模态感知与智能体系统之间：
+          关心掌握了正确事实的模型能否真正用上它，也关心能调用工具的智能体能否被信任去调用正确的那一个。</p>
+      </div>
+      <div>
+        <p class="en">Before CSU I studied Network Engineering at <strong>South-Central Minzu University</strong>, graduating
+          <strong>ranked 1/74</strong> with a GPA of <strong>4.10/5.0</strong> and the Outstanding Graduate award.
+          I was recommended for admission without the entrance exam, and received the President&rsquo;s Scholarship, the
+          National Scholarship and the National Inspirational Scholarship.</p>
+        <p class="zh" lang="zh-CN">读研之前，我在<strong>中南民族大学</strong>学习网络工程，毕业时<strong>专业排名 1/74</strong>，学分绩点 <strong>4.10/5.0</strong>，
+          获优秀毕业生。我以推免（保研）资格进入中南大学，并获得校长奖学金、国家奖学金与国家励志奖学金。</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -197,6 +227,7 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
   <div class="body">
     <ol class="interests">
       <li>
+        <span class="idx">02.1</span>
         <h3 class="en">Multimodal reasoning</h3><h3 class="zh" lang="zh-CN">多模态推理</h3>
         <p class="en">Whether a vision&ndash;language model that extracted the right fact actually uses it. My current
           manuscript separates these two failure modes and corrects answers with a deterministic
@@ -205,6 +236,7 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
           并用作用于已提取事实的确定性程序来修正答案。</p>
       </li>
       <li>
+        <span class="idx">02.2</span>
         <h3 class="en">Agents that can be measured</h3><h3 class="zh" lang="zh-CN">可度量的智能体</h3>
         <p class="en">Browser agents fail in ways benchmarks rarely capture: logins, dynamic layouts, unstated
           tool permissions. <a href="#work-lexbench">LexBenchServer</a> is a 4017-task harness built to
@@ -213,6 +245,7 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
           <a href="#work-lexbench">LexBenchServer</a> 是一套包含 4017 项任务的评测框架，目的是让这些失败变得可计数。</p>
       </li>
       <li>
+        <span class="idx">02.3</span>
         <h3 class="en">Perception under occlusion</h3><h3 class="zh" lang="zh-CN">遮挡下的感知</h3>
         <p class="en">Small, crowded targets &mdash; shuttlecocks in play, cars at 60&nbsp;m. A high-resolution
           branch plus trajectory filtering, published at CGI&nbsp;2025.</p>
@@ -226,23 +259,27 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
   <div class="rail"><h2><span class="num">03</span><span class="en">Education</span><span class="zh" lang="zh-CN">教育</span></h2>
     <p class="note"><span class="en">Ranked 1/74, then recommended to CSU.</span><span class="zh" lang="zh-CN">专业第一（1/74），推免至中南大学。</span></p></div>
   <div class="body">
-    <ol class="rows">
-      <li>
-        <p class="when">2026.09 &ndash; 2029.06</p>
+    <ol class="media-grid">
+      <li class="media-card">
+        <figure class="photo">
+          <img src="/assets/img/csu-gate.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="Main gate of Central South University">
+          <figcaption><span class="en">Central South University.</span><span class="zh" lang="zh-CN">中南大学校门。</span> Photo: <a href="https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%8D%97%E5%A4%A7%E5%AD%A6_(29456944725).jpg">Ting Chen</a>, CC BY-SA 2.0</figcaption>
+        </figure>
         <div class="what">
+          <p class="when">2026.09 &ndash; 2029.06</p>
           <h3 class="en">Central South University</h3><h3 class="zh" lang="zh-CN">中南大学</h3>
           <p class="sub en">M.S. in Computer Science</p><p class="sub zh" lang="zh-CN">计算机科学与技术 硕士</p>
           <p class="en">Advisor: Prof. Minlie Huang (Tsinghua University). Admitted through the recommendation track.</p>
           <p class="zh" lang="zh-CN">导师：黄民烈教授（清华大学）。通过推免（保研）录取。</p>
-          <figure class="photo">
-            <img src="/assets/img/csu.jpg" width="1000" height="674" loading="lazy" decoding="async" alt="Entrance of the School of Computer Science and Engineering, Central South University">
-            <figcaption><span class="en">School of Computer Science and Engineering, CSU.</span><span class="zh" lang="zh-CN">中南大学计算机学院。</span> Photo: <a href="https://commons.wikimedia.org/wiki/File:Hall_of_School_of_Computer_Science_and_Engineering,_Main_Campus,_Central_South_University,_China,_Mar_2022.jpg">Ddayzzz</a>, CC BY-SA 4.0</figcaption>
-          </figure>
         </div>
       </li>
-      <li>
-        <p class="when">2022.09 &ndash; 2026.06</p>
+      <li class="media-card">
+        <figure class="photo">
+          <img src="/assets/img/scmu.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="Twin Towers Library of South-Central Minzu University by South Lake">
+          <figcaption><span class="en">Twin Towers Library, SCMU.</span><span class="zh" lang="zh-CN">中南民族大学双子塔图书馆。</span> Photo: <a href="https://commons.wikimedia.org/wiki/File:South_Central_University_for_Nationalities_Library.jpg">Zhangmoon618</a>, CC BY-SA 3.0</figcaption>
+        </figure>
         <div class="what">
+          <p class="when">2022.09 &ndash; 2026.06</p>
           <h3 class="en">South-Central Minzu University</h3><h3 class="zh" lang="zh-CN">中南民族大学</h3>
           <p class="sub en">B.Eng. in Network Engineering &middot; GPA 4.10/5.0 &middot; rank 1/74</p>
           <p class="sub zh" lang="zh-CN">网络工程 工学学士 · 绩点 4.10/5.0 · 专业排名 1/74</p>
@@ -258,10 +295,10 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
   <div class="rail"><h2><span class="num">04</span><span class="en">Experience</span><span class="zh" lang="zh-CN">经历</span></h2>
     <p class="note"><span class="en">Where research meets production.</span><span class="zh" lang="zh-CN">研究落地到生产的地方。</span></p></div>
   <div class="body">
-    <ol class="rows">
-      <li>
-        <p class="when">2025.12 &ndash; 2026.06</p>
+    <ol class="story-rows">
+      <li class="story-row">
         <div class="what">
+          <p class="when">2025.12 &ndash; 2026.06</p>
           <h3 class="en">Momenta</h3><h3 class="zh" lang="zh-CN">Momenta 算法实习生</h3>
           <p class="sub en">Algorithm Intern, GTP</p><p class="sub zh" lang="zh-CN">算法实习生 · GTP</p>
           <p class="en">Camera-only 3D occupancy prediction with 10-frame temporal input, and LiDAR semantic
@@ -270,10 +307,14 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
           <p class="zh" lang="zh-CN">纯视觉 3D 占用预测（10 帧时序输入），以及跨四种空间填充曲线、16–4096 块粒度的激光雷达语义分割；
             同时搭建了覆盖 25 类场景、带 2D BEV / 3D 可视化的真值生成流水线。</p>
         </div>
+        <figure class="photo">
+          <img src="/assets/img/lidar.jpg" width="1100" height="618" loading="lazy" decoding="async" alt="3D LiDAR point cloud of a street intersection">
+          <figcaption><span class="en">3D LiDAR perception (illustrative: Ouster OS1-64).</span><span class="zh" lang="zh-CN">3D 激光雷达感知（示意：Ouster OS1-64）。</span> <a href="https://commons.wikimedia.org/wiki/File:Ouster_OS1-64_lidar_point_cloud_of_intersection_of_Folsom_and_Dore_St,_San_Francisco.png">Daniel L. Lu</a>, CC BY 4.0</figcaption>
+        </figure>
       </li>
-      <li>
-        <p class="when">2025.06 &ndash; 2025.09</p>
+      <li class="story-row">
         <div class="what">
+          <p class="when">2025.06 &ndash; 2025.09</p>
           <h3 class="en">ByteDance</h3><h3 class="zh" lang="zh-CN">字节跳动</h3>
           <p class="sub en">AI Application Development Intern &middot; return offer</p>
           <p class="sub zh" lang="zh-CN">AI 应用开发实习生 · 获转正 offer</p>
@@ -283,24 +324,36 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
           <p class="zh" lang="zh-CN">面向 50 个页面的商家运营平台的 RAG 助手：按路由 ID 与权限绑定切片，Milvus 上做 BM25 + 向量混合召回与重排，
             并实现意图路由与查询改写；同时基于豆包 API 上线了抖音直播 AI 讲解卡片。</p>
         </div>
+        <figure class="photo">
+          <img src="/assets/img/bytedance.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="ByteDance office at Fangheng Fashion Center, Beijing">
+          <figcaption><span class="en">ByteDance, Beijing.</span><span class="zh" lang="zh-CN">字节跳动（北京方恒）。</span> Photo: <a href="https://commons.wikimedia.org/wiki/File:Fangheng_Fashion_Center_with_ByteDance_markings_(20220728154237).jpg">N509FZ</a>, CC BY-SA 4.0</figcaption>
+        </figure>
       </li>
-      <li>
-        <p class="when"><span class="en">Research</span><span class="zh" lang="zh-CN">研究</span></p>
+      <li class="story-row">
         <div class="what">
+          <p class="when"><span class="en">Research</span><span class="zh" lang="zh-CN">研究</span></p>
           <h3 class="en">OxSci &middot; Hangzhou</h3><h3 class="zh" lang="zh-CN">牛津大学校企 OxSci · 杭州</h3>
           <p class="sub en">Research Team Member</p><p class="sub zh" lang="zh-CN">研究团队成员</p>
           <p class="en">Agentic retrieval and long-horizon reasoning for DeepResearch.</p>
           <p class="zh" lang="zh-CN">面向 DeepResearch 的智能体检索与长程推理。</p>
         </div>
+        <figure class="photo">
+          <img src="/assets/img/hangzhou.jpg" width="1100" height="445" loading="lazy" decoding="async" alt="Aerial view of Hangzhou">
+          <figcaption><span class="en">Hangzhou, where the OxSci team is based.</span><span class="zh" lang="zh-CN">杭州（OxSci 团队所在地）。</span> Photo: <a href="https://commons.wikimedia.org/wiki/File:Aerial_panorama_of_West_Lake_and_its_surrounding_mountains._December_2023.jpg">Wanderingchina</a>, CC BY 4.0</figcaption>
+        </figure>
       </li>
-      <li>
-        <p class="when"><span class="en">Internship</span><span class="zh" lang="zh-CN">实习</span></p>
+      <li class="story-row">
         <div class="what">
+          <p class="when"><span class="en">Internship</span><span class="zh" lang="zh-CN">实习</span></p>
           <h3 class="en">JD.com</h3><h3 class="zh" lang="zh-CN">京东</h3>
           <p class="sub en">Algorithm Engineering Intern</p><p class="sub zh" lang="zh-CN">算法工程实习生</p>
           <p class="en">Algorithm deployment and AI engineering.</p>
           <p class="zh" lang="zh-CN">算法部署与 AI 工程。</p>
         </div>
+        <figure class="photo">
+          <img src="/assets/img/jd.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="JD.com Headquarters Building 1, Beijing">
+          <figcaption><span class="en">JD.com Headquarters, Beijing.</span><span class="zh" lang="zh-CN">京东总部大楼（北京）。</span> Photo: <a href="https://commons.wikimedia.org/wiki/File:Building_1,_JD.com_Headquarters_(20240925134055).jpg">N509FZ</a>, CC BY-SA 4.0</figcaption>
+        </figure>
       </li>
     </ol>
   </div>
@@ -309,25 +362,56 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
 <section id="work">
   <div class="rail"><h2><span class="num">05</span><span class="en">Selected work</span><span class="zh" lang="zh-CN">代表项目</span></h2>
     <p class="note"><span class="en">Systems I have built.</span><span class="zh" lang="zh-CN">我做过的系统。</span></p></div>
-  <div class="body cards">
+  <div class="body bento-work">
 
-    <article class="card" id="work-lexbench">
-      <p class="tag">2025.09 &ndash; 2026.04</p>
-      <h3>LexBenchServer</h3>
-      <p class="sub en">Browser-agent evaluation platform</p><p class="sub zh" lang="zh-CN">浏览器 Agent 评测平台</p>
-      <p class="en">A benchmark and harness for browser agents, paired with the Lex moli client. 4017 standardised
-        tasks over three difficulty tiers, including logins and self-built CAPTCHA challenges, with 98.7%
-        annotation accuracy; Agent-TARS, browser-use and skyvern are all adapted and scored. Kestra
-        scheduling raised concurrency tenfold and cut queue time from 32&nbsp;min to 1.8&nbsp;min.</p>
-      <p class="zh" lang="zh-CN">面向浏览器 Agent 的评测基准与执行框架，与 Lex moli 客户端配套。4017 项标准化任务，分三档难度，
-        含登录与自建验证码挑战，标注准确率 98.7%；已适配并评测 Agent-TARS、browser-use 与 skyvern。
-        通过 Kestra 调度将并发提升十倍，排队时间由 32 分钟降至 1.8 分钟。</p>
-      <figure class="fig">
-        <figcaption><span class="en">Queue time</span><span class="zh" lang="zh-CN">排队时间</span></figcaption>
-        <div class="bar"><span><b class="en">Before</b><b class="zh" lang="zh-CN">优化前</b></span><div class="track"><i style="--w:100%"></i></div><em>32 min</em></div>
-        <div class="bar hi"><span><b class="en">After</b><b class="zh" lang="zh-CN">优化后</b></span><div class="track"><i style="--w:5.6%"></i></div><em>1.8 min</em></div>
-      </figure>
-      <p class="stack">Python &middot; Kestra &middot; CI/CD &middot; SDK / CLI</p>
+    <article class="card span-2" id="work-lexbench">
+      <div class="card-split">
+        <div>
+          <p class="tag">2025.09 &ndash; 2026.04</p>
+          <h3>LexBenchServer</h3>
+          <p class="sub en">Browser-agent evaluation platform</p><p class="sub zh" lang="zh-CN">浏览器 Agent 评测平台</p>
+          <p class="en">A benchmark and harness for browser agents, paired with the Lex moli client. 4017 standardised
+            tasks over three difficulty tiers, including logins and self-built CAPTCHA challenges, with 98.7%
+            annotation accuracy; Agent-TARS, browser-use and skyvern are all adapted and scored. Kestra
+            scheduling raised concurrency tenfold and cut queue time from 32&nbsp;min to 1.8&nbsp;min.</p>
+          <p class="zh" lang="zh-CN">面向浏览器 Agent 的评测基准与执行框架，与 Lex moli 客户端配套。4017 项标准化任务，分三档难度，
+            含登录与自建验证码挑战，标注准确率 98.7%；已适配并评测 Agent-TARS、browser-use 与 skyvern。
+            通过 Kestra 调度将并发提升十倍，排队时间由 32 分钟降至 1.8 分钟。</p>
+          <p class="stack">Python &middot; Kestra &middot; CI/CD &middot; SDK / CLI</p>
+        </div>
+        <div class="card-viz">
+          <div class="kpi-big">
+            <strong>4017</strong>
+            <small><span class="en">Standardised tasks &middot; 98.7% accuracy</span><span class="zh" lang="zh-CN">标准化任务 &middot; 98.7% 标注准确率</span></small>
+          </div>
+          <figure class="fig">
+            <figcaption><span class="en">Queue time (10&times; concurrency)</span><span class="zh" lang="zh-CN">排队时间（10 倍并发）</span></figcaption>
+            <div class="bar"><span><b class="en">Before</b><b class="zh" lang="zh-CN">优化前</b></span><div class="track"><i style="--w:100%"></i></div><em>32 min</em></div>
+            <div class="bar hi"><span><b class="en">After</b><b class="zh" lang="zh-CN">优化后</b></span><div class="track"><i style="--w:5.6%"></i></div><em>1.8 min</em></div>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="card span-2">
+      <div class="card-split">
+        <div>
+          <p class="tag">2026.06 &ndash; 2026.07</p>
+          <h3 class="en">Tongren Hospital</h3><h3 class="zh" lang="zh-CN">北京同仁医院</h3>
+          <p class="sub en">AI standardised patients for ophthalmology teaching</p><p class="sub zh" lang="zh-CN">眼科教学 AI 标准化病人</p>
+          <p class="en">Four role agents and six patient personas, each with its own initial state and expected number
+            of consultation turns. A digital-twin state machine evolves trust from empathy, relevance and
+            follow-up depth; case facts unlock through a scored four-level release model, so hidden history
+            never leaks early. Seven process metrics are weighted into the final score.</p>
+          <p class="zh" lang="zh-CN">四个角色 Agent 与六种患者人设，各有初始状态与预期问诊轮数。数字孪生状态机依据共情、相关性与追问深度演化信任度；
+            病例事实通过带评分的四级释放模型逐步解锁，隐藏病史不会过早泄露。七项过程指标加权计入最终得分。</p>
+          <p class="stack">Multi-agent &middot; State machine &middot; Redis</p>
+        </div>
+        <figure class="photo">
+          <img src="/assets/img/tongren.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="Beijing Tongren Hospital main building">
+          <figcaption><span class="en">Beijing Tongren Hospital.</span><span class="zh" lang="zh-CN">北京同仁医院。</span> Photo: <a href="https://commons.wikimedia.org/wiki/File:Beijing_Tongren_Hospital_(20201224151518).jpg">N509FZ</a>, CC BY-SA 4.0</figcaption>
+        </figure>
+      </div>
     </article>
 
     <article class="card">
@@ -346,23 +430,6 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
     </article>
 
     <article class="card">
-      <p class="tag">2026.06 &ndash; 2026.07</p>
-      <h3 class="en">Tongren Hospital</h3><h3 class="zh" lang="zh-CN">北京同仁医院</h3>
-      <p class="sub en">AI standardised patients for ophthalmology teaching</p><p class="sub zh" lang="zh-CN">眼科教学 AI 标准化病人</p>
-      <p class="en">Four role agents and six patient personas, each with its own initial state and expected number
-        of consultation turns. A digital-twin state machine evolves trust from empathy, relevance and
-        follow-up depth; case facts unlock through a scored four-level release model, so hidden history
-        never leaks early. Seven process metrics are weighted into the final score.</p>
-      <p class="zh" lang="zh-CN">四个角色 Agent 与六种患者人设，各有初始状态与预期问诊轮数。数字孪生状态机依据共情、相关性与追问深度演化信任度；
-        病例事实通过带评分的四级释放模型逐步解锁，隐藏病史不会过早泄露。七项过程指标加权计入最终得分。</p>
-      <figure class="photo">
-        <img src="/assets/img/tongren.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="Beijing Tongren Hospital main building">
-        <figcaption><span class="en">Beijing Tongren Hospital.</span><span class="zh" lang="zh-CN">北京同仁医院。</span> Photo: <a href="https://commons.wikimedia.org/wiki/File:Beijing_Tongren_Hospital_(20201224151518).jpg">N509FZ</a>, CC BY-SA 4.0</figcaption>
-      </figure>
-      <p class="stack">Multi-agent &middot; State machine &middot; Redis</p>
-    </article>
-
-    <article class="card">
       <p class="tag">2024.09 &ndash; 2025.04</p>
       <h3 class="en">Smart shuttlecock platform</h3><h3 class="zh" lang="zh-CN">智慧毽球服务平台</h3>
       <p class="sub en">National undergraduate innovation program &middot; project lead</p>
@@ -375,7 +442,7 @@ var z=r.id==="l-zh";d.documentElement.lang=z?"zh-CN":"en";try{localStorage.setIt
       <p class="stack">YOLOv12 &middot; Edge inference &middot; Software copyright</p>
     </article>
 
-    <article class="card">
+    <article class="card span-2-md">
       <p class="tag"><span class="en">Research</span><span class="zh" lang="zh-CN">研究</span></p>
       <h3 class="en">N&uuml;shu script recognition</h3><h3 class="zh" lang="zh-CN">女书文字识别</h3>
       <p class="sub en">Interaction and error correction</p><p class="sub zh" lang="zh-CN">交互与纠错</p>

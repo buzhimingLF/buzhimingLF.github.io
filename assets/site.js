@@ -12,7 +12,7 @@
   /* smooth scroll */
   var lenis = null;
   if (window.Lenis) {
-    lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    lenis = new Lenis({ duration: 1.2, smoothWheel: true });
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
@@ -24,71 +24,98 @@
     });
   }
 
+  /* hero right visual entrance */
+  gsap.from(".bento-tile", {
+    y: 28, opacity: 0, scale: .97, duration: 1.0, stagger: .12, delay: .25, ease: ease
+  });
+  gsap.from(".hero-visual .stats > div", {
+    y: 16, opacity: 0, duration: .8, stagger: .08, delay: .5, ease: ease
+  });
+
   /* count-up numbers in the hero */
   $("[data-count]").forEach(function (el) {
     var n = parseFloat(el.getAttribute("data-count")), dec = +el.getAttribute("data-dec") || 0, o = { v: 0 };
     el.textContent = (0).toFixed(dec);
-    gsap.to(o, { v: n, duration: 1.8, delay: .7, ease: "power2.out",
+    gsap.to(o, {
+      v: n, duration: 1.8, delay: .65, ease: "power2.out",
       onUpdate: function () { el.textContent = o.v.toFixed(dec); },
-      onComplete: function () { el.textContent = n.toFixed(dec); } });
+      onComplete: function () { el.textContent = n.toFixed(dec); }
+    });
   });
 
   /* keyword band slides with scroll */
   var track = d.querySelector(".band-track");
-  if (track) gsap.fromTo(track, { xPercent: 0 }, { xPercent: -42, ease: "none",
-    scrollTrigger: { trigger: ".band", start: "top bottom", end: "bottom top", scrub: .6 } });
+  if (track) {
+    gsap.fromTo(track, { xPercent: 0 }, {
+      xPercent: -45, ease: "none",
+      scrollTrigger: { trigger: ".band", start: "top bottom", end: "bottom top", scrub: .5 }
+    });
+  }
 
-  /* hero drifts away as you leave it */
-  gsap.to(".hero-copy", { yPercent: -6, opacity: .25, ease: "none",
-    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  /* hero gently recedes as you scroll past it */
+  gsap.to(".hero-grid", {
+    yPercent: -5, opacity: .3, scale: .985, ease: "none",
+    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
+  });
 
-  /* chapter reveals */
+  /* chapter reveals + scrubbed section rule */
   $("section").forEach(function (sec) {
-    gsap.from($(".rail > *", sec), { y: 24, opacity: 0, duration: 1, ease: ease, stagger: .1,
-      scrollTrigger: { trigger: sec, start: "top 78%", once: true } });
-    $(".body > p, .interests > li, .rows > li, .pubs > li, .honors li, .elsewhere li, .footnote", sec)
-      .forEach(function (el) {
-        gsap.from(el, { y: 34, opacity: 0, duration: .95, ease: ease,
-          scrollTrigger: { trigger: el, start: "top 90%", once: true } });
+    gsap.from($(".rail > *", sec), {
+      y: 26, opacity: 0, duration: .95, ease: ease, stagger: .1,
+      scrollTrigger: { trigger: sec, start: "top 80%", once: true }
+    });
+
+    $(".body > p, .cols-2 > div, .interests > li, .media-card, .story-row, .pubs > li, .honors li, .elsewhere li, .footnote", sec)
+      .forEach(function (el, idx) {
+        gsap.from(el, {
+          y: 36, opacity: 0, scale: .985, duration: .9, delay: (idx % 3) * .06, ease: ease,
+          scrollTrigger: { trigger: el, start: "top 90%", once: true }
+        });
       });
   });
 
-  /* photos wipe in, then settle */
+  /* photos: curtain wipe-in + continuous scroll parallax */
   $(".photo img").forEach(function (img) {
-    gsap.from(img, { clipPath: "inset(0 100% 0 0)", scale: 1.15, duration: 1.4, ease: "power4.out",
-      scrollTrigger: { trigger: img, start: "top 88%", once: true } });
+    gsap.from(img, {
+      clipPath: "inset(0 100% 0 0)", duration: 1.25, ease: "power4.out",
+      scrollTrigger: { trigger: img, start: "top 88%", once: true }
+    });
+    gsap.fromTo(img, { yPercent: -5 }, {
+      yPercent: 5, ease: "none",
+      scrollTrigger: { trigger: img.parentNode, start: "top bottom", end: "bottom top", scrub: true }
+    });
+  });
+
+  /* bento work cards */
+  $(".bento-work .card").forEach(function (c, idx) {
+    gsap.from(c, {
+      y: 42, opacity: 0, scale: .975, duration: .95, delay: (idx % 2) * .08, ease: ease,
+      scrollTrigger: { trigger: c, start: "top 90%", once: true }
+    });
   });
 
   /* data bars grow */
   $(".bar i").forEach(function (i) {
-    gsap.from(i, { scaleX: 0, duration: 1.4, ease: "power3.out", transformOrigin: "0 50%",
-      scrollTrigger: { trigger: i, start: "top 94%", once: true } });
-  });
-
-  /* card deck: earlier cards sink back as the next one arrives */
-  var cards = $(".card");
-  cards.forEach(function (c, k) {
-    if (k === cards.length - 1) return;
-    gsap.to(c, { scale: .955, ease: "none",
-      scrollTrigger: { trigger: cards[k + 1], start: "top bottom", end: "top 20%", scrub: true } });
-  });
-  cards.forEach(function (c) {
-    gsap.from(c, { opacity: 0, y: 40, duration: .9, ease: ease,
-      scrollTrigger: { trigger: c, start: "top 92%", once: true } });
+    gsap.from(i, {
+      scaleX: 0, duration: 1.3, ease: "power3.out", transformOrigin: "0 50%",
+      scrollTrigger: { trigger: i, start: "top 94%", once: true }
+    });
   });
 
   /* chapter index */
   var links = $(".index a");
   $("section").forEach(function (sec) {
-    ScrollTrigger.create({ trigger: sec, start: "top 55%", end: "bottom 55%",
+    ScrollTrigger.create({
+      trigger: sec, start: "top 55%", end: "bottom 55%",
       onToggle: function (self) {
         links.forEach(function (a) {
           if (a.getAttribute("href") === "#" + sec.id) a.classList.toggle("on", self.isActive);
         });
-      } });
+      }
+    });
   });
 
   /* layout changes (language switch, late images) */
-  $(".sw").forEach(function (r) { r.addEventListener("change", function () { setTimeout(ScrollTrigger.refresh, 50); }); });
+  $(".sw").forEach(function (r) { r.addEventListener("change", function () { setTimeout(ScrollTrigger.refresh, 60); }); });
   addEventListener("load", function () { ScrollTrigger.refresh(); });
 })();
