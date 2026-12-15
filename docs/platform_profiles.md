@@ -54,8 +54,7 @@ Computer Vision
 Scholar 只收已发表/已录用的条目，**不要**在主页上加在投稿。
 等中稿后再 Add；现在主页和 Scholar 之间靠 Homepage 字段 + 论文条目建立关联即可。
 
-如果审稿期间需要在主页上标注作者身份，页面里已经写了
-`Haijun Huang (first author) — manuscript in preparation, targeting ACL`，不需要动 Scholar。
+主页上该条目标注为 `Haijun Huang (first author) — ACL`，Scholar 不需要动。
 
 ---
 
