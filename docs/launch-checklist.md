@@ -1,16 +1,7 @@
 # 5 分钟上线核对清单
 
-前提：`index.html` 里的 `YOUR_PUBLIC_EMAIL` 已替换成真实公开邮箱，
-并已取消 hero 与 Contact 两处 Email 的注释。如果暂时不公开邮箱，
-保持注释即可，页面不会出现空链接或占位文字。
-
-检查命令：
-
-```bash
-grep -n "YOUR_PUBLIC_EMAIL\|mailto:" index.html
-```
-
-输出里只允许出现 mailto 的真实地址；出现 `YOUR_PUBLIC_EMAIL` 就还没改完。
+邮箱（`264712142@csu.edu.cn`）已上线。唯一还没接的是 Google Scholar 链接，
+建好主页后用 `grep -n "SCHOLAR_ID" index.html` 找到注释块，填入 `user=` 参数再取消注释。
 
 ---
 
@@ -119,8 +110,8 @@ PY
 1. https://ziyuan.baidu.com → 添加站点 `https://buzhimingLF.github.io/`。
 2. 验证方式选 **HTML 标签**，粘到 `<!-- <meta name="baidu-site-verification" ...> -->` 位置。
 3. **普通收录 → sitemap** → 提交 `https://buzhimingLF.github.io/sitemap.xml`。
-4. 百度对 GitHub Pages 的抓取速度不稳定，通常需要 2–6 周；知乎文章是百度侧更快的入口，
-   所以第 4 步的平台文案要尽早发。
+4. 百度对 GitHub Pages 的抓取速度不稳定，通常需要 2–6 周。如果之后想加速，
+   可以在任意被百度高频收录的中文平台发一篇实名文章，指向主页。
 
 ---
 
@@ -150,5 +141,5 @@ PY
    - Company：`@Central South University`
    - Location：`Changsha, China`
    - Website：`https://buzhimingLF.github.io/`
-3. **发平台文案**：按 `docs/platform_profiles.md` 的顺序填 ORCID → Scholar → LinkedIn → 知乎，
-   每填完一个，回到 `index.html` 的 `sameAs` 数组里补一条链接。
+3. **建 Scholar 主页**：按 `docs/platform_profiles.md` 操作，拿到 `user=` ID 后填进
+   `index.html` 的注释块，并回到 `sameAs` 数组补充链接。

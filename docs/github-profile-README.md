@@ -8,8 +8,8 @@ call tools and act over long horizons. I built **LexBenchServer**, a 4017-task
 browser-agent benchmark, a multi-agent platform for ADHD families, and an AI
 standardised-patient platform for clinical teaching; at ByteDance I shipped a
 RAG assistant and AI image generation for merchant tools. My published work
-applies small-object detection to sports video, and a fact-correction study on
-multimodal LLM reasoning is under review at ACL. Before
+applies small-object detection to sports video, and I am first author of a
+fact-correction study on multimodal LLM reasoning in preparation for ACL. Before
 CSU I studied Network Engineering at **South-Central Minzu University**, where I
 ranked **1/74** in my major (GPA 4.10/5.0) and received the university's
 President's Scholarship. I have worked as an algorithm/AI intern at **JD.com**,
