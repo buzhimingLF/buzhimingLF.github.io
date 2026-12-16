@@ -126,8 +126,8 @@ d.addEventListener("DOMContentLoaded",function(){
     <a class="brand" href="#top">HH<span class="dot">.</span></a>
     <span class="status-pill">
       <i class="pulse" aria-hidden="true"></i>
-      <span class="en">Multimodal AI &amp; Agent Systems</span>
-      <span class="zh" lang="zh-CN">多模态 AI 与智能体系统</span>
+      <span class="en">Multimodal &amp; Agent Algorithms</span>
+      <span class="zh" lang="zh-CN">多模态与智能体算法</span>
     </span>
   </div>
   <nav class="top-nav" aria-label="Primary">
@@ -149,6 +149,7 @@ d.addEventListener("DOMContentLoaded",function(){
 </header>
 
 <div class="ambient" aria-hidden="true">
+  <canvas id="scene-3d"></canvas>
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
   <div class="grid-bg"></div>
@@ -156,7 +157,7 @@ d.addEventListener("DOMContentLoaded",function(){
 
 <div class="shell" id="top">
 
-<header class="hero">
+<header class="hero" data-theme-bg="hero">
   <div class="hero-grid">
     <div class="hero-copy">
       <div class="eyebrow">
@@ -165,30 +166,30 @@ d.addEventListener("DOMContentLoaded",function(){
       </div>
       <h1>Haijun&nbsp;Huang <span class="cjk" lang="zh-CN">黄海军</span></h1>
       <p class="role">
-        <span class="en">Engineering <strong class="grad-txt">reliable multimodal reasoning</strong> and <strong class="grad-txt">self-evolving AI agents</strong></span>
-        <span class="zh" lang="zh-CN">构建<strong class="grad-txt">可验证的多模态推理</strong>与<strong class="grad-txt">自进化 AI Agent 系统</strong></span>
+        <span class="en">Researching <strong class="grad-txt">multimodal reasoning algorithms</strong> and <strong class="grad-txt">self-evolving AI agents</strong></span>
+        <span class="zh" lang="zh-CN">专注<strong class="grad-txt">多模态推理算法</strong>与<strong class="grad-txt">自进化 AI Agent 算法</strong></span>
       </p>
-      <p class="lede en">From first-author VLM reasoning research and 4,017-task browser-agent benchmarks to production Agent self-evolution at JD JoyCode, 3D occupancy at Momenta, and hybrid RAG at ByteDance.</p>
-      <p class="lede zh" lang="zh-CN">聚焦视觉语言推理与长程智能体系统：涵盖 ACL 一作论文、4017 项任务浏览器 Agent 评测基准，以及京东 JoyCode Agent 算法、Momenta 纯视觉 3D 占用预测与字节跳动混合 RAG 系统的工业级落地。</p>
+      <p class="lede en">From first-author VLM reasoning research and 4,017-task agent evaluation to production Agent skill self-evolution &amp; auto-model routing at JD JoyCode, 3D occupancy at Momenta, and hybrid RAG at ByteDance.</p>
+      <p class="lede zh" lang="zh-CN">聚焦视觉语言推理与长程智能体算法：涵盖 ACL 一作论文、4017 项任务智能体评测基准，以及京东 JoyCode Agent 自进化与 Auto 模型策略、Momenta 纯视觉 3D 占用预测与字节跳动混合 RAG 算法落地。</p>
 
       <ul class="glance en">
         <li><span class="g-dot"></span><span><strong>ACL First Author</strong> &middot; Language-prior correction via deterministic execution</span></li>
-        <li><span class="g-dot"></span><span><strong>JD JoyCode &middot; Momenta &middot; ByteDance</strong> (return offer)</span></li>
-        <li><span class="g-dot"></span><span><strong>LexBenchServer</strong> &middot; 4,017 tasks, 10&times; Kestra concurrency (32m &rarr; 1.8m)</span></li>
+        <li><span class="g-dot"></span><span><strong>JD JoyCode &middot; Momenta &middot; ByteDance</strong> &middot; Agent, 3D perception &amp; RAG algorithms</span></li>
+        <li><span class="g-dot"></span><span><strong>LexBenchServer</strong> &middot; 4,017 browser-agent tasks, 10&times; concurrency (32m &rarr; 1.8m)</span></li>
         <li><span class="g-dot"></span><span><strong>Rank 1/74 &middot; GPA 4.10/5.0</strong> &middot; President&rsquo;s Scholarship (9/university)</span></li>
       </ul>
       <ul class="glance zh" lang="zh-CN">
-        <li><span class="g-dot"></span><span><strong>ACL 在投第一作者</strong> &middot; 基于确定性程序执行的多模态语言先验校正</span></li>
-        <li><span class="g-dot"></span><span><strong>京东 JoyCode &middot; Momenta &middot; 字节跳动</strong>（获转正 offer）</span></li>
-        <li><span class="g-dot"></span><span><strong>LexBenchServer</strong> &middot; 4017 项任务，Kestra 10 倍并发（32m &rarr; 1.8m）</span></li>
+        <li><span class="g-dot"></span><span><strong>ACL 第一作者</strong> &middot; 基于确定性程序执行的多模态语言先验校正算法</span></li>
+        <li><span class="g-dot"></span><span><strong>京东 JoyCode &middot; Momenta &middot; 字节跳动</strong> &middot; Agent、3D 感知与 RAG 算法研发</span></li>
+        <li><span class="g-dot"></span><span><strong>LexBenchServer</strong> &middot; 4017 项评测任务，10 倍并发调度（32m &rarr; 1.8m）</span></li>
         <li><span class="g-dot"></span><span><strong>专业第 1/74 &middot; 绩点 4.10/5.0</strong> &middot; 校长奖学金（全校 9 人）&amp; 国家奖学金</span></li>
       </ul>
 
       <nav class="contact" aria-label="Contact">
-        <a class="cta-primary" href="mailto:264712142@csu.edu.cn"><span class="en">Get in touch</span><span class="zh" lang="zh-CN">联系邮箱</span></a>
-        <a href="https://github.com/buzhimingLF">GitHub</a>
-        <a href="https://dblp.org/rec/conf/cgi/MaZHCSHSZYZ25">DBLP</a>
-        <a href="https://doi.org/10.1007/978-3-032-22264-0_8">DOI</a>
+        <a class="cta-primary" href="mailto:264712142@csu.edu.cn"><span class="en">Email</span><span class="zh" lang="zh-CN">联系邮箱</span></a>
+        <a href="https://github.com/buzhimingLF" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://dblp.org/rec/conf/cgi/MaZHCSHSZYZ25" target="_blank" rel="noopener noreferrer">DBLP</a>
+        <a href="https://doi.org/10.1007/978-3-032-22264-0_8" target="_blank" rel="noopener noreferrer">DOI</a>
       </nav>
     </div>
 
@@ -196,7 +197,7 @@ d.addEventListener("DOMContentLoaded",function(){
       <div class="bento-photos">
         <figure class="bento-tile wide" data-tilt>
           <img src="/assets/img/lidar.jpg" width="1100" height="618" decoding="async" alt="3D LiDAR point cloud perception">
-          <figcaption><span class="en">3D Perception &amp; Agent Systems</span><span class="zh" lang="zh-CN">3D 感知与智能体系统</span></figcaption>
+          <figcaption><span class="en">3D Perception &amp; Multimodal Reasoning</span><span class="zh" lang="zh-CN">3D 感知与多模态推理</span></figcaption>
         </figure>
         <figure class="bento-tile" data-tilt>
           <img src="/assets/img/csu-gate.jpg" width="1100" height="733" decoding="async" alt="Central South University main gate">
@@ -218,8 +219,8 @@ d.addEventListener("DOMContentLoaded",function(){
 </header>
 
 <div class="band" aria-hidden="true"><div class="band-track">
-  <span>Multimodal Reasoning</span><span>Skill Self-Evolution</span><span>Auto-Model Routing</span><span>3D Occupancy</span><span>Browser Benchmarks</span><span>Hybrid RAG</span><span>LangGraph</span>
-  <span>Multimodal Reasoning</span><span>Skill Self-Evolution</span><span>Auto-Model Routing</span><span>3D Occupancy</span><span>Browser Benchmarks</span><span>Hybrid RAG</span><span>LangGraph</span>
+  <span>Skill Self-Evolution</span><span>Auto-Model Routing</span><span>Multimodal Reasoning</span><span>Language-Prior Correction</span><span>3D Occupancy</span><span>Agentic Hybrid RAG</span><span>LangGraph</span>
+  <span>Skill Self-Evolution</span><span>Auto-Model Routing</span><span>Multimodal Reasoning</span><span>Language-Prior Correction</span><span>3D Occupancy</span><span>Agentic Hybrid RAG</span><span>LangGraph</span>
 </div></div>
 
 <nav class="index" aria-label="Sections">
@@ -235,58 +236,58 @@ d.addEventListener("DOMContentLoaded",function(){
 
 <main id="main">
 
-<section id="about">
+<section id="about" data-theme-bg="about">
   <div class="rail"><h2><span class="num">01</span><span class="en">About</span><span class="zh" lang="zh-CN">简介</span></h2>
-    <p class="note"><span class="en">Who I am</span><span class="zh" lang="zh-CN">我是谁</span></p></div>
+    <p class="note"><span class="en">Algorithmic profile</span><span class="zh" lang="zh-CN">算法视角与背景</span></p></div>
   <div class="body">
-    <p class="pull en">Between perception and agents: can a model actually use the visual fact it already knows, and can an agent evolve the skills and routing policies to act reliably?</p>
-    <p class="pull zh" lang="zh-CN">介于感知与智能体之间：模型能否真正用上它已掌握的视觉事实？智能体又能否通过自进化与模型决策策略可靠地完成长程任务？</p>
+    <p class="pull en">Bridging multimodal perception and autonomous agents: ensuring models faithfully reason over extracted visual facts while agents self-evolve skills and routing policies.</p>
+    <p class="pull zh" lang="zh-CN">连接多模态感知与智能体决策：让模型真正用上已抽取的视觉事实，也让智能体通过 Skill 自进化与 Auto 模型策略持续提升推理与执行上限。</p>
     <div class="cols-2">
       <div class="glass-panel">
-        <h4 class="panel-kicker"><span class="en">Research Focus</span><span class="zh" lang="zh-CN">科研方向</span></h4>
-        <p class="en">I am a Computer Science M.S. student at <strong>Central South University</strong>, advised by <strong>Prof. Minlie Huang</strong> of Tsinghua University (dialogue systems &amp; LLMs). My work bridges multimodal reasoning and agentic infrastructure: isolating why VLMs ignore extracted facts, and building measurable, self-evolving agent harnesses.</p>
-        <p class="zh" lang="zh-CN">我就读于<strong>中南大学</strong>计算机学院，导师为清华大学<strong>黄民烈教授</strong>（主攻对话系统与大模型）。我的工作连接多模态推理与智能体基础设施：分离视觉语言模型「事实缺失」与「事实未用」的失败模式，并构建可度量、可自进化的 Agent 系统。</p>
+        <h4 class="panel-kicker"><span class="en">Algorithmic Focus</span><span class="zh" lang="zh-CN">算法研究方向</span></h4>
+        <p class="en">I am a Computer Science M.S. student at <strong>Central South University</strong>, advised by <strong>Prof. Minlie Huang</strong> of Tsinghua University (dialogue systems &amp; LLMs). My work focuses on multimodal LLM reasoning (isolating fact extraction from constraint execution), agentic skill self-evolution, auto-model routing &amp; training, and 3D temporal perception.</p>
+        <p class="zh" lang="zh-CN">我就读于<strong>中南大学</strong>计算机学院，导师为清华大学<strong>黄民烈教授</strong>（主攻对话系统与大模型）。研究与工程聚焦于多模态推理纠偏（分离事实抽取与逻辑执行）、Agent Skill 自进化、Auto 模型决策与训练，以及时序 3D 视觉感知算法。</p>
       </div>
       <div class="glass-panel">
-        <h4 class="panel-kicker"><span class="en">Academic Foundation</span><span class="zh" lang="zh-CN">学术履历</span></h4>
-        <p class="en">I graduated first in Network Engineering at <strong>South-Central Minzu University</strong> (<strong>rank 1/74</strong>, <strong>GPA 4.10/5.0</strong>, Outstanding Graduate), recommended to CSU without the entrance exam. Recipient of the President&rsquo;s Scholarship (nine university-wide), National Scholarship, and National Inspirational Scholarship, with 31 undergraduate honors.</p>
+        <h4 class="panel-kicker"><span class="en">Academic Foundation</span><span class="zh" lang="zh-CN">学术与竞赛基础</span></h4>
+        <p class="en">Graduated first in Network Engineering at <strong>South-Central Minzu University</strong> (<strong>rank 1/74</strong>, <strong>GPA 4.10/5.0</strong>, Outstanding Graduate), recommended to CSU without the entrance exam. Recipient of the President&rsquo;s Scholarship (nine university-wide), National Scholarship, and National Inspirational Scholarship, with 31 undergraduate honors.</p>
         <p class="zh" lang="zh-CN">本科毕业于<strong>中南民族大学</strong>网络工程专业，<strong>专业排名 1/74</strong>，学分绩点 <strong>4.10/5.0</strong>，获优秀毕业生并以推免资格保研至中南大学。曾获校长奖学金（全校 9 人）、国家奖学金与国家励志奖学金，本科累计获奖 31 项。</p>
       </div>
     </div>
     <div class="stack-strip">
-      <span>PyTorch</span><span>LangGraph</span><span>Milvus 2.3</span><span>Playwright</span><span>Kestra</span><span>Redis</span><span>MySQL</span><span>YOLOv12</span><span>OpenCV</span><span>CI/CD</span>
+      <span>Skill Self-Evolution</span><span>Auto-Model Routing</span><span>Auto-Model Training</span><span>Language-Prior Correction</span><span>Neuro-Symbolic Execution</span><span>LangGraph State Machines</span><span>Multi-Agent Orchestration</span><span>Hybrid Dense + BM25 RAG</span><span>Cross-Encoder Reranking</span><span>10-Frame 3D Occupancy</span><span>Space-Filling Curve LiDAR</span><span>Small-Object Attention</span>
     </div>
   </div>
 </section>
 
-<section id="research">
+<section id="research" data-theme-bg="research">
   <div class="rail"><h2><span class="num">02</span><span class="en">Research</span><span class="zh" lang="zh-CN">研究</span></h2>
-    <p class="note"><span class="en">Three core questions driving my work.</span><span class="zh" lang="zh-CN">驱动我研究与工程的三个核心问题。</span></p></div>
+    <p class="note"><span class="en">Three core algorithmic directions.</span><span class="zh" lang="zh-CN">核心算法主线。</span></p></div>
   <div class="body">
     <ol class="interests">
       <li class="card-hover">
         <span class="idx">02.1</span>
-        <h3 class="en">Multimodal Reasoning</h3><h3 class="zh" lang="zh-CN">多模态推理与纠偏</h3>
-        <p class="en">Error rates conflate missing facts with unused facts. My ACL manuscript extracts visual objects, attributes, and relations once, then executes deterministic and/or/not constraints &mdash; overriding answers only under unambiguous evidence.</p>
-        <p class="zh" lang="zh-CN">传统错误率混淆了「事实未提取」与「事实已提取却未被使用」。我的 ACL 投稿先抽取对象、属性与关系事实，再以确定性程序执行与/或/非约束，仅在证据明确时覆盖原答案。</p>
+        <h3 class="en">Multimodal Reasoning &amp; Neuro-Symbolic Correction</h3><h3 class="zh" lang="zh-CN">多模态推理与神经符号纠偏</h3>
+        <p class="en">Separates missing visual perception from extracted-but-unused facts. Extracts structured objects, attributes, and relations once, then executes deterministic and/or/not constraints &mdash; overriding predictions only on unambiguous evidence.</p>
+        <p class="zh" lang="zh-CN">解耦视觉大模型「事实抽取失败」与「事实未参与推理」两类错误：一次性抽取对象、属性与关系事实，再由确定性程序执行与/或/非逻辑约束，仅在证据充分时修正原答案。</p>
       </li>
       <li class="card-hover">
         <span class="idx">02.2</span>
-        <h3 class="en">Self-Evolving &amp; Measurable Agents</h3><h3 class="zh" lang="zh-CN">自进化与可度量的智能体</h3>
-        <p class="en">From <a href="#work-lexbench">LexBenchServer</a> (4,017 standardized browser-agent tasks with logins and custom CAPTCHAs) to JoyCode&rsquo;s skill self-evolution and auto-model routing &mdash; making agent capability quantifiable and self-improving.</p>
-        <p class="zh" lang="zh-CN">从 <a href="#work-lexbench">LexBenchServer</a>（4017 条含登录与自研验证码的浏览器 Agent 评测集）到京东 JoyCode 的 Skill 自进化与 Auto 模型决策，让智能体能力既可量化又能持续演化。</p>
+        <h3 class="en">Self-Evolving &amp; Multi-Agent Algorithms</h3><h3 class="zh" lang="zh-CN">自进化与多智能体协同算法</h3>
+        <p class="en">From JoyCode&rsquo;s trajectory-driven skill self-evolution and auto-model routing/training to multi-agent state machines (LangGraph, digital-twin trust dynamics, and <a href="#work-lexbench">LexBenchServer</a> evaluation).</p>
+        <p class="zh" lang="zh-CN">涵盖京东 JoyCode 的轨迹驱动 Skill 自进化、Auto 模型路由策略与训练，以及多智能体状态机、数字孪生信任演化与 <a href="#work-lexbench">LexBenchServer</a> 全流程评测体系。</p>
       </li>
       <li class="card-hover">
         <span class="idx">02.3</span>
-        <h3 class="en">Perception Under Occlusion</h3><h3 class="zh" lang="zh-CN">遮挡与长尾下的视觉感知</h3>
-        <p class="en">Dense, fast, occluded targets &mdash; from shuttlecocks in play (CGI 2025, 80&times;80 branch + trajectory filtering) to 10-frame temporal 3D occupancy prediction and LiDAR segmentation at Momenta.</p>
-        <p class="zh" lang="zh-CN">面向高速、密集与遮挡目标：涵盖 CGI 2025 论文的 80&times;80 高分辨率毽球检测与轨迹过滤，以及 Momenta 的 10 帧时序 3D 占用预测与激光雷达语义分割。</p>
+        <h3 class="en">3D Temporal &amp; Small-Object Perception</h3><h3 class="zh" lang="zh-CN">时序 3D 与小目标视觉感知</h3>
+        <p class="en">10-frame temporal fusion for camera-only 3D occupancy, space-filling curve LiDAR point-cloud serialization (Z-order / Hilbert), and high-resolution attention + trajectory filtering for occluded small objects (CGI 2025).</p>
+        <p class="zh" lang="zh-CN">覆盖纯视觉 10 帧时序 3D 占用预测、基于空间填充曲线（Z-order / Hilbert）的激光雷达点云分割，以及高分辨率注意力分支与轨迹滤波小目标检测（CGI 2025）。</p>
       </li>
     </ol>
   </div>
 </section>
 
-<section id="education">
+<section id="education" data-theme-bg="edu">
   <div class="rail"><h2><span class="num">03</span><span class="en">Education</span><span class="zh" lang="zh-CN">教育</span></h2>
     <p class="note"><span class="en">Ranked 1/74, recommended to CSU.</span><span class="zh" lang="zh-CN">专业第一（1/74），推免保研至中南大学。</span></p></div>
   <div class="body">
@@ -322,9 +323,9 @@ d.addEventListener("DOMContentLoaded",function(){
   </div>
 </section>
 
-<section id="experience">
+<section id="experience" data-theme-bg="exp">
   <div class="rail"><h2><span class="num">04</span><span class="en">Experience</span><span class="zh" lang="zh-CN">经历</span></h2>
-    <p class="note"><span class="en">Industry engineering &amp; research.</span><span class="zh" lang="zh-CN">工业界实习与科研经历。</span></p></div>
+    <p class="note"><span class="en">Algorithm engineering across industry &amp; research.</span><span class="zh" lang="zh-CN">工业界算法实习与科研经历。</span></p></div>
   <div class="body">
     <ol class="story-rows">
 
@@ -332,21 +333,21 @@ d.addEventListener("DOMContentLoaded",function(){
         <div class="what">
           <div class="exp-head">
             <span class="when"><span class="en">Internship</span><span class="zh" lang="zh-CN">实习</span></span>
-            <span class="pill-tag">JoyCode</span>
+            <span class="pill-tag accent">JoyCode</span>
           </div>
           <h3 class="en">JD.com &middot; JoyCode</h3><h3 class="zh" lang="zh-CN">京东 &middot; JoyCode 部门</h3>
           <p class="sub en">JoyCode Agent Algorithm Intern</p><p class="sub zh" lang="zh-CN">JoyCode Agent 算法开发实习生</p>
           <ul class="detail-list en">
-            <li><strong>Skill Self-Evolution:</strong> Designed closed-loop skill extraction, verification, and iterative refinement pipelines so coding and workflow agents accumulate reusable skills from execution trajectories.</li>
-            <li><strong>Auto-Model Decision Policy:</strong> Built adaptive model-routing policies balancing reasoning depth, tool-call reliability, latency, and compute cost across heterogeneous tasks.</li>
-            <li><strong>Auto-Model Training:</strong> Engineered training data synthesis and policy/model optimization loops powering automated model selection in production.</li>
+            <li><strong>Skill Self-Evolution:</strong> Designed closed-loop skill extraction, verification, and iterative refinement algorithms so coding agents distill and evolve reusable skills from execution trajectories.</li>
+            <li><strong>Auto-Model Decision Policy:</strong> Formulated adaptive routing policies that dynamically select optimal foundation models across task complexity, reasoning depth, and latency constraints.</li>
+            <li><strong>Auto-Model Training:</strong> Built preference/trajectory data synthesis and policy optimization pipelines to continuously calibrate automated model routing in production.</li>
           </ul>
           <ul class="detail-list zh" lang="zh-CN">
-            <li><strong>Skill 自进化：</strong>负责 JoyCode Agent 技能自进化算法，从执行轨迹中自动沉淀、验证并持续迭代可复用的 Agent Skill。</li>
-            <li><strong>Auto 模型决策策略：</strong>设计面向多复杂度任务的动态路由与决策策略，协同优化推理精度、工具调用稳定性与推理成本。</li>
-            <li><strong>Auto 模型训练：</strong>构建高质量路由与决策样本合成及模型训练流水线，支撑生产环境下的自动模型调度。</li>
+            <li><strong>Skill 自进化算法：</strong>负责 JoyCode Agent 技能自进化机制，从执行轨迹中自动抽取、验证并持续迭代可复用的 Agent Skill。</li>
+            <li><strong>Auto 模型决策策略：</strong>设计面向多难度编码与工具调用任务的动态路由与决策策略，联合优化推理精度与计算开销。</li>
+            <li><strong>Auto 模型训练：</strong>构建高质量决策轨迹数据合成与策略模型训练流水线，持续提升自动模型调度稳定性。</li>
           </ul>
-          <p class="stack">JoyCode Agent &middot; Skill Self-Evolution &middot; Auto-Model Routing &amp; Training</p>
+          <p class="stack">Skill Self-Evolution &middot; Auto-Model Decision Policy &middot; Auto-Model Training &middot; Agentic Policy Optimization</p>
         </div>
         <figure class="photo">
           <img src="/assets/img/jd.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="JD.com Headquarters Building 1, Beijing">
@@ -363,20 +364,20 @@ d.addEventListener("DOMContentLoaded",function(){
           <h3 class="en">Momenta &middot; Beijing</h3><h3 class="zh" lang="zh-CN">Momenta &middot; 北京</h3>
           <p class="sub en">Algorithm Intern, GTP Department</p><p class="sub zh" lang="zh-CN">GTP 部门 &middot; 算法实习生</p>
           <ul class="detail-list en">
-            <li><strong>STCOcc Vision 3D Occupancy:</strong> Introduced 10-frame temporal input to resolve single-frame depth ambiguity and spatial blurring; strengthened coarse-grained inheritance with configurable weights for static and long-tail scenes.</li>
-            <li><strong>LiDAR Semantic Segmentation:</strong> Investigated four space-filling curves (including Z-order and Hilbert) across 16&ndash;4096 patch granularities, paired with weighted loss and Copy-Paste augmentation.</li>
-            <li><strong>Ground-Truth Pipeline:</strong> Built the inference and evaluation pipeline covering 25 scene classes with 2D BEV / 3D visualization, connecting QA, annotation dispatch, and data-reflow loops.</li>
+            <li><strong>STCOcc Vision 3D Occupancy:</strong> Introduced 10-frame temporal fusion to resolve single-frame depth ambiguity and spatial blurring; enhanced coarse-to-fine inheritance with configurable loss weights for static and long-tail categories.</li>
+            <li><strong>LiDAR Semantic Segmentation:</strong> Explored four space-filling curves (Z-order, Hilbert, etc.) across 16&ndash;4096 patch granularities with weighted losses and Copy-Paste point-cloud augmentation.</li>
+            <li><strong>25-Class Ground-Truth Pipeline:</strong> Built inference &amp; evaluation workflows with 2D BEV / 3D visualization, bridging automated QA, labeling dispatch, and reflow training loops.</li>
           </ul>
           <ul class="detail-list zh" lang="zh-CN">
-            <li><strong>STCOcc 纯视觉 3D 占用预测：</strong>引入 10 帧时序输入解决单帧深度估计不准与空间特征模糊问题；增强粗粒度预测继承性并新增可配置权重，优化静态物体与长尾表现。</li>
-            <li><strong>激光雷达语义分割模型：</strong>采用 Z-order、Hilbert 等 4 种空间填充曲线与 16&ndash;4096 patch 粒度，结合加权损失与 Copy-Paste 增强完成模型迭代与部署优化。</li>
-            <li><strong>真值产线平台：</strong>围绕 25 类场景搭建真值推理与评测产线，支持 2D BEV / 3D 可视化，串联质检、送标与收标回流全流程。</li>
+            <li><strong>STCOcc 纯视觉 3D 占用预测：</strong>引入 10 帧时序输入解决单帧深度估计不准与空间特征模糊问题；增强粗粒度预测继承性并设计可配置权重，提升静态物体与长尾场景鲁棒性。</li>
+            <li><strong>激光雷达语义分割模型：</strong>基于 Z-order、Hilbert 等 4 种空间填充曲线与 16&ndash;4096 patch 粒度序列化点云，结合加权损失与 Copy-Paste 增强完成模型迭代与推理优化。</li>
+            <li><strong>真值产线平台：</strong>围绕 25 类场景搭建真值推理与评测流水线，提供 2D BEV / 3D 可视化并串联质检、送标与数据回流闭环。</li>
           </ul>
-          <p class="stack">STCOcc &middot; 3D Occupancy &middot; LiDAR Segmentation &middot; 2D BEV / 3D</p>
+          <p class="stack">STCOcc 10-Frame Temporal &middot; 3D Occupancy &middot; Space-Filling Curve LiDAR &middot; Copy-Paste Augmentation</p>
         </div>
         <figure class="photo">
-          <img src="/assets/img/momenta.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="Momenta autonomous driving vehicle">
-          <figcaption><span class="en">Momenta autonomous driving &middot; Beijing (GTP)</span><span class="zh" lang="zh-CN">Momenta 自动驾驶 &middot; 北京（GTP 部门）</span></figcaption>
+          <img src="/assets/img/momenta.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="Momenta Beijing office building">
+          <figcaption><span class="en">Momenta &middot; Beijing (GTP)</span><span class="zh" lang="zh-CN">Momenta 北京办公区（GTP 部门）</span></figcaption>
         </figure>
       </li>
 
@@ -384,19 +385,19 @@ d.addEventListener("DOMContentLoaded",function(){
         <div class="what">
           <div class="exp-head">
             <span class="when">2025.06 &ndash; 2025.09</span>
-            <span class="pill-tag accent"><span class="en">Return Offer</span><span class="zh" lang="zh-CN">获转正 Offer</span></span>
+            <span class="pill-tag"><span class="en">China Commerce &amp; Ads</span><span class="zh" lang="zh-CN">中国交易与广告部门</span></span>
           </div>
           <h3 class="en">ByteDance &middot; Shanghai</h3><h3 class="zh" lang="zh-CN">字节跳动 &middot; 上海漕河泾</h3>
           <p class="sub en">AI Application Development Intern, China Commerce &amp; Ads</p><p class="sub zh" lang="zh-CN">中国交易与广告部门 &middot; AI 应用开发实习生</p>
           <ul class="detail-list en">
-            <li><strong>Merchant Platform RAG Assistant:</strong> Owned product design and full-stack RAG over 50+ sub-pages with a global floating entry; built a 1,000+ structured KB via route-bound chunking (200&ndash;500 tokens, 15% overlap, route ID / permission / industry tags), Milvus 2.3 + 1024-d embeddings, hybrid Vector Top10 + BM25 Top10 recall + Top3 reranking, and intent routing / query rewriting.</li>
-            <li><strong>Douyin Livestream AI Explainer Cards:</strong> Integrated the Doubao API with 12 industry text-to-image prompt templates (9:16 &amp; 1:1, 2K output) and image-to-image editing (style transfer, element &amp; text editing), shipping preview, publish, history reuse, and safety moderation.</li>
+            <li><strong>Hybrid RAG Assistant:</strong> Designed the end-to-end RAG algorithm across 50+ merchant platform pages; constructed a 1,000+ structured KB via hierarchical route-bound chunking (200&ndash;500 tokens, 15% overlap), 1024-d dense + BM25 dual-path retrieval, cross-encoder reranking (Top 3), intent routing, and query rewriting.</li>
+            <li><strong>Multimodal GenAI Livestream Cards:</strong> Built Doubao text-to-image (12 industry prompt templates, 2K output) and image-to-image editing pipelines (style transfer, element &amp; text editing) with content safety alignment.</li>
           </ul>
           <ul class="detail-list zh" lang="zh-CN">
-            <li><strong>经营平台 RAG 问答机器人：</strong>独立负责产品方案与 RAG 全链路落地全局悬浮入口；梳理 50+ 子页面手册与路由映射，按功能模块&rarr;路由&rarr;步骤切分（200&ndash;500 token、重叠 15%）并绑定路由 ID/权限/行业标签构建 1000+ 结构化知识库；基于 Milvus 2.3 + 1024 维向量实现双路召回 + Rerank + 意图识别与 Query 改写。</li>
-            <li><strong>抖音直播间 AI 自定义讲解卡片：</strong>对接豆包 API 落地文生图（12 行业 Prompt 模板、9:16/1:1 2K 直出）与图生图（风格迁移/元素增删/文字修改），完成预览、发布、复用与安全审核。</li>
+            <li><strong>经营平台 RAG 问答算法：</strong>梳理 50+ 子页面手册与路由映射，按功能模块&rarr;路由&rarr;操作步骤切分（200&ndash;500 token、重叠 15%）构建 1000+ 结构化知识库；设计 1024 维稠密向量 + BM25 双路召回、Top3 Rerank 重排、前置意图识别与 Query 改写策略。</li>
+            <li><strong>多模态直播讲解卡片生成：</strong>基于豆包多模态大模型设计 12 行业文生图 Prompt 模板（2K 直出）与图生图编辑链路（风格迁移/元素增删/文字修改）及安全审核对齐。</li>
           </ul>
-          <p class="stack">Milvus 2.3 &middot; Hybrid BM25 + Vector &middot; Rerank &middot; Doubao API</p>
+          <p class="stack">Hybrid Dense + BM25 Retrieval &middot; Cross-Encoder Rerank &middot; Intent Routing &middot; Query Rewriting &middot; Multimodal GenAI</p>
         </div>
         <figure class="photo">
           <img src="/assets/img/caohejing.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="Caohejing Hi-Tech Park, Shanghai">
@@ -412,9 +413,9 @@ d.addEventListener("DOMContentLoaded",function(){
           </div>
           <h3 class="en">OxSci &middot; Hangzhou</h3><h3 class="zh" lang="zh-CN">牛津大学校企 OxSci &middot; 杭州</h3>
           <p class="sub en">Research Team Member</p><p class="sub zh" lang="zh-CN">研究团队成员</p>
-          <p class="en">Worked on agentic retrieval and long-horizon reasoning for DeepResearch &mdash; designing multi-step query planning, iterative evidence aggregation, and verification loops over open-web and academic sources.</p>
-          <p class="zh" lang="zh-CN">参与面向 DeepResearch 的智能体检索与长程推理研发，探索多步查询规划、迭代证据聚合与长链路验证机制。</p>
-          <p class="stack">DeepResearch &middot; Agentic Retrieval &middot; Long-Horizon Reasoning</p>
+          <p class="en">Researched agentic retrieval and long-horizon reasoning for DeepResearch &mdash; developing multi-step search planning, iterative evidence synthesis, and self-reflective verification policies over complex web and academic corpora.</p>
+          <p class="zh" lang="zh-CN">开展面向 DeepResearch 的智能体检索与长程推理算法研究，探索多步检索规划、迭代证据聚合与长链路反思验证策略。</p>
+          <p class="stack">DeepResearch &middot; Agentic Retrieval &middot; Long-Horizon Reasoning &middot; Multi-Step Planning</p>
         </div>
         <figure class="photo">
           <img src="/assets/img/hangzhou.jpg" width="1100" height="445" loading="lazy" decoding="async" alt="Aerial view of Hangzhou">
@@ -426,12 +427,12 @@ d.addEventListener("DOMContentLoaded",function(){
   </div>
 </section>
 
-<section id="work">
+<section id="work" data-theme-bg="work">
   <div class="rail"><h2><span class="num">05</span><span class="en">Projects</span><span class="zh" lang="zh-CN">项目</span></h2>
-    <p class="note"><span class="en">Interactive systems &amp; benchmarks built end-to-end.</span><span class="zh" lang="zh-CN">从 0 到 1 落地的核心系统与评测平台。</span></p></div>
+    <p class="note"><span class="en">Agent systems &amp; 3D algorithmic visualizations.</span><span class="zh" lang="zh-CN">核心智能体系统与 3D 算法可视化。</span></p></div>
   <div class="body bento-work">
 
-    <!-- 1. LexBenchServer -->
+    <!-- 1. LexBenchServer + 3D GIF -->
     <article class="card span-2" id="work-lexbench">
       <div class="card-split">
         <div>
@@ -440,38 +441,38 @@ d.addEventListener("DOMContentLoaded",function(){
             <span class="pill-tag accent">Lex moli &middot; 13k&#9733;</span>
           </div>
           <h3>LexBenchServer</h3>
-          <p class="sub en">End-to-end browser-agent evaluation benchmark &amp; orchestration platform</p>
+          <p class="sub en">Browser-agent evaluation benchmark &amp; trajectory scoring framework</p>
           <p class="sub zh" lang="zh-CN">浏览器 Agent 全流程基准评测平台（与 13k star Lex moli 配套）</p>
-          <p class="en">Built from 0 to 1 for the <a href="https://github.com/buzhimingLF">Lex moli AI agent browser</a> (GitHub 13k stars). Encapsulated Browser Use standards and Playwright into <strong>4,017 standardized tasks</strong> across 3 difficulty tiers (including login flows and custom CAPTCHAs) at <strong>98.7% annotation accuracy</strong>, adapting Agent-TARS, browser-use, and skyvern. Independently built frontend/backend core modules, Kestra scheduling (10&times; concurrency, 32m &rarr; 1.8m), 58s CI/CD cold start, and Python SDK/CLI.</p>
-          <p class="zh" lang="zh-CN">与 Lex moli AI agent 浏览器（GitHub 13k star）配套，从 0 到 1 搭建全流程基准评测平台。参考 Browser Use 与 Playwright 封装 <strong>4017 条标准化评测集</strong>与 3 档难度子基准（含登录与自研验证码高难场景），标注准确率 <strong>98.7%</strong>，适配 Agent-TARS、browser-use、skyvern 三款主流 Agent。独立完成前后端核心模块，集成 Kestra 将并发提升 10 倍（32 min &rarr; 1.8 min），CI/CD 冷启动优化至 58 s，并封装 Python SDK/CLI。</p>
-          <p class="stack">Python &middot; Playwright &middot; Kestra &middot; CI/CD &middot; SDK / CLI</p>
-        </div>
-        <div class="card-viz interactive-panel" data-tabs="lex">
-          <div class="tab-bar" role="tablist">
-            <button type="button" class="tab-btn active" data-tab="perf"><span class="en">Scheduling</span><span class="zh" lang="zh-CN">调度性能</span></button>
-            <button type="button" class="tab-btn" data-tab="bench"><span class="en">4,017 Tasks</span><span class="zh" lang="zh-CN">评测规模</span></button>
-            <button type="button" class="tab-btn" data-tab="agents"><span class="en">3 Agents</span><span class="zh" lang="zh-CN">适配架构</span></button>
-          </div>
-          <div class="tab-pane active" data-pane="perf">
-            <div class="kpi-big"><strong>10&times;</strong><small><span class="en">Kestra concurrency &middot; 58s CI/CD cold start</span><span class="zh" lang="zh-CN">Kestra 并发提升 &middot; 58s CI/CD 冷启动</span></small></div>
-            <figure class="fig">
-              <figcaption><span class="en">Average Queue Time</span><span class="zh" lang="zh-CN">平均任务等待时间</span></figcaption>
-              <div class="bar"><span><b class="en">Before</b><b class="zh" lang="zh-CN">优化前</b></span><div class="track"><i style="--w:100%"></i></div><em>32 min</em></div>
-              <div class="bar hi"><span><b class="en">After</b><b class="zh" lang="zh-CN">优化后</b></span><div class="track"><i style="--w:5.6%"></i></div><em>1.8 min</em></div>
-            </figure>
-          </div>
-          <div class="tab-pane" data-pane="bench">
-            <div class="kpi-big"><strong>4017</strong><small><span class="en">3 difficulty tiers &middot; 98.7% annotation accuracy</span><span class="zh" lang="zh-CN">3 档难度子基准 &middot; 98.7% 标注准确率</span></small></div>
-            <div class="mini-grid">
-              <div><em>Tier 1&ndash;2</em><span class="en">Standard DOM &amp; multi-step navigation</span><span class="zh" lang="zh-CN">常规 DOM 与多步页面交互</span></div>
-              <div><em>Tier 3</em><span class="en">Auth logins + self-built CAPTCHAs</span><span class="zh" lang="zh-CN">登录鉴权 + 自研验证码高难场景</span></div>
+          <p class="en">Built from 0 to 1 to evaluate the Lex moli AI agent browser (GitHub 13k stars). Constructed <strong>4,017 standardized evaluation tasks</strong> across 3 difficulty tiers (including login flows and adversarial CAPTCHA challenges) at <strong>98.7% annotation accuracy</strong>, unifying trajectory scoring and adaptation for Agent-TARS, browser-use, and skyvern while accelerating concurrent evaluation 10&times; (32m &rarr; 1.8m).</p>
+          <p class="zh" lang="zh-CN">与 Lex moli AI agent 浏览器（GitHub 13k star）配套，从 0 到 1 搭建全流程基准评测体系。构建 <strong>4017 条标准化评测集</strong>与 3 档难度子基准（含登录与自研验证码高难场景），标注准确率 <strong>98.7%</strong>；统一 Agent-TARS、browser-use、skyvern 三款主流 Agent 的轨迹评估与策略适配，并发调度提升 10 倍（32 min &rarr; 1.8 min）。</p>
+          <div class="interactive-panel inline-tabs" data-tabs="lex">
+            <div class="tab-bar" role="tablist">
+              <button type="button" class="tab-btn active" data-tab="perf"><span class="en">Concurrency (10&times;)</span><span class="zh" lang="zh-CN">调度效率 (10&times;)</span></button>
+              <button type="button" class="tab-btn" data-tab="bench"><span class="en">4,017 Tasks</span><span class="zh" lang="zh-CN">三档评测集</span></button>
+              <button type="button" class="tab-btn" data-tab="agents"><span class="en">3 Adapted Agents</span><span class="zh" lang="zh-CN">适配主流 Agent</span></button>
+            </div>
+            <div class="tab-pane active" data-pane="perf">
+              <figure class="fig">
+                <figcaption><span class="en">Average Queue Wait Time &middot; 10&times; Concurrency</span><span class="zh" lang="zh-CN">平均等待时间 &middot; 10 倍并发</span></figcaption>
+                <div class="bar"><span><b class="en">Before</b><b class="zh" lang="zh-CN">优化前</b></span><div class="track"><i style="--w:100%"></i></div><em>32 min</em></div>
+                <div class="bar hi"><span><b class="en">After</b><b class="zh" lang="zh-CN">优化后</b></span><div class="track"><i style="--w:5.6%"></i></div><em>1.8 min</em></div>
+              </figure>
+            </div>
+            <div class="tab-pane" data-pane="bench">
+              <div class="mini-grid">
+                <div><em>4017 Tasks &middot; 98.7% Acc</em><span class="en">3 difficulty tiers covering dynamic DOMs, multi-step auth &amp; self-built CAPTCHAs</span><span class="zh" lang="zh-CN">三档难度覆盖动态 DOM、多步鉴权登录与自研验证码挑战</span></div>
+              </div>
+            </div>
+            <div class="tab-pane" data-pane="agents">
+              <div class="mini-chips"><span>Agent-TARS</span><span>browser-use</span><span>skyvern</span><span>Trajectory Eval</span></div>
             </div>
           </div>
-          <div class="tab-pane" data-pane="agents">
-            <div class="kpi-big"><strong>3</strong><small><span class="en">Adapted mainstream browser agents</span><span class="zh" lang="zh-CN">已适配主流浏览器 Agent</span></small></div>
-            <div class="mini-chips"><span>Agent-TARS</span><span>browser-use</span><span>skyvern</span><span>Python SDK</span><span>CLI</span></div>
-          </div>
+          <p class="stack">Browser-Agent Evaluation &middot; Trajectory Scoring &middot; Adversarial Auth/CAPTCHA &middot; Multi-Agent Adaptation</p>
         </div>
+        <figure class="photo gif-frame">
+          <img src="/assets/img/agent-3d.gif" width="560" height="350" loading="lazy" alt="3D rendering of browser agent evaluation lattice">
+          <figcaption><span class="en">3D Agent Execution &amp; Trajectory Lattice</span><span class="zh" lang="zh-CN">3D 智能体执行与轨迹评估拓扑</span></figcaption>
+        </figure>
       </div>
     </article>
 
@@ -481,12 +482,12 @@ d.addEventListener("DOMContentLoaded",function(){
         <div>
           <div class="exp-head">
             <p class="tag">2026.06 &ndash; 2026.07</p>
-            <span class="pill-tag"><span class="en">Clinical Teaching</span><span class="zh" lang="zh-CN">临床教学平台</span></span>
+            <span class="pill-tag"><span class="en">Multi-Agent Simulation</span><span class="zh" lang="zh-CN">多智能体临床模拟</span></span>
           </div>
           <h3 class="en">Beijing Tongren Hospital &middot; AI Standardized Patients</h3><h3 class="zh" lang="zh-CN">北京同仁医院 &middot; AI 标准化病人教学平台</h3>
-          <p class="sub en">Multi-agent clinical training simulator for ophthalmology</p><p class="sub zh" lang="zh-CN">面向眼科临床教学的多智能体标准化病人平台</p>
-          <p class="en">Built four role agents (patient, family, exam assistant, feedback tutor) and six differentiated patient personas, driven by a digital-twin state machine evolving trust via empathy, relevance, and follow-up depth. Four-tier scored clue unlocking prevents early history leakage. Layered ENT/ophthalmology KB with progressive disclosure; three-layer memory (Redis session TTL + rolling summary + LLM preference/fact extraction); scored across seven weighted process metrics.</p>
-          <p class="zh" lang="zh-CN">实现患者 / 家属 / 检查助手 / 反馈导师四角色智能体与六类差异化人设，由多维患者数字孪生状态机实时演化信任度（共情、相关性、追问深度加权）。病例事实分四级线索并由释放打分模型约束解锁，防止病史提前泄露。采用 Redis 短期会话 + 滚动摘要 + 偏好事实抽取三层记忆，耳鼻喉/眼科知识库渐进式按需加载，并定义七项过程指标加权评分。</p>
+          <p class="sub en">Digital-twin patient state machine &amp; multi-agent clinical simulator</p><p class="sub zh" lang="zh-CN">多维数字孪生状态机与多角色眼科问诊智能体</p>
+          <p class="en">Architected four role agents (patient, family, exam assistant, feedback tutor) and six distinct patient personas governed by a digital-twin state machine that evolves trust from empathy, relevance, and follow-up depth. Designed a 4-tier scored clue-release model to prevent premature history leakage, three-tier hierarchical memory (short-term session, rolling summary, LLM preference/fact extraction), progressive ENT/ophthalmology KB retrieval, and seven weighted process metrics.</p>
+          <p class="zh" lang="zh-CN">构建患者 / 家属 / 检查助手 / 反馈导师四角色智能体与六类差异化人设，由多维数字孪生状态机依据共情、相关性与追问深度实时演化信任度。设计四级线索释放打分模型防止隐藏病史过早泄露，结合短期会话 + 滚动摘要 + 偏好事实抽取三层记忆、专病分层知识渐进式披露，并定义七项过程性指标加权评分。</p>
           <div class="persona-pills" data-personas>
             <span class="p-pill active" data-p="normal"><span class="en">Cooperative</span><span class="zh" lang="zh-CN">正常配合</span></span>
             <span class="p-pill" data-p="quiet"><span class="en">Taciturn</span><span class="zh" lang="zh-CN">缄默忧伤</span></span>
@@ -496,7 +497,7 @@ d.addEventListener("DOMContentLoaded",function(){
             <span class="p-pill" data-p="hidden"><span class="en">Deceptive</span><span class="zh" lang="zh-CN">说谎隐瞒</span></span>
           </div>
           <p class="metric-ribbon">ICE &middot; HAR &middot; OCR &middot; CARS &middot; DRS &middot; RSR &middot; IBI</p>
-          <p class="stack">Multi-Agent &middot; Digital Twin State Machine &middot; Redis &middot; Progressive KB</p>
+          <p class="stack">Multi-Agent Role-Play &middot; Digital-Twin Trust State Machine &middot; 4-Tier Clue Release &middot; Hierarchical Memory</p>
         </div>
         <figure class="photo">
           <img src="/assets/img/tongren.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="Beijing Tongren Hospital main building">
@@ -505,7 +506,7 @@ d.addEventListener("DOMContentLoaded",function(){
       </div>
     </article>
 
-    <!-- 3. Rainbow Clinic -->
+    <!-- 3. Rainbow Clinic + 3D GIF -->
     <article class="card span-2">
       <div class="card-split">
         <div>
@@ -514,20 +515,21 @@ d.addEventListener("DOMContentLoaded",function(){
             <span class="pill-tag accent"><span class="en">500K RMB Funded &middot; Live</span><span class="zh" lang="zh-CN">获 50 万元投资 &middot; 已上线</span></span>
           </div>
           <h3 class="en">Rainbow Clinic &middot; Pediatric Mental Health</h3><h3 class="zh" lang="zh-CN">心灵彩虹诊所 &middot; 儿童心理健康平台</h3>
-          <p class="sub en">Multi-agent companion platform for families of children with ADHD &middot; Mini Program: 跃维实验室</p>
+          <p class="sub en">Multi-agent companion &amp; LangGraph orchestration for ADHD families &middot; Mini Program: 跃维实验室</p>
           <p class="sub zh" lang="zh-CN">面向 ADHD 儿童家庭陪跑的多智能体平台 &middot; 微信小程序：跃维实验室</p>
-          <p class="en">Independently delivered the patient mini-program (<em>跃维实验室</em>), agent execution backend, and expert workbench. A central orchestrator (service state machine + capability routing) dispatches 10 controlled capability agents (status analysis, path planning, family companionship, weekly plans, etc.), while parent Q&amp;A runs on an 8-node LangGraph graph. Long-term memory fuses MySQL event sourcing, materialized snapshots, and vector recall; 3-tier progressive KB (skill entry, quick-ref, 47-chapter corpus); 8-segment context, 4D tool-permission gate, and 12 cognitive training mini-games.</p>
-          <p class="zh" lang="zh-CN">独立完成患者端小程序（<em>跃维实验室</em>）、Agent 执行后端与专家工作台，获 50 万元投资并上线。中央编排器调度十类受控能力智能体（状态分析、路径规划、家庭陪伴、周计划生成等），家长端问答运行于 8 节点 LangGraph 状态图。长期记忆结合 MySQL 事件溯源、物化快照与向量召回；知识库分技能入口、速查模式与 47 章正文三层按需加载；落地 8 段统一上下文、四维强制工具权限及 12 款认知训练小游戏。</p>
-          <p class="stack">LangGraph (8-Node) &middot; 10 Capability Agents &middot; MySQL Event Sourcing &middot; Vector Recall</p>
-        </div>
-        <div class="card-viz">
-          <div class="arch-stack">
-            <div class="arch-node"><span>01 / Orchestrator</span><strong><span class="en">State Machine + 10 Capability Agents</span><span class="zh" lang="zh-CN">服务状态机 + 10 类受控能力智能体</span></strong></div>
-            <div class="arch-node"><span>02 / Memory</span><strong><span class="en">MySQL Event Sourcing + Snapshots + Vector</span><span class="zh" lang="zh-CN">MySQL 事件溯源 + 物化快照 + 向量召回</span></strong></div>
-            <div class="arch-node"><span>03 / Knowledge</span><strong><span class="en">3-Tier Progressive Disclosure (47 Chapters)</span><span class="zh" lang="zh-CN">三层渐进式披露知识库（47 章正文）</span></strong></div>
-            <div class="arch-node"><span>04 / Security &amp; Games</span><strong><span class="en">Role &times; Auth &times; Sensitivity &times; State &middot; 12 Games</span><span class="zh" lang="zh-CN">角色&times;授权&times;敏感级&times;状态 四维权限 &middot; 12 款小游戏</span></strong></div>
+          <p class="en">Built end-to-end (patient mini-program <em>跃维实验室</em>, agent backend, expert workbench; backed by 500K RMB funding). Designed a central orchestrator (service state machine + capability routing table) dispatching 10 controlled capability agents alongside an 8-node LangGraph Q&amp;A state graph. Fused event-sourced snapshots with vector semantic memory, 3-tier progressive knowledge disclosure (47 chapters), 8-segment unified context, and 4D tool-permission gating.</p>
+          <p class="zh" lang="zh-CN">独立完成患者端小程序（<em>跃维实验室</em>）、Agent 执行后端与专家工作台，获 50 万元投资并上线。实现中央编排器（服务状态机 + 能力路由表）调度十类受控能力智能体，家长端问答采用 8 节点 LangGraph 状态图；长期记忆结合事件溯源快照重建与向量语义召回，47 章知识库三层渐进式披露，并落地 8 段统一上下文与四维强制工具权限。</p>
+          <div class="arch-stack compact-arch">
+            <div class="arch-node"><span>01 / Orchestrator</span><strong><span class="en">State Machine + 10 Capability Agents + 8-Node LangGraph</span><span class="zh" lang="zh-CN">服务状态机 + 10 类能力智能体 + 8 节点 LangGraph</span></strong></div>
+            <div class="arch-node"><span>02 / Memory &amp; KB</span><strong><span class="en">Semantic Vector Recall + 3-Tier Progressive Disclosure (47 Chapters)</span><span class="zh" lang="zh-CN">语义向量召回 + 47 章三层渐进式披露</span></strong></div>
+            <div class="arch-node"><span>03 / Policy Gate</span><strong><span class="en">Role &times; Auth &times; Sensitivity &times; State 4D Tool Permission</span><span class="zh" lang="zh-CN">角色 &times; 授权 &times; 敏感级 &times; 状态 四维强制权限</span></strong></div>
           </div>
+          <p class="stack">Central Orchestrator &middot; 8-Node LangGraph &middot; Progressive Disclosure &middot; Semantic Memory</p>
         </div>
+        <figure class="photo gif-frame">
+          <img src="/assets/img/graph-3d.gif" width="560" height="350" loading="lazy" alt="3D rendering of 10-agent LangGraph orchestration sphere">
+          <figcaption><span class="en">3D Multi-Agent Orchestration &amp; Memory Topology</span><span class="zh" lang="zh-CN">3D 多智能体编排与记忆拓扑</span></figcaption>
+        </figure>
       </div>
     </article>
 
@@ -540,9 +542,9 @@ d.addEventListener("DOMContentLoaded",function(){
       <h3 class="en">Smart Shuttlecock Platform</h3><h3 class="zh" lang="zh-CN">基于边缘智能的智慧毽球服务平台</h3>
       <p class="sub en">National undergraduate innovation program &middot; Excellent completion</p>
       <p class="sub zh" lang="zh-CN">国家级大创项目负责人 &middot; 优秀结项</p>
-      <p class="en">Dual counting engine fusing sensor and vision models at <strong>96.2% accuracy</strong>. Improved YOLOv12 with an 80&times;80 high-resolution small-object branch, spatial/channel attention, multi-component loss, and OpenCV trajectory filtering (+6.0 mAP@0.5, 18.2% lower miss rate on 681 annotated images + Mosaic). Granted software copyright registration.</p>
-      <p class="zh" lang="zh-CN">传感器与视觉模型双计数引擎，准确率达 <strong>96.2%</strong>。针对毽球易遮挡难点改进 YOLOv12（新增 80&times;80 小目标分支、空间/通道注意力、多组件损失与 OpenCV 轨迹滤波；在 681 张自建数据集 + Mosaic 上 mAP@0.5 提升 6 个点、漏检率降 18.2%），获软件著作权登记。</p>
-      <p class="stack">YOLOv12 &middot; 80&times;80 Branch &middot; OpenCV &middot; Edge Inference</p>
+      <p class="en">Multimodal sensor-vision fusion engine achieving <strong>96.2% counting accuracy</strong>. Designed an 80&times;80 high-resolution small-object branch, spatial &amp; channel attention, multi-component loss, and OpenCV trajectory filtering (+6.0 mAP@0.5, 18.2% lower miss rate on 681 annotated images + Mosaic augmentation).</p>
+      <p class="zh" lang="zh-CN">融合传感器与视觉模型的双模态计数算法，准确率达 <strong>96.2%</strong>。针对高速小目标遮挡问题提出 80&times;80 高分辨率小目标分支、空间/通道注意力、多组件损失与轨迹特征滤波（681 张数据集 + Mosaic 上 mAP@0.5 +6.0、漏检率 &minus;18.2%），获软件著作权登记。</p>
+      <p class="stack">Multimodal Sensor-Vision Fusion &middot; Spatial-Channel Attention &middot; Trajectory Filtering</p>
     </article>
 
     <!-- 5. Nushu -->
@@ -551,31 +553,34 @@ d.addEventListener("DOMContentLoaded",function(){
         <p class="tag"><span class="en">Research</span><span class="zh" lang="zh-CN">研究项目</span></p>
         <span class="pill-tag"><span class="en">CG Accepted</span><span class="zh" lang="zh-CN">CG 会议录用</span></span>
       </div>
-      <h3 class="en">N&uuml;shu Script Recognition</h3><h3 class="zh" lang="zh-CN">女书文字识别与交互纠错系统</h3>
-      <p class="sub en">Human&ndash;computer interaction &amp; error correction</p><p class="sub zh" lang="zh-CN">人机交互设计与纠错模块研发</p>
-      <p class="en">Designed the interactive recognition interface and error-correction module for N&uuml;shu script, lifting end-to-end character recognition accuracy to <strong>92%</strong>. Related paper accepted at a computer-graphics conference.</p>
-      <p class="zh" lang="zh-CN">负责女书字符识别系统的交互设计与纠错模块开发，将字符识别准确率提升至 <strong>92%</strong>，相关论文被计算机图形学会议录用。</p>
-      <p class="stack">HCI &middot; Error Correction &middot; 92% Accuracy</p>
+      <h3 class="en">N&uuml;shu Script Recognition</h3><h3 class="zh" lang="zh-CN">女书文字识别与交互纠错算法</h3>
+      <p class="sub en">Multimodal interaction &amp; error correction</p><p class="sub zh" lang="zh-CN">交互设计与后处理纠错算法</p>
+      <p class="en">Developed the human-in-the-loop interaction design and error-correction algorithm for N&uuml;shu script recognition, boosting character recognition accuracy to <strong>92%</strong>; accepted at a computer graphics conference.</p>
+      <p class="zh" lang="zh-CN">负责女书字符识别系统的交互设计与纠错算法模块开发，将识别准确率提升至 <strong>92%</strong>，相关论文被计算机图形学会议录用。</p>
+      <p class="stack">Character Recognition &middot; Error-Correction Algorithm &middot; Multimodal HCI</p>
     </article>
 
   </div>
 </section>
 
-<section id="publications">
+<section id="publications" data-theme-bg="papers">
   <div class="rail"><h2><span class="num">06</span><span class="en">Papers</span><span class="zh" lang="zh-CN">论文</span></h2>
-    <p class="note"><span class="en">Published &amp; under review.</span><span class="zh" lang="zh-CN">已发表与在投学术论文。</span></p></div>
+    <p class="note"><span class="en">Academic publications &amp; ablations.</span><span class="zh" lang="zh-CN">学术论文与消融实验。</span></p></div>
   <div class="body">
     <ol class="pubs">
       <li class="pub-card">
         <div class="pub-meta">
           <p class="tag">ACL &middot; 2026</p>
-          <span class="pill-tag accent"><span class="en">First Author</span><span class="zh" lang="zh-CN">第一作者 &middot; 在投</span></span>
+          <span class="pill-tag accent"><span class="en">First Author</span><span class="zh" lang="zh-CN">第一作者</span></span>
+          <figure class="photo mini-gif">
+            <img src="/assets/img/vlm-3d.gif" width="560" height="350" loading="lazy" alt="3D multimodal tensor wave">
+          </figure>
         </div>
         <div class="pub-body">
           <h3>Language-Prior Correction Beyond Error Rates: A Controlled Study of Scores and Wording</h3>
           <p class="authors"><strong>Haijun Huang</strong> <span class="en">(first author)</span><span class="zh" lang="zh-CN">（第一作者）</span></p>
-          <p class="en">A multimodal LLM often extracts the exact visual fact yet outputs the opposite answer. Aggregate error rates cannot distinguish missing perception from extracted-but-unused facts. My method extracts required objects, attributes, and relations in a single pass, then executes the question&rsquo;s and/or/not constraints via a deterministic program &mdash; overriding the original prediction only when evidence is unambiguous.</p>
-          <p class="zh" lang="zh-CN">多模态大模型常常已提取出正确的视觉事实，回答却选了相反项。传统方法只看错误率升降，却分不清「事实没取对」还是「事实取对了却没被用上」。本文先由模型一次性抽取对象、属性与关系事实，再交由确定性程序按原题与/或/非条件执行，仅在证据明确时覆盖原答案，否则回退。</p>
+          <p class="en">Multimodal LLMs often extract the exact visual fact yet output the opposite answer. Aggregate error rates cannot distinguish missing perception from extracted-but-unused facts. My algorithm extracts structured objects, attributes, and relations once, then executes the question&rsquo;s and/or/not constraints via a deterministic program &mdash; overriding the original prediction only under unambiguous evidence.</p>
+          <p class="zh" lang="zh-CN">多模态大模型常已抽取正确的视觉事实，回答却选了相反项。传统方法仅看错误率升降，无法区分「事实没取对」与「事实取对了却未参与推理」。本算法先一次性抽取对象、属性与关系事实，再交由确定性程序按原题与/或/非条件执行，仅在证据明确时覆盖原答案，否则回退。</p>
 
           <div class="ablation-box" data-tabs="acl">
             <div class="tab-bar" role="tablist">
@@ -627,14 +632,14 @@ d.addEventListener("DOMContentLoaded",function(){
           <p><em>Advances in Computer Graphics (CGI 2025)</em>, Lecture Notes in Computer Science, pp.&nbsp;92&ndash;103. Springer. CCF-C.</p>
           <p class="note en">80&times;80 high-resolution small-object branch, spatial &amp; channel attention, multi-component loss, and OpenCV trajectory filtering on a 681-image dataset + Mosaic: <strong>+6 points mAP@0.5</strong>, <strong>18.2% lower miss rate</strong>.</p>
           <p class="note zh" lang="zh-CN">新增 80&times;80 高分辨率小目标分支、融入空间与通道注意力、多组件损失与 OpenCV 轨迹过滤；在 681 张自建标注数据集 + Mosaic 上 <strong>mAP@0.5 提升 6 个百分点</strong>，<strong>漏检率降低 18.2%</strong>。</p>
-          <p class="links"><a href="https://doi.org/10.1007/978-3-032-22264-0_8">DOI &nearr;</a><a href="https://dblp.org/rec/conf/cgi/MaZHCSHSZYZ25">DBLP &nearr;</a></p>
+          <p class="links"><a href="https://doi.org/10.1007/978-3-032-22264-0_8" target="_blank" rel="noopener noreferrer">DOI &nearr;</a><a href="https://dblp.org/rec/conf/cgi/MaZHCSHSZYZ25" target="_blank" rel="noopener noreferrer">DBLP &nearr;</a></p>
         </div>
       </li>
     </ol>
   </div>
 </section>
 
-<section id="honors">
+<section id="honors" data-theme-bg="honors">
   <div class="rail"><h2><span class="num">07</span><span class="en">Honors</span><span class="zh" lang="zh-CN">荣誉</span></h2>
     <p class="note"><span class="en">31 undergraduate honors, 5 national.</span><span class="zh" lang="zh-CN">本科累计 31 项荣誉，其中国家级 5 项。</span></p></div>
   <div class="body">
@@ -653,15 +658,15 @@ d.addEventListener("DOMContentLoaded",function(){
   </div>
 </section>
 
-<section id="elsewhere">
+<section id="elsewhere" data-theme-bg="end">
   <div class="rail"><h2><span class="num">08</span><span class="en">Elsewhere</span><span class="zh" lang="zh-CN">更多</span></h2>
     <p class="note"><span class="en">Links &amp; reports.</span><span class="zh" lang="zh-CN">主页与公开报道。</span></p></div>
   <div class="body">
     <ul class="elsewhere">
-      <li><a href="https://github.com/buzhimingLF">GitHub &nearr;</a><span class="en">Code, benchmarks, experiments</span><span class="zh" lang="zh-CN">代码、基准与实验</span></li>
-      <li><a href="https://dblp.org/rec/conf/cgi/MaZHCSHSZYZ25">DBLP &nearr;</a><span class="en">Publication record</span><span class="zh" lang="zh-CN">论文记录</span></li>
-      <li><a href="https://www.scuec.edu.cn/jky/info/1142/5677.htm"><span class="en">School of Computer Science, SCMU &nearr;</span><span class="zh" lang="zh-CN">中南民族大学计算机科学学院 &nearr;</span></a><span class="en">2025 President&rsquo;s Scholarship final</span><span class="zh" lang="zh-CN">2025 年校长奖学金终评</span></li>
-      <li><a href="https://mp.weixin.qq.com/s/EJww4rAIR_LxGsfzhLvJDQ"><span class="en">SCMU Student Affairs &nearr;</span><span class="zh" lang="zh-CN">中南民族大学学工 &nearr;</span></a><span class="en">2024&ndash;2025 scholarship feature</span><span class="zh" lang="zh-CN">2024&ndash;2025 年度奖学金专题</span></li>
+      <li><a href="https://github.com/buzhimingLF" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a><span class="en">Code, benchmarks, experiments</span><span class="zh" lang="zh-CN">代码、基准与实验</span></li>
+      <li><a href="https://dblp.org/rec/conf/cgi/MaZHCSHSZYZ25" target="_blank" rel="noopener noreferrer">DBLP &nearr;</a><span class="en">Publication record</span><span class="zh" lang="zh-CN">论文记录</span></li>
+      <li><a href="https://www.scuec.edu.cn/jky/info/1142/5677.htm" target="_blank" rel="noopener noreferrer"><span class="en">School of Computer Science, SCMU &nearr;</span><span class="zh" lang="zh-CN">中南民族大学计算机科学学院 &nearr;</span></a><span class="en">2025 President&rsquo;s Scholarship final</span><span class="zh" lang="zh-CN">2025 年校长奖学金终评</span></li>
+      <li><a href="https://mp.weixin.qq.com/s/EJww4rAIR_LxGsfzhLvJDQ" target="_blank" rel="noopener noreferrer"><span class="en">SCMU Student Affairs &nearr;</span><span class="zh" lang="zh-CN">中南民族大学学工 &nearr;</span></a><span class="en">2024&ndash;2025 scholarship feature</span><span class="zh" lang="zh-CN">2024&ndash;2025 年度奖学金专题</span></li>
       <li><a href="mailto:264712142@csu.edu.cn">264712142@csu.edu.cn</a><span class="en">Email</span><span class="zh" lang="zh-CN">学术邮箱</span></li>
     </ul>
   </div>

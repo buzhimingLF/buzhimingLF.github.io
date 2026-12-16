@@ -162,3 +162,135 @@
   $(".sw").forEach(function (r) { r.addEventListener("change", function () { setTimeout(ScrollTrigger.refresh, 60); }); });
   addEventListener("load", function () { ScrollTrigger.refresh(); });
 })();
+
+/* Scroll-driven dynamic background theme transitions */
+(function () {
+  if (!window.ScrollTrigger) return;
+  document.body.setAttribute("data-scene", "hero");
+  [].forEach.call(document.querySelectorAll("[data-theme-bg]"), function (el) {
+    var name = el.getAttribute("data-theme-bg");
+    ScrollTrigger.create({
+      trigger: el,
+      start: "top 55%",
+      end: "bottom 55%",
+      onEnter: function () { document.body.setAttribute("data-scene", name); },
+      onEnterBack: function () { document.body.setAttribute("data-scene", name); }
+    });
+  });
+})();
+
+/* Interactive 3D Neural / Point-Cloud Lattice reacting to scroll & pointer */
+(function () {
+  var canvas = document.getElementById("scene-3d");
+  if (!canvas || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var mx = 0, my = 0, tmx = 0, tmy = 0;
+
+  function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  window.addEventListener("pointermove", function (e) {
+    tmx = (e.clientX / W - 0.5) * 0.6;
+    tmy = (e.clientY / H - 0.5) * 0.6;
+  });
+
+  var N = 84;
+  var nodes = [];
+  for (var i = 0; i < N; i++) {
+    var phi = Math.acos(1 - 2 * (i + 0.5) / N);
+    var theta = Math.PI * (1 + Math.sqrt(5)) * i;
+    nodes.push({
+      sx: Math.sin(phi) * Math.cos(theta),
+      sy: Math.sin(phi) * Math.sin(theta),
+      sz: Math.cos(phi),
+      gx: ((i % 12) / 11 - 0.5) * 2.2,
+      gy: (Math.floor(i / 12) / 6 - 0.5) * 1.6,
+      gz: ((i * 7) % 13 / 12 - 0.5) * 1.4,
+      cyan: i % 3 === 0
+    });
+  }
+
+  var t = 0;
+  function tick() {
+    t += 0.0045;
+    mx += (tmx - mx) * 0.05;
+    my += (tmy - my) * 0.05;
+
+    var maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+    var sp = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+    var morph = 0.5 - 0.5 * Math.cos(sp * Math.PI * 2); // oscillates sphere <-> lattice across scroll
+
+    var ry = t + sp * Math.PI * 2.2 + mx;
+    var rx = 0.35 + sp * 1.1 + my;
+    var cy = Math.cos(ry), sy = Math.sin(ry);
+    var cx = Math.cos(rx), sx = Math.sin(rx);
+
+    ctx.clearRect(0, 0, W, H);
+    var scale = Math.min(W, H) * 0.42;
+    var proj = [];
+    var isLight = document.documentElement.classList.contains("light");
+
+    for (var i = 0; i < N; i++) {
+      var n = nodes[i];
+      var x = n.sx * (1 - morph) + n.gx * morph;
+      var y = n.sy * (1 - morph) + (n.gy + 0.2 * Math.sin(n.gx * 2 + t * 4)) * morph;
+      var z = n.sz * (1 - morph) + n.gz * morph;
+
+      var x1 = x * cy + z * sy;
+      var z1 = -x * sy + z * cy;
+      var y2 = y * cx - z1 * sx;
+      var z2 = y * sx + z1 * cx;
+
+      var f = 3.2 / (3.2 + z2);
+      proj.push({
+        x: W * 0.5 + x1 * scale * f,
+        y: H * 0.5 + y2 * scale * f,
+        f: f,
+        cyan: n.cyan
+      });
+    }
+
+    var maxD2 = Math.min(W, H) * 0.19;
+    maxD2 *= maxD2;
+    ctx.lineWidth = 0.8;
+    for (var a = 0; a < N; a++) {
+      var pa = proj[a];
+      for (var b = a + 1; b < N; b++) {
+        var pb = proj[b];
+        var dx = pa.x - pb.x, dy = pa.y - pb.y;
+        var d2 = dx * dx + dy * dy;
+        if (d2 < maxD2) {
+          var alpha = (1 - d2 / maxD2) * (isLight ? 0.16 : 0.22);
+          ctx.strokeStyle = (pa.cyan ? "rgba(0, 200, 215, " : "rgba(22, 119, 255, ") + alpha.toFixed(3) + ")";
+          ctx.beginPath();
+          ctx.moveTo(pa.x, pa.y);
+          ctx.lineTo(pb.x, pb.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    for (var k = 0; k < N; k++) {
+      var p = proj[k];
+      var r = Math.max(1.2, 2.5 * p.f);
+      ctx.fillStyle = p.cyan
+        ? (isLight ? "rgba(0, 168, 181, .55)" : "rgba(0, 210, 211, .75)")
+        : (isLight ? "rgba(0, 82, 217, .45)" : "rgba(22, 119, 255, .75)");
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
