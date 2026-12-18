@@ -365,6 +365,7 @@ d.addEventListener("DOMContentLoaded",function(){
         </div>
         <figure class="diagram-box">
           <svg viewBox="0 0 440 240" width="440" height="240" role="img" aria-label="LexBenchServer evaluation architecture">
+            <defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1l6 3-6 3z" class="d-arr"/></marker></defs>
             <rect x="10" y="18" width="122" height="58" rx="6" class="d-box"/>
             <text x="71" y="42" text-anchor="middle" class="d-lbl">4,017 TASKS</text>
             <text x="71" y="60" text-anchor="middle" class="d-sub">3 Tiers &middot; 98.7% Acc</text>
@@ -373,7 +374,7 @@ d.addEventListener("DOMContentLoaded",function(){
             <text x="71" y="120" text-anchor="middle" class="d-lbl">AUTH &amp; CAPTCHA</text>
             <text x="71" y="138" text-anchor="middle" class="d-sub">Dynamic DOM</text>
 
-            <path d="M132 47h34v39h22M132 125h34V86h22" class="d-line"/>
+            <path d="M132 47h34v39h20" class="d-line" marker-end="url(#arr)"/><path d="M132 125h34V86h20" class="d-line" marker-end="url(#arr)"/>
 
             <rect x="188" y="48" width="110" height="82" rx="6" class="d-box-hi"/>
             <text x="243" y="80" text-anchor="middle" class="d-lbl-hi">KESTRA 10&times;</text>
@@ -381,7 +382,7 @@ d.addEventListener("DOMContentLoaded",function(){
             <text x="243" y="116" text-anchor="middle" class="d-sub-hi">58s Cold Start</text>
 
             <path d="M298 89h24M322 42v144" class="d-line"/>
-            <path d="M322 42h14M322 89h14M322 136h14M322 186h14" class="d-line"/>
+            <path d="M322 42h12" class="d-line" marker-end="url(#arr)"/><path d="M322 89h12" class="d-line" marker-end="url(#arr)"/><path d="M322 136h12" class="d-line" marker-end="url(#arr)"/><path d="M322 186h12" class="d-line" marker-end="url(#arr)"/>
 
             <rect x="336" y="24" width="94" height="34" rx="5" class="d-chip"/><text x="383" y="45" text-anchor="middle" class="d-sub">Lex moli 25.2k&#9733;</text>
             <rect x="336" y="72" width="94" height="34" rx="5" class="d-chip"/><text x="383" y="93" text-anchor="middle" class="d-sub">Agent-TARS</text>
@@ -450,7 +451,7 @@ d.addEventListener("DOMContentLoaded",function(){
             <rect x="14" y="156" width="126" height="44" rx="6" class="d-box"/>
             <text x="77" y="182" text-anchor="middle" class="d-lbl">4D POLICY GATE</text>
 
-            <path d="M77 64v24M77 132v24M140 110h36M176 48v126M176 48h20M176 110h20M176 174h20" class="d-line"/>
+            <path d="M77 64v22" class="d-line" marker-end="url(#arr)"/><path d="M77 132v22" class="d-line" marker-end="url(#arr)"/><path d="M140 110h36M176 48v126" class="d-line"/><path d="M176 48h18" class="d-line" marker-end="url(#arr)"/><path d="M176 110h18" class="d-line" marker-end="url(#arr)"/><path d="M176 174h18" class="d-line" marker-end="url(#arr)"/>
 
             <rect x="196" y="22" width="230" height="48" rx="6" class="d-chip"/>
             <text x="311" y="43" text-anchor="middle" class="d-lbl">EVENT-SOURCED MEMORY</text>
@@ -490,12 +491,25 @@ d.addEventListener("DOMContentLoaded",function(){
         <p class="when"><span class="en">Research</span><span class="zh" lang="zh-CN">研究</span></p>
         <span class="tag-pill"><span class="en">CG Accepted</span><span class="zh" lang="zh-CN">CG 会议录用</span></span>
       </div>
-      <div class="nushu-panel">
-        <div class="big-stat">92<span>%</span></div>
-        <figure class="fig">
-          <div class="bar hi"><span><b class="en">Accuracy</b><b class="zh" lang="zh-CN">识别准确率</b></span><div class="track"><i style="--w:92%"></i></div><em>92%</em></div>
-        </figure>
-      </div>
+      <figure class="diagram-box nushu-diagram">
+        <svg viewBox="0 0 420 185" width="420" height="185" role="img" aria-label="Nushu script recognition and error correction pipeline">
+          <rect x="14" y="24" width="110" height="58" rx="6" class="d-box"/>
+          <text x="69" y="49" text-anchor="middle" class="d-lbl">N&Uuml;SHU SCRIPT</text>
+          <text x="69" y="67" text-anchor="middle" class="d-sub">Stroke &amp; Glyph</text>
+          <path d="M124 53h28" class="d-line" marker-end="url(#arr)"/>
+          <rect x="154" y="24" width="114" height="58" rx="6" class="d-box"/>
+          <text x="211" y="49" text-anchor="middle" class="d-lbl">HCI + MODEL</text>
+          <text x="211" y="67" text-anchor="middle" class="d-sub">Top-K Candidates</text>
+          <path d="M268 53h28" class="d-line" marker-end="url(#arr)"/>
+          <rect x="298" y="24" width="108" height="58" rx="6" class="d-box-hi"/>
+          <text x="352" y="49" text-anchor="middle" class="d-lbl-hi">92% ACC</text>
+          <text x="352" y="67" text-anchor="middle" class="d-sub-hi">Error Correction</text>
+          <rect x="14" y="106" width="392" height="58" rx="6" class="d-chip"/>
+          <text x="28" y="131" class="d-lbl">INTERACTIVE CORRECTION LOOP</text>
+          <text x="28" y="149" class="d-sub">Context disambiguation + stroke feedback &rarr; 92% end-to-end recognition</text>
+        </svg>
+        <figcaption><span class="en">Interactive Recognition &amp; Correction</span><span class="zh" lang="zh-CN">女书交互识别与纠错闭环</span></figcaption>
+      </figure>
       <h3 class="en">N&uuml;shu Script Recognition</h3><h3 class="zh" lang="zh-CN">女书文字识别与交互纠错</h3>
       <p class="concise en">Interactive recognition &amp; error-correction algorithm boosting N&uuml;shu character accuracy to 92%; accepted at a computer graphics conference.</p>
       <p class="concise zh" lang="zh-CN">负责女书字符识别交互设计与后处理纠错算法，将识别准确率提升至 92%，相关论文被计算机图形学会议录用。</p>
@@ -566,19 +580,19 @@ d.addEventListener("DOMContentLoaded",function(){
               <text x="69" y="51" text-anchor="middle" class="d-lbl">VISUAL INPUT</text>
               <text x="69" y="69" text-anchor="middle" class="d-sub">Image + Question</text>
 
-              <path d="M124 56h32" class="d-line"/>
+              <path d="M124 56h30" class="d-line" marker-end="url(#arr)"/>
 
               <rect x="156" y="24" width="128" height="64" rx="6" class="d-box"/>
               <text x="220" y="51" text-anchor="middle" class="d-lbl">FACT EXTRACTION</text>
               <text x="220" y="69" text-anchor="middle" class="d-sub">Object &middot; Attr &middot; Rel</text>
 
-              <path d="M220 88v34" class="d-line"/>
+              <path d="M220 88v32" class="d-line" marker-end="url(#arr)"/>
 
               <rect x="140" y="122" width="160" height="64" rx="6" class="d-box-hi"/>
               <text x="220" y="149" text-anchor="middle" class="d-lbl-hi">DETERMINISTIC PROG</text>
               <text x="220" y="167" text-anchor="middle" class="d-sub-hi">AND / OR / NOT Check</text>
 
-              <path d="M300 154h30M330 100v108M330 100h16M330 208h16" class="d-line"/>
+              <path d="M300 154h30M330 100v108" class="d-line"/><path d="M330 100h14" class="d-line" marker-end="url(#arr)"/><path d="M330 208h14" class="d-line" marker-end="url(#arr)"/>
 
               <rect x="346" y="76" width="84" height="48" rx="5" class="d-chip"/>
               <text x="388" y="97" text-anchor="middle" class="d-lbl">OVERRIDE</text>
