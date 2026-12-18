@@ -192,6 +192,99 @@ d.addEventListener("DOMContentLoaded",function(){
 
 <main id="main">
 
+<section id="spatial-stage" class="spatial-stage" aria-label="3D Interactive Showcase">
+  <canvas id="voxel3d" class="voxel-canvas" aria-hidden="true"></canvas>
+  <div class="stage-inner">
+    <div class="stage-head">
+      <p class="stage-kicker"><span class="en">3D SPATIAL &amp; AGENT TELEMETRY STAGE</span><span class="zh" lang="zh-CN">3D 空间感知与智能体交互展台</span></p>
+      <h2 class="stage-title en">3D Occupancy Grids &amp; Self-Evolving Agents</h2>
+      <h2 class="stage-title zh" lang="zh-CN">三维占用感知与智能体自进化视界</h2>
+      <p class="stage-sub en">Scroll to orbit the 3D scene &middot; Move cursor or drag the spatial voxel grid</p>
+      <p class="stage-sub zh" lang="zh-CN">滚动页面驱动 3D 视界旋转 &middot; 移动光标或拖拽交互三维体素场景</p>
+    </div>
+
+    <div class="device-stage" data-device-stage>
+      <div class="glass-flare f1" aria-hidden="true"></div>
+      <div class="glass-flare f2" aria-hidden="true"></div>
+
+      <div class="macbook-3d">
+        <div class="mb-lid">
+          <div class="mb-cam" aria-hidden="true"></div>
+          <div class="mb-screen">
+            <div class="scr-bar">
+              <span class="scr-dots"><i></i><i></i><i></i></span>
+              <span class="scr-url">joycode-rsi · lexbench-server</span>
+              <span class="scr-live">LIVE 3D</span>
+            </div>
+            <div class="scr-body">
+              <div class="scr-kpi-row">
+                <div class="scr-kpi">
+                  <span>LexBench</span><strong>4,017</strong><em>98.7% Acc</em>
+                </div>
+                <div class="scr-kpi hi">
+                  <span>Kestra Concurrency</span><strong>10&times;</strong><em>32m &rarr; 1.8m</em>
+                </div>
+                <div class="scr-kpi">
+                  <span>STCOcc Horizon</span><strong>10 Frames</strong><em>25-Class GT</em>
+                </div>
+              </div>
+              <div class="scr-grid-2">
+                <div class="scr-panel">
+                  <div class="scr-p-title"><span class="en">JoyCode RSI Loop</span><span class="zh" lang="zh-CN">JoyCode Skill 自进化</span></div>
+                  <div class="scr-flow">
+                    <span>Trajectory</span><i>&rarr;</i><span>Skill Patch</span><i>&rarr;</i><span class="on">Auto-Router</span>
+                  </div>
+                  <div class="scr-bars">
+                    <div><b>Eval</b><span style="--p:98%"></span></div>
+                    <div><b>Route</b><span style="--p:82%"></span></div>
+                  </div>
+                </div>
+                <div class="scr-panel">
+                  <div class="scr-p-title"><span class="en">ACL Multimodal Fix</span><span class="zh" lang="zh-CN">多模态逻辑纠偏</span></div>
+                  <div class="scr-flow">
+                    <span>Visual Facts</span><i>&rarr;</i><span>AND/OR/NOT</span><i>&rarr;</i><span class="on">+16 BLINK</span>
+                  </div>
+                  <div class="scr-bars">
+                    <div><b>BLINK</b><span style="--p:76%"></span></div>
+                    <div><b>N&uuml;shu</b><span style="--p:92%"></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mb-base" aria-hidden="true"><div class="mb-notch"></div></div>
+        <div class="mb-reflect" aria-hidden="true"></div>
+      </div>
+
+      <div class="iphone-3d">
+        <div class="ip-frame">
+          <div class="ip-island" aria-hidden="true"></div>
+          <div class="ip-screen">
+            <div class="ip-top">
+              <span>9:41</span><span>5G</span>
+            </div>
+            <div class="ip-card">
+              <p class="ip-tag">TONGREN CLINICAL AI</p>
+              <h4><span class="en">AI Standardized Patient</span><span class="zh" lang="zh-CN">AI 标准化病人</span></h4>
+              <div class="ip-pills">
+                <span class="on">Coop</span><span>Anxious</span><span>Cautious</span>
+              </div>
+              <div class="ip-meter"><span>4-Tier Clues</span><strong>7 Metrics</strong></div>
+            </div>
+            <div class="ip-card dark">
+              <p class="ip-tag">HYBRID RAG &middot; BYTEDANCE</p>
+              <div class="ip-row"><span>1024-D + BM25</span><strong>50+ Pages</strong></div>
+            </div>
+            <div class="ip-home" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="ip-reflect" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="about">
   <div class="rail"><h2><span class="num">01</span><span class="en">About</span><span class="zh" lang="zh-CN">简介</span></h2></div>
   <div class="body">
