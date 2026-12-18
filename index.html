@@ -192,94 +192,41 @@ d.addEventListener("DOMContentLoaded",function(){
 
 <main id="main">
 
-<section id="spatial-stage" class="spatial-stage" aria-label="3D Interactive Showcase">
-  <canvas id="voxel3d" class="voxel-canvas" aria-hidden="true"></canvas>
-  <div class="stage-inner">
-    <div class="stage-head">
-      <p class="stage-kicker"><span class="en">3D SPATIAL &amp; AGENT TELEMETRY STAGE</span><span class="zh" lang="zh-CN">3D 空间感知与智能体交互展台</span></p>
-      <h2 class="stage-title en">3D Occupancy Grids &amp; Self-Evolving Agents</h2>
-      <h2 class="stage-title zh" lang="zh-CN">三维占用感知与智能体自进化视界</h2>
-      <p class="stage-sub en">Scroll to orbit the 3D scene &middot; Move cursor or drag the spatial voxel grid</p>
-      <p class="stage-sub zh" lang="zh-CN">滚动页面驱动 3D 视界旋转 &middot; 移动光标或拖拽交互三维体素场景</p>
-    </div>
-
-    <div class="device-stage" data-device-stage>
-      <div class="glass-flare f1" aria-hidden="true"></div>
-      <div class="glass-flare f2" aria-hidden="true"></div>
-
-      <div class="macbook-3d">
-        <div class="mb-lid">
-          <div class="mb-cam" aria-hidden="true"></div>
-          <div class="mb-screen">
-            <div class="scr-bar">
-              <span class="scr-dots"><i></i><i></i><i></i></span>
-              <span class="scr-url">joycode-rsi · lexbench-server</span>
-              <span class="scr-live">LIVE 3D</span>
-            </div>
-            <div class="scr-body">
-              <div class="scr-kpi-row">
-                <div class="scr-kpi">
-                  <span>LexBench</span><strong>4,017</strong><em>98.7% Acc</em>
-                </div>
-                <div class="scr-kpi hi">
-                  <span>Kestra Concurrency</span><strong>10&times;</strong><em>32m &rarr; 1.8m</em>
-                </div>
-                <div class="scr-kpi">
-                  <span>STCOcc Horizon</span><strong>10 Frames</strong><em>25-Class GT</em>
-                </div>
-              </div>
-              <div class="scr-grid-2">
-                <div class="scr-panel">
-                  <div class="scr-p-title"><span class="en">JoyCode RSI Loop</span><span class="zh" lang="zh-CN">JoyCode Skill 自进化</span></div>
-                  <div class="scr-flow">
-                    <span>Trajectory</span><i>&rarr;</i><span>Skill Patch</span><i>&rarr;</i><span class="on">Auto-Router</span>
-                  </div>
-                  <div class="scr-bars">
-                    <div><b>Eval</b><span style="--p:98%"></span></div>
-                    <div><b>Route</b><span style="--p:82%"></span></div>
-                  </div>
-                </div>
-                <div class="scr-panel">
-                  <div class="scr-p-title"><span class="en">ACL Multimodal Fix</span><span class="zh" lang="zh-CN">多模态逻辑纠偏</span></div>
-                  <div class="scr-flow">
-                    <span>Visual Facts</span><i>&rarr;</i><span>AND/OR/NOT</span><i>&rarr;</i><span class="on">+16 BLINK</span>
-                  </div>
-                  <div class="scr-bars">
-                    <div><b>BLINK</b><span style="--p:76%"></span></div>
-                    <div><b>N&uuml;shu</b><span style="--p:92%"></span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+<section id="spatial-story" class="spatial-story" aria-label="3D Scroll Narrative">
+  <div class="story-pin">
+    <canvas id="story3d" class="story-canvas" aria-hidden="true"></canvas>
+    <div class="story-vignette" aria-hidden="true"></div>
+    <div class="story-overlay">
+      <div class="story-rail">
+        <p class="story-eyebrow"><span class="en">SCROLL NARRATIVE &middot; 3D ARCHITECTURE</span><span class="zh" lang="zh-CN">3D 滚动叙事 &middot; 核心技术演进</span></p>
+        <div class="story-beats">
+          <article class="story-beat active" data-beat="0">
+            <span class="beat-num">01 / 03 &middot; MOMENTA GTP</span>
+            <h2 class="en">10-Frame 3D Occupancy &amp; Space-Filling Curves</h2>
+            <h2 class="zh" lang="zh-CN">10 帧时序 3D 占用与空间填充曲线</h2>
+            <p class="en">STCOcc temporal fusion over voxel space with 4 space-filling curve tokenizers for LiDAR segmentation and 25-class 2D BEV / 3D ground truth.</p>
+            <p class="zh" lang="zh-CN">围绕 STCOcc 构建 10 帧时序体素融合与 4 种空间填充曲线点云序列化分割，打通 25 类场景 2D BEV / 3D 真值产线。</p>
+          </article>
+          <article class="story-beat" data-beat="1">
+            <span class="beat-num">02 / 03 &middot; ACL &amp; BYTEDANCE</span>
+            <h2 class="en">Multimodal Fact Extraction &amp; Hybrid RAG</h2>
+            <h2 class="zh" lang="zh-CN">视觉事实解耦纠偏与混合 RAG 检索</h2>
+            <p class="en">Separates visual perception into structured fact layers before running deterministic constraints, paired with 1024-D dense + BM25 hybrid retrieval.</p>
+            <p class="zh" lang="zh-CN">先抽取多层视觉对象、属性与关系事实，再由确定性逻辑程序纠偏；结合 1024 维稠密检索、BM25 与重排路由实现高精问答。</p>
+          </article>
+          <article class="story-beat" data-beat="2">
+            <span class="beat-num">03 / 03 &middot; JD JOYCODE &amp; LEXBENCH</span>
+            <h2 class="en">Recursive Self-Improvement &amp; 4,017-Task Agents</h2>
+            <h2 class="zh" lang="zh-CN">Agent 递归自进化（RSI）与多智能体评测矩阵</h2>
+            <p class="en">Trajectory-driven JoyCode Skill self-evolution, Auto-Model routing &amp; training, and LexBenchServer scaling browser-agent evaluation 10&times; alongside Lex moli 25.2k&#9733;.</p>
+            <p class="zh" lang="zh-CN">依托执行轨迹驱动 JoyCode Skill 自进化与 Auto 模型决策训练，并以 LexBenchServer 10&times; 并发评测平台赋能 Lex moli（25.2k&#9733;）生态。</p>
+          </article>
         </div>
-        <div class="mb-base" aria-hidden="true"><div class="mb-notch"></div></div>
-        <div class="mb-reflect" aria-hidden="true"></div>
-      </div>
-
-      <div class="iphone-3d">
-        <div class="ip-frame">
-          <div class="ip-island" aria-hidden="true"></div>
-          <div class="ip-screen">
-            <div class="ip-top">
-              <span>9:41</span><span>5G</span>
-            </div>
-            <div class="ip-card">
-              <p class="ip-tag">TONGREN CLINICAL AI</p>
-              <h4><span class="en">AI Standardized Patient</span><span class="zh" lang="zh-CN">AI 标准化病人</span></h4>
-              <div class="ip-pills">
-                <span class="on">Coop</span><span>Anxious</span><span>Cautious</span>
-              </div>
-              <div class="ip-meter"><span>4-Tier Clues</span><strong>7 Metrics</strong></div>
-            </div>
-            <div class="ip-card dark">
-              <p class="ip-tag">HYBRID RAG &middot; BYTEDANCE</p>
-              <div class="ip-row"><span>1024-D + BM25</span><strong>50+ Pages</strong></div>
-            </div>
-            <div class="ip-home" aria-hidden="true"></div>
-          </div>
+        <div class="story-nav" role="tablist" aria-label="3D Story Chapters">
+          <button type="button" class="story-dot active" data-goto="0">01 <span class="en">3D Occupancy</span><span class="zh" lang="zh-CN">3D 感知</span></button>
+          <button type="button" class="story-dot" data-goto="1">02 <span class="en">Multimodal &amp; RAG</span><span class="zh" lang="zh-CN">多模态纠偏</span></button>
+          <button type="button" class="story-dot" data-goto="2">03 <span class="en">RSI &amp; Agents</span><span class="zh" lang="zh-CN">自进化 Agent</span></button>
         </div>
-        <div class="ip-reflect" aria-hidden="true"></div>
       </div>
     </div>
   </div>
@@ -766,6 +713,7 @@ d.addEventListener("DOMContentLoaded",function(){
 </footer>
 
 </div>
+<script src="/assets/vendor/three.min.js"></script>
 <script src="/assets/vendor/gsap.min.js"></script>
 <script src="/assets/vendor/ScrollTrigger.min.js"></script>
 <script src="/assets/vendor/lenis.min.js"></script>

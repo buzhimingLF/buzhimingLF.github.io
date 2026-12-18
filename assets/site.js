@@ -1,11 +1,10 @@
-/* OpenDesign 3D Spatial & Motion Layer (3D Voxel Projection + Mockup-Device-3D + GSAP ScrollTrigger + Lenis) */
+/* Haijun Huang — Pinned Three.js 3D Scroll-Telling + GSAP ScrollTrigger + Lenis */
 (function () {
   var d = document;
   var $ = function (q, r) { return [].slice.call((r || d).querySelectorAll(q)); };
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  /* ---------- 1. Interactive Controls ---------- */
+  /* ---------- 1. Interactive UI Controls (Tabs & Clinical Personas) ---------- */
 
   $("[data-tabs]").forEach(function (box) {
     var btns = $(".tab-btn", box);
@@ -45,173 +44,282 @@
     });
   });
 
-  /* ---------- 2. Real-Time 3D Voxel Occupancy & Frustum Engine ---------- */
+  /* ---------- 2. Three.js WebGL 3D Scroll-Telling Scene (#story3d) ---------- */
 
-  var canvas = d.getElementById("voxel3d");
-  var stageRot = { yaw: -0.55, pitch: 0.42, scrollYaw: 0, dragX: 0, dragY: 0 };
+  var canvas = d.getElementById("story3d");
+  var storyEl = d.getElementById("spatial-story");
+  var beats = $(".story-beat", storyEl);
+  var dots = $(".story-dot", storyEl);
+  var storyState = { progress: 0, act: 0, mx: 0, my: 0, visible: true };
+  var pinTrigger = null;
 
-  if (canvas && canvas.getContext) {
-    var ctx = canvas.getContext("2d");
-    var cw = 0, ch = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var voxels = [];
-    var gx, gz, h, dist;
-    for (gx = -9; gx <= 9; gx++) {
-      for (gz = -7; gz <= 7; gz++) {
-        dist = Math.hypot(gx, gz);
-        if (dist < 1.8 || dist > 9.4) continue;
-        if (((Math.abs(gx * 7 + gz * 13)) % 4) === 0 || (dist > 4.2 && Math.abs(gx) !== 2 && Math.abs(gz) !== 2)) {
-          h = dist < 3.4 ? 1 : ((Math.abs(gx + gz * 2) % 3) + 1);
-          for (var gy = 0; gy < h; gy++) {
-            var tone = gy === 2 ? "#38bdf8" : (dist < 4.4 ? "#0071e3" : "#2563eb");
-            voxels.push({ x: gx * 36, y: 74 - gy * 24, z: gz * 36, s: 12, c: tone, a: gy === 0 ? 0.34 : 0.56 });
-          }
-        }
-      }
+  var setBeat = function (idx) {
+    if (idx === storyState.act) return;
+    storyState.act = idx;
+    beats.forEach(function (b, i) { b.classList.toggle("active", i === idx); });
+    dots.forEach(function (dot, i) { dot.classList.toggle("active", i === idx); });
+  };
+
+  if (canvas && window.THREE) {
+    var THREE = window.THREE;
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    if (THREE.ACESFilmicToneMapping) {
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
     }
 
+    var scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x060911, 0.032);
+
+    var camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.1, 100);
+    camera.position.set(10.5, 6.2, 11.5);
+
+    /* Studio 3-point lighting */
+    scene.add(new THREE.AmbientLight(0x93c5fd, 0.55));
+    var keyLight = new THREE.DirectionalLight(0xe0f2fe, 1.85);
+    keyLight.position.set(9, 14, 10);
+    scene.add(keyLight);
+
+    var rimLight = new THREE.DirectionalLight(0x0071e3, 2.3);
+    rimLight.position.set(-10, 5, -9);
+    scene.add(rimLight);
+
+    var coreLight = new THREE.PointLight(0x38bdf8, 2.6, 26);
+    coreLight.position.set(2, 2.5, 2);
+    scene.add(coreLight);
+
+    var root = new THREE.Group();
+    scene.add(root);
+
+    /* Ground architectural grid */
+    var grid = new THREE.GridHelper(34, 34, 0x1d4ed8, 0x0f1f3d);
+    grid.position.y = -2.8;
+    grid.material.transparent = true;
+    grid.material.opacity = 0.48;
+    root.add(grid);
+
+    /* Trajectory spline ribbon */
+    var spline = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-7.5, -2.0, 5.5),
+      new THREE.Vector3(-2.5, -1.5, 2.2),
+      new THREE.Vector3(1.5, -1.1, 0.2),
+      new THREE.Vector3(5.2, -0.4, -3.2),
+      new THREE.Vector3(8.5, 0.5, -6.5)
+    ]);
+    var ribbonMesh = new THREE.Mesh(
+      new THREE.TubeGeometry(spline, 64, 0.055, 8, false),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.72 })
+    );
+    root.add(ribbonMesh);
+
+    /* Central geometric core + orbital rings (prominent in Act 02 & 03) */
+    var coreGroup = new THREE.Group();
+    var coreOct = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.15, 0),
+      new THREE.MeshStandardMaterial({ color: 0x0071e3, emissive: 0x0284c7, emissiveIntensity: 0.55, metalness: 0.5, roughness: 0.2 })
+    );
+    var coreWire = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.52, 1),
+      new THREE.MeshBasicMaterial({ color: 0x7dd3fc, wireframe: true, transparent: true, opacity: 0.36 })
+    );
+    var halo1 = new THREE.Mesh(
+      new THREE.TorusGeometry(3.2, 0.028, 12, 96),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.45 })
+    );
+    halo1.rotation.x = Math.PI * 0.38;
+    var halo2 = new THREE.Mesh(
+      new THREE.TorusGeometry(4.35, 0.022, 12, 96),
+      new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.3 })
+    );
+    halo2.rotation.set(Math.PI * 0.55, Math.PI * 0.22, 0);
+    coreGroup.add(coreOct, coreWire, halo1, halo2);
+    coreGroup.scale.setScalar(0.01);
+    root.add(coreGroup);
+
+    /* 192 Physical Instanced 3D Blocks morphing cleanly across 3 Formations */
+    var COUNT = 192;
+    var boxGeo = new THREE.BoxGeometry(0.62, 0.62, 0.62);
+    var boxMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      metalness: 0.38,
+      roughness: 0.22,
+      transparent: true,
+      opacity: 0.92
+    });
+    var blocks = new THREE.InstancedMesh(boxGeo, boxMat, COUNT);
+    root.add(blocks);
+
+    var palette = [
+      new THREE.Color(0x0052d9),
+      new THREE.Color(0x0071e3),
+      new THREE.Color(0x38bdf8),
+      new THREE.Color(0x1e40af),
+      new THREE.Color(0x94a3b8)
+    ];
+
+    var f0 = [], f1 = [], f2 = [];
+    for (var i = 0; i < COUNT; i++) {
+      blocks.setColorAt(i, palette[(i * 7) % palette.length]);
+
+      /* Formation 0: 10-Frame 3D Semantic Occupancy Grid */
+      var col = i % 12;
+      var row = Math.floor(i / 12) % 8;
+      var stack = Math.floor(i / 96);
+      var gx = (col - 5.5) * 1.05;
+      var gz = (row - 3.5) * 1.15;
+      var laneClear = Math.abs(gx + gz * 0.45) < 1.65;
+      var heightBoost = laneClear ? 0.22 : (0.55 + ((col * 3 + row * 5) % 4) * 0.55);
+      f0.push({
+        x: gx,
+        y: -2.4 + stack * 0.85 + heightBoost * 0.5,
+        z: gz,
+        sx: 0.82,
+        sy: laneClear ? 0.28 : heightBoost,
+        sz: 0.82,
+        ry: 0
+      });
+
+      /* Formation 1: 3 Stacked Multimodal Reasoning Strata */
+      var layer = i % 3;
+      var idxInLayer = Math.floor(i / 3);
+      var lx = (idxInLayer % 8) - 3.5;
+      var lz = Math.floor(idxInLayer / 8) - 3.5;
+      f1.push({
+        x: lx * 1.05,
+        y: (layer - 1) * 2.15,
+        z: lz * 1.05,
+        sx: 0.88,
+        sy: 0.26,
+        sz: 0.88,
+        ry: layer * 0.35
+      });
+
+      /* Formation 2: Recursive Self-Improvement (RSI) Orbital Rings */
+      var ring = i % 3;
+      var ang = (Math.floor(i / 3) / (COUNT / 3)) * Math.PI * 2;
+      var rad = 2.8 + ring * 1.25;
+      var tilt = ring === 0 ? 0.45 : (ring === 1 ? -0.52 : 0.12);
+      var rx = Math.cos(ang) * rad;
+      var rz = Math.sin(ang) * rad;
+      var ryPos = Math.sin(ang) * Math.sin(tilt) * rad;
+      f2.push({
+        x: rx,
+        y: ryPos,
+        z: rz * Math.cos(tilt),
+        sx: 0.52,
+        sy: 0.52,
+        sz: 0.52,
+        ry: -ang
+      });
+    }
+    if (blocks.instanceColor) blocks.instanceColor.needsUpdate = true;
+
+    var dummy = new THREE.Object3D();
+    var smooth = function (t) { return t * t * (3 - 2 * t); };
+    var lerp = function (a, b, t) { return a + (b - a) * t; };
+
     var resize = function () {
-      var rect = canvas.getBoundingClientRect();
-      cw = Math.max(1, rect.width);
-      ch = Math.max(1, rect.height);
-      canvas.width = Math.round(cw * dpr);
-      canvas.height = Math.round(ch * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var rect = canvas.parentElement.getBoundingClientRect();
+      var w = Math.max(1, rect.width);
+      var h = Math.max(1, rect.height);
+      renderer.setSize(w, h, false);
+      camera.fov = w < 700 ? 58 : 42;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
     };
     resize();
     addEventListener("resize", resize);
 
-    var project = function (x, y, z, cy, sy, cp, sp) {
-      var x1 = x * cy - z * sy;
-      var z1 = x * sy + z * cy;
-      var y2 = y * cp - z1 * sp;
-      var z2 = y * sp + z1 * cp;
-      var fov = 680;
-      var depth = fov + z2 + 340;
-      if (depth <= 40) return null;
-      var sc = fov / depth;
-      return { x: cw * 0.5 + x1 * sc, y: ch * 0.52 + y2 * sc, z: z2, s: sc };
+    var renderScene = function (timeSec) {
+      var p = Math.max(0, Math.min(1, storyState.progress));
+
+      /* Blend Formations 0 -> 1 -> 2 */
+      var isFirst = p < 0.5;
+      var t = isFirst ? smooth(p / 0.5) : smooth((p - 0.5) / 0.5);
+      var A = isFirst ? f0 : f1;
+      var B = isFirst ? f1 : f2;
+
+      for (var i = 0; i < COUNT; i++) {
+        var a = A[i], b = B[i];
+        dummy.position.set(lerp(a.x, b.x, t), lerp(a.y, b.y, t), lerp(a.z, b.z, t));
+        dummy.scale.set(lerp(a.sx, b.sx, t), lerp(a.sy, b.sy, t), lerp(a.sz, b.sz, t));
+        dummy.rotation.set(0, lerp(a.ry, b.ry, t) + (p > 0.5 ? timeSec * 0.12 : 0), 0);
+        dummy.updateMatrix();
+        blocks.setMatrixAt(i, dummy.matrix);
+      }
+      blocks.instanceMatrix.needsUpdate = true;
+
+      /* Supporting objects transitions */
+      grid.material.opacity = lerp(0.5, 0.14, smooth(Math.min(1, p * 1.4)));
+      ribbonMesh.material.opacity = Math.max(0, 0.72 * (1 - p * 1.6));
+      var coreVis = smooth(Math.max(0, (p - 0.35) / 0.55));
+      coreGroup.scale.setScalar(Math.max(0.01, coreVis));
+      if (!reduced) {
+        coreOct.rotation.y = timeSec * 0.35;
+        coreWire.rotation.y = -timeSec * 0.2;
+        halo1.rotation.z = timeSec * 0.25;
+        halo2.rotation.z = -timeSec * 0.18;
+      }
+
+      /* Camera choreography across the 3 Acts (+ gentle ambient + pointer offset) */
+      var camX, camY, camZ;
+      if (isFirst) {
+        camX = lerp(9.8, -6.4, t);
+        camY = lerp(5.8, 2.7, t);
+        camZ = lerp(11.2, 10.6, t);
+      } else {
+        camX = lerp(-6.4, 2.4, t);
+        camY = lerp(2.7, 4.2, t);
+        camZ = lerp(10.6, 11.4, t);
+      }
+      var targetOffsetX = window.innerWidth >= 864 ? -2.2 : 0;
+      var targetOffsetY = window.innerWidth >= 864 ? 0.1 : -1.1;
+      camera.position.set(
+        camX + storyState.mx * 0.85,
+        camY - storyState.my * 0.45,
+        camZ
+      );
+      camera.lookAt(targetOffsetX, targetOffsetY, 0);
+
+      if (!reduced) {
+        root.rotation.y = Math.sin(timeSec * 0.18) * 0.06 + (p * 0.38);
+      }
+
+      renderer.render(scene, camera);
     };
 
-    var drawFrame = function (t) {
-      ctx.clearRect(0, 0, cw, ch);
-      var yaw = stageRot.yaw + stageRot.scrollYaw + stageRot.dragX + (reduced ? 0 : t * 0.00018);
-      var pitch = stageRot.pitch + stageRot.dragY;
-      var cy = Math.cos(yaw), sy = Math.sin(yaw);
-      var cp = Math.cos(pitch), sp = Math.sin(pitch);
+    if (!reduced && matchMedia("(hover: hover) and (pointer: fine)").matches && storyEl) {
+      storyEl.addEventListener("pointermove", function (e) {
+        var r = storyEl.getBoundingClientRect();
+        storyState.mx = ((e.clientX - r.left) / r.width) - 0.5;
+        storyState.my = ((e.clientY - r.top) / r.height) - 0.5;
+      });
+    }
 
-      /* ground wireframe horizon */
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.17)";
-      for (var i = -9; i <= 9; i += 2) {
-        var a = project(i * 36, 86, -260, cy, sy, cp, sp);
-        var b = project(i * 36, 86, 260, cy, sy, cp, sp);
-        if (a && b) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
-        var c = project(-324, 86, i * 28, cy, sy, cp, sp);
-        var d2 = project(324, 86, i * 28, cy, sy, cp, sp);
-        if (c && d2) { ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(d2.x, d2.y); ctx.stroke(); }
-      }
-
-      /* Z-sort occupancy voxels */
-      var projected = [];
-      for (var v = 0; v < voxels.length; v++) {
-        var vx = voxels[v];
-        var p = project(vx.x, vx.y, vx.z, cy, sy, cp, sp);
-        if (p) projected.push({ p: p, s: vx.s * p.s, c: vx.c, a: vx.a });
-      }
-      projected.sort(function (m, n) { return n.p.z - m.p.z; });
-
-      for (var k = 0; k < projected.length; k++) {
-        var item = projected[k];
-        var r = item.s;
-        ctx.fillStyle = item.c;
-        ctx.globalAlpha = item.a;
-        ctx.fillRect(item.p.x - r, item.p.y - r * 0.72, r * 2, r * 1.44);
-        ctx.globalAlpha = Math.min(0.65, item.a + 0.16);
-        ctx.strokeStyle = "rgba(148, 219, 255, 0.35)";
-        ctx.strokeRect(item.p.x - r, item.p.y - r * 0.72, r * 2, r * 1.44);
-      }
-      ctx.globalAlpha = 1;
-    };
-
-    /* pointer drag & parallax on spatial stage */
-    var dragging = false, sx = 0, sy0 = 0;
-    canvas.addEventListener("pointerdown", function (e) { dragging = true; sx = e.clientX; sy0 = e.clientY; });
-    addEventListener("pointerup", function () { dragging = false; });
-    addEventListener("pointermove", function (e) {
-      if (dragging) {
-        stageRot.dragX += (e.clientX - sx) * 0.005;
-        stageRot.dragY = Math.max(-0.28, Math.min(0.35, stageRot.dragY + (e.clientY - sy0) * 0.004));
-        sx = e.clientX; sy0 = e.clientY;
-        if (reduced) drawFrame(0);
-      }
-    });
-
-    var visible = true;
-    if ("IntersectionObserver" in window) {
+    if ("IntersectionObserver" in window && storyEl) {
       new IntersectionObserver(function (entries) {
-        visible = entries[0].isIntersecting;
-      }, { threshold: 0.02 }).observe(canvas);
+        storyState.visible = entries[0].isIntersecting;
+      }, { threshold: 0.01 }).observe(storyEl);
     }
 
-    drawFrame(0);
+    renderScene(0);
     if (!reduced) {
-      var loop = function (now) {
-        if (visible) drawFrame(now);
-        requestAnimationFrame(loop);
+      var tick = function (ms) {
+        if (storyState.visible) renderScene(ms * 0.001);
+        requestAnimationFrame(tick);
       };
-      requestAnimationFrame(loop);
+      requestAnimationFrame(tick);
     }
   }
 
-  /* ---------- 3. Desktop 3D Pointer Tilt + Specular Glint ---------- */
-
-  if (!reduced && finePointer) {
-    var tiltTargets = $(".interests > li, .media-card, .exp-card, .bento-work .card, .pub-card, .gal-item");
-    tiltTargets.forEach(function (card) {
-      card.addEventListener("pointermove", function (e) {
-        var r = card.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width;
-        var py = (e.clientY - r.top) / r.height;
-        var rx = (0.5 - py) * 7.5;
-        var ry = (px - 0.5) * 8.5;
-        card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
-        card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
-        card.style.transform = "perspective(1100px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) translateY(-3px)";
-      });
-      card.addEventListener("pointerleave", function () {
-        card.style.transform = "";
-      });
-    });
-
-    var stageEl = d.querySelector("[data-device-stage]");
-    if (stageEl) {
-      var mb = stageEl.querySelector(".macbook-3d");
-      var ip = stageEl.querySelector(".iphone-3d");
-      stageEl.addEventListener("pointermove", function (e) {
-        var r = stageEl.getBoundingClientRect();
-        var nx = ((e.clientX - r.left) / r.width) - 0.5;
-        var ny = ((e.clientY - r.top) / r.height) - 0.5;
-        if (mb) mb.style.transform = "rotateY(" + (10 + nx * 14).toFixed(2) + "deg) rotateX(" + (4 - ny * 8).toFixed(2) + "deg) translateZ(18px)";
-        if (ip) ip.style.transform = "rotateY(" + (-16 + nx * 18).toFixed(2) + "deg) rotateX(" + (5 - ny * 9).toFixed(2) + "deg) translateZ(64px)";
-      });
-      stageEl.addEventListener("pointerleave", function () {
-        if (mb) mb.style.transform = "";
-        if (ip) ip.style.transform = "";
-      });
-    }
-  }
-
-  /* ---------- 4. GSAP + ScrollTrigger Scrubbed 3D & Lenis ---------- */
+  /* ---------- 3. GSAP + ScrollTrigger Pinned 3D Choreography + Lenis ---------- */
 
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
-  if (reduced) return;
-  d.documentElement.classList.add("motion");
-
-  var ease = "power3.out";
 
   var lenis = null;
-  if (window.Lenis) {
+  if (!reduced && window.Lenis) {
     lenis = new Lenis({ duration: 1.0, smoothWheel: true });
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
@@ -224,41 +332,60 @@
     });
   }
 
-  /* Hero 3D entrance */
-  gsap.from(".hero-copy > *", { y: 16, opacity: 0, duration: .58, stagger: .045, delay: .04, ease: ease, clearProps: "transform" });
-  gsap.from(".gal-item", {
-    y: 26, z: -30, rotateX: 8, opacity: 0, transformPerspective: 1100,
-    duration: .68, stagger: .07, delay: .1, ease: ease, clearProps: "transform"
-  });
+  if (reduced) return;
+  d.documentElement.classList.add("motion");
+  var ease = "power3.out";
 
-  /* Scroll-scrubbed 3D Voxel + Mockup-Device-3D turntable */
-  if (d.querySelector(".spatial-stage")) {
-    ScrollTrigger.create({
-      trigger: ".spatial-stage",
-      start: "top bottom",
-      end: "bottom top",
-      scrub: 0.7,
-      onUpdate: function (self) {
-        stageRot.scrollYaw = (self.progress - 0.5) * 1.1;
-      }
+  /* Pinned 3D Scroll Narrative (Desktop >= 864px) + Interactive Dot Controls */
+  var setupStoryTrigger = function () {
+    if (!storyEl) return;
+    if (window.innerWidth >= 864) {
+      pinTrigger = ScrollTrigger.create({
+        trigger: ".spatial-story",
+        pin: ".story-pin",
+        start: "top top",
+        end: "+=1900",
+        scrub: 0.75,
+        refreshPriority: 10,
+        onUpdate: function (self) {
+          storyState.progress = self.progress;
+          var idx = self.progress < 0.34 ? 0 : (self.progress < 0.70 ? 1 : 2);
+          setBeat(idx);
+        }
+      });
+    } else {
+      ScrollTrigger.create({
+        trigger: ".spatial-story",
+        start: "top bottom",
+        end: "bottom top",
+        scrub: 0.5,
+        onUpdate: function (self) {
+          storyState.progress = Math.max(0, Math.min(1, (self.progress - 0.15) * 1.4));
+        }
+      });
+    }
+
+    dots.forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        var idx = parseInt(dot.getAttribute("data-goto"), 10) || 0;
+        var targetProg = idx === 0 ? 0.08 : (idx === 1 ? 0.5 : 0.92);
+        if (pinTrigger && window.innerWidth >= 864) {
+          var destY = pinTrigger.start + (pinTrigger.end - pinTrigger.start) * targetProg;
+          if (lenis) lenis.scrollTo(destY, { duration: 0.9 });
+          else window.scrollTo({ top: destY, behavior: "smooth" });
+        } else {
+          setBeat(idx);
+          gsap.to(storyState, { progress: targetProg, duration: 0.85, ease: "power2.inOut" });
+        }
+      });
     });
-    gsap.fromTo(".macbook-3d",
-      { rotateY: 22, rotateX: 9, y: 20 },
-      {
-        rotateY: 8, rotateX: 3, y: -12, ease: "none",
-        scrollTrigger: { trigger: ".spatial-stage", start: "top bottom", end: "bottom top", scrub: 0.8 }
-      }
-    );
-    gsap.fromTo(".iphone-3d",
-      { rotateY: -26, rotateX: 10, y: 34 },
-      {
-        rotateY: -10, rotateX: 3, y: -18, ease: "none",
-        scrollTrigger: { trigger: ".spatial-stage", start: "top bottom", end: "bottom top", scrub: 0.65 }
-      }
-    );
-  }
+  };
+  setupStoryTrigger();
 
-  /* Count-up stats */
+  /* Clean Hero entrance (no CSS transform collision) */
+  gsap.from(".hero-copy > *", { y: 14, opacity: 0, duration: .52, stagger: .045, delay: .04, ease: ease, clearProps: "all" });
+
+  /* Count-up numbers */
   $("[data-count]").forEach(function (el) {
     var n = parseFloat(el.getAttribute("data-count")), dec = +el.getAttribute("data-dec") || 0, o = { v: 0 };
     el.textContent = (0).toFixed(dec);
@@ -269,22 +396,25 @@
     });
   });
 
-  /* Scroll-driven 3D perspective card reveals */
-  $("section").forEach(function (sec) {
-    $(".interests > li, .media-card, .exp-card, .bento-work .card, .pub-card, .honors li, .elsewhere li", sec)
-      .forEach(function (el, idx) {
-        gsap.from(el, {
-          y: 26, rotateX: 7, z: -24, opacity: 0, transformPerspective: 1100,
-          duration: .58, delay: (idx % 2) * .05, ease: ease, clearProps: "transform",
-          scrollTrigger: { trigger: el, start: "top 92%", once: true }
-        });
-      });
+  /* Flicker-free scroll reveal on cards (only pre-hide below-fold cards; force visible on pass) */
+  var batchEls = $(".interests > li, .media-card, .exp-card, .bento-work .card, .pub-card");
+  var pending = batchEls.filter(function (el) { return el.getBoundingClientRect().top > window.innerHeight * 0.95; });
+  gsap.set(pending, { opacity: 0, y: 12 });
+  ScrollTrigger.batch(pending, {
+    start: "top 94%",
+    once: true,
+    onEnter: function (els) {
+      gsap.to(els, { opacity: 1, y: 0, duration: .46, stagger: .05, ease: ease, clearProps: "transform,opacity" });
+    },
+    onLeave: function (els) {
+      gsap.set(els, { opacity: 1, y: 0, clearProps: "transform,opacity" });
+    }
   });
 
   /* Data bars grow */
   $(".bar i").forEach(function (i) {
     gsap.from(i, {
-      scaleX: 0, duration: .75, ease: ease, transformOrigin: "0 50%",
+      scaleX: 0, duration: .72, ease: ease, transformOrigin: "0 50%",
       scrollTrigger: { trigger: i, start: "top 95%", once: true }
     });
   });
