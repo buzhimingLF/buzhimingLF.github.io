@@ -1,10 +1,13 @@
-/* Haijun Huang — Pinned Three.js 3D Scroll-Telling + GSAP ScrollTrigger + Lenis */
+/* Haijun Huang — Spatial Lab V2
+   Persistent Full-Viewport Custom-GLSL Three.js Universe + Pinned Scroll-Telling + Lenis */
 (function () {
   var d = document;
   var $ = function (q, r) { return [].slice.call((r || d).querySelectorAll(q)); };
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var isLight = d.documentElement.classList.contains("light");
 
-  /* ---------- 1. Interactive UI Controls (Tabs & Clinical Personas) ---------- */
+  /* ---------- 1. UI Controls: ACL Tabs & Tongren Clinical Personas ---------- */
 
   $("[data-tabs]").forEach(function (box) {
     var btns = $(".tab-btn", box);
@@ -14,11 +17,7 @@
         var key = btn.getAttribute("data-tab");
         btns.forEach(function (b) { b.classList.toggle("active", b === btn); });
         panes.forEach(function (p) {
-          var on = p.getAttribute("data-pane") === key;
-          p.classList.toggle("active", on);
-          if (on && window.gsap) {
-            gsap.fromTo($(".bar i", p), { scaleX: 0 }, { scaleX: 1, duration: .42, ease: "power3.out", stagger: .05 });
-          }
+          p.classList.toggle("active", p.getAttribute("data-pane") === key);
         });
       });
     });
@@ -44,276 +43,606 @@
     });
   });
 
-  /* ---------- 2. Three.js WebGL 3D Scroll-Telling Scene (#story3d) ---------- */
+  /* ---------- 2. Flicker-Free CSS IntersectionObserver Reveal ---------- */
 
-  var canvas = d.getElementById("story3d");
+  var reveals = $(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -36px 0px", threshold: 0.04 });
+
+    reveals.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 1.05) {
+        el.classList.add("in");
+      } else {
+        io.observe(el);
+      }
+    });
+  }
+
+  /* ---------- 3. Safe Hero Stat Count-Up ---------- */
+
+  if (!reduced) {
+    $("[data-count]").forEach(function (el) {
+      var target = parseFloat(el.getAttribute("data-count"));
+      var dec = parseInt(el.getAttribute("data-dec"), 10) || 0;
+      var t0 = performance.now(), dur = 1050;
+      var step = function (now) {
+        var u = Math.min(1, (now - t0) / dur);
+        var e = 1 - Math.pow(1 - u, 3);
+        el.textContent = (target * e).toFixed(dec);
+        if (u < 1) requestAnimationFrame(step);
+        else el.textContent = target.toFixed(dec);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* ---------- 4. Global Scroll Progress & Live Telemetry State ---------- */
+
+  var progBar = d.getElementById("scroll-prog");
+  var camCoordEl = d.getElementById("hud-cam-coords");
+  var modeTagEl = d.getElementById("hud-mode-tag");
+  var storyPctEl = d.getElementById("story-pct");
+  var storyLabelEl = d.getElementById("story-stage-label");
   var storyEl = d.getElementById("spatial-story");
   var beats = $(".story-beat", storyEl);
-  var dots = $(".story-dot", storyEl);
-  var storyState = { progress: 0, act: 0, mx: 0, my: 0, visible: true };
-  var pinTrigger = null;
+  var tabs = $(".story-tab", storyEl);
 
-  var setBeat = function (idx) {
-    if (idx === storyState.act) return;
-    storyState.act = idx;
-    beats.forEach(function (b, i) { b.classList.toggle("active", i === idx); });
-    dots.forEach(function (dot, i) { dot.classList.toggle("active", i === idx); });
+  var state = {
+    pageProg: 0,
+    storyProg: 0,
+    storyActive: 0,
+    inStory: 0,
+    act: 0,
+    mx: 0,
+    my: 0,
+    smx: 0,
+    smy: 0
   };
 
+  var stageLabels = [
+    "FORMATION // OCCUPANCY_GRID_168",
+    "FORMATION // NEURO_SYMBOLIC_LATTICE",
+    "FORMATION // RSI_ORBITAL_CORE"
+  ];
+  var modeTags = ["CORE_SYNC", "OCC_SCAN", "FACT_GRAPH", "RSI_EVOLVE"];
+
+  var setAct = function (idx) {
+    if (idx === state.act) return;
+    state.act = idx;
+    beats.forEach(function (b, i) { b.classList.toggle("active", i === idx); });
+    tabs.forEach(function (t, i) { t.classList.toggle("active", i === idx); });
+    if (storyPctEl) storyPctEl.textContent = "0" + (idx + 1) + " / 03";
+    if (storyLabelEl) storyLabelEl.textContent = stageLabels[idx] || stageLabels[0];
+  };
+
+  var updatePageProgress = function () {
+    var maxScroll = Math.max(1, d.documentElement.scrollHeight - window.innerHeight);
+    state.pageProg = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+    if (progBar) progBar.style.transform = "scaleX(" + state.pageProg.toFixed(4) + ")";
+  };
+  addEventListener("scroll", updatePageProgress, { passive: true });
+  updatePageProgress();
+
+  if (finePointer && !reduced) {
+    addEventListener("pointermove", function (e) {
+      state.mx = (e.clientX / window.innerWidth) - 0.5;
+      state.my = (e.clientY / window.innerHeight) - 0.5;
+    }, { passive: true });
+  }
+
+  /* ---------- 5. Persistent Custom-GLSL Three.js 3D Universe ---------- */
+
+  var canvas = d.getElementById("world3d");
+  var worldApi = null;
+
   if (canvas && window.THREE) {
-    var THREE = window.THREE;
-    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    if (THREE.ACESFilmicToneMapping) {
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.15;
-    }
-
-    var scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x060911, 0.032);
-
-    var camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.1, 100);
-    camera.position.set(10.5, 6.2, 11.5);
-
-    /* Studio 3-point lighting */
-    scene.add(new THREE.AmbientLight(0x93c5fd, 0.55));
-    var keyLight = new THREE.DirectionalLight(0xe0f2fe, 1.85);
-    keyLight.position.set(9, 14, 10);
-    scene.add(keyLight);
-
-    var rimLight = new THREE.DirectionalLight(0x0071e3, 2.3);
-    rimLight.position.set(-10, 5, -9);
-    scene.add(rimLight);
-
-    var coreLight = new THREE.PointLight(0x38bdf8, 2.6, 26);
-    coreLight.position.set(2, 2.5, 2);
-    scene.add(coreLight);
-
-    var root = new THREE.Group();
-    scene.add(root);
-
-    /* Ground architectural grid */
-    var grid = new THREE.GridHelper(34, 34, 0x1d4ed8, 0x0f1f3d);
-    grid.position.y = -2.8;
-    grid.material.transparent = true;
-    grid.material.opacity = 0.48;
-    root.add(grid);
-
-    /* Trajectory spline ribbon */
-    var spline = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-7.5, -2.0, 5.5),
-      new THREE.Vector3(-2.5, -1.5, 2.2),
-      new THREE.Vector3(1.5, -1.1, 0.2),
-      new THREE.Vector3(5.2, -0.4, -3.2),
-      new THREE.Vector3(8.5, 0.5, -6.5)
-    ]);
-    var ribbonMesh = new THREE.Mesh(
-      new THREE.TubeGeometry(spline, 64, 0.055, 8, false),
-      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.72 })
-    );
-    root.add(ribbonMesh);
-
-    /* Central geometric core + orbital rings (prominent in Act 02 & 03) */
-    var coreGroup = new THREE.Group();
-    var coreOct = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(1.15, 0),
-      new THREE.MeshStandardMaterial({ color: 0x0071e3, emissive: 0x0284c7, emissiveIntensity: 0.55, metalness: 0.5, roughness: 0.2 })
-    );
-    var coreWire = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(1.52, 1),
-      new THREE.MeshBasicMaterial({ color: 0x7dd3fc, wireframe: true, transparent: true, opacity: 0.36 })
-    );
-    var halo1 = new THREE.Mesh(
-      new THREE.TorusGeometry(3.2, 0.028, 12, 96),
-      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.45 })
-    );
-    halo1.rotation.x = Math.PI * 0.38;
-    var halo2 = new THREE.Mesh(
-      new THREE.TorusGeometry(4.35, 0.022, 12, 96),
-      new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.3 })
-    );
-    halo2.rotation.set(Math.PI * 0.55, Math.PI * 0.22, 0);
-    coreGroup.add(coreOct, coreWire, halo1, halo2);
-    coreGroup.scale.setScalar(0.01);
-    root.add(coreGroup);
-
-    /* 192 Physical Instanced 3D Blocks morphing cleanly across 3 Formations */
-    var COUNT = 192;
-    var boxGeo = new THREE.BoxGeometry(0.62, 0.62, 0.62);
-    var boxMat = new THREE.MeshStandardMaterial({
-      color: 0xffffff,
-      metalness: 0.38,
-      roughness: 0.22,
-      transparent: true,
-      opacity: 0.92
-    });
-    var blocks = new THREE.InstancedMesh(boxGeo, boxMat, COUNT);
-    root.add(blocks);
-
-    var palette = [
-      new THREE.Color(0x0052d9),
-      new THREE.Color(0x0071e3),
-      new THREE.Color(0x38bdf8),
-      new THREE.Color(0x1e40af),
-      new THREE.Color(0x94a3b8)
-    ];
-
-    var f0 = [], f1 = [], f2 = [];
-    for (var i = 0; i < COUNT; i++) {
-      blocks.setColorAt(i, palette[(i * 7) % palette.length]);
-
-      /* Formation 0: 10-Frame 3D Semantic Occupancy Grid */
-      var col = i % 12;
-      var row = Math.floor(i / 12) % 8;
-      var stack = Math.floor(i / 96);
-      var gx = (col - 5.5) * 1.05;
-      var gz = (row - 3.5) * 1.15;
-      var laneClear = Math.abs(gx + gz * 0.45) < 1.65;
-      var heightBoost = laneClear ? 0.22 : (0.55 + ((col * 3 + row * 5) % 4) * 0.55);
-      f0.push({
-        x: gx,
-        y: -2.4 + stack * 0.85 + heightBoost * 0.5,
-        z: gz,
-        sx: 0.82,
-        sy: laneClear ? 0.28 : heightBoost,
-        sz: 0.82,
-        ry: 0
+    try {
+      var THREE = window.THREE;
+      var renderer = new THREE.WebGLRenderer({
+        canvas: canvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: "high-performance"
       });
-
-      /* Formation 1: 3 Stacked Multimodal Reasoning Strata */
-      var layer = i % 3;
-      var idxInLayer = Math.floor(i / 3);
-      var lx = (idxInLayer % 8) - 3.5;
-      var lz = Math.floor(idxInLayer / 8) - 3.5;
-      f1.push({
-        x: lx * 1.05,
-        y: (layer - 1) * 2.15,
-        z: lz * 1.05,
-        sx: 0.88,
-        sy: 0.26,
-        sz: 0.88,
-        ry: layer * 0.35
-      });
-
-      /* Formation 2: Recursive Self-Improvement (RSI) Orbital Rings */
-      var ring = i % 3;
-      var ang = (Math.floor(i / 3) / (COUNT / 3)) * Math.PI * 2;
-      var rad = 2.8 + ring * 1.25;
-      var tilt = ring === 0 ? 0.45 : (ring === 1 ? -0.52 : 0.12);
-      var rx = Math.cos(ang) * rad;
-      var rz = Math.sin(ang) * rad;
-      var ryPos = Math.sin(ang) * Math.sin(tilt) * rad;
-      f2.push({
-        x: rx,
-        y: ryPos,
-        z: rz * Math.cos(tilt),
-        sx: 0.52,
-        sy: 0.52,
-        sz: 0.52,
-        ry: -ang
-      });
-    }
-    if (blocks.instanceColor) blocks.instanceColor.needsUpdate = true;
-
-    var dummy = new THREE.Object3D();
-    var smooth = function (t) { return t * t * (3 - 2 * t); };
-    var lerp = function (a, b, t) { return a + (b - a) * t; };
-
-    var resize = function () {
-      var rect = canvas.parentElement.getBoundingClientRect();
-      var w = Math.max(1, rect.width);
-      var h = Math.max(1, rect.height);
-      renderer.setSize(w, h, false);
-      camera.fov = w < 700 ? 58 : 42;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-    };
-    resize();
-    addEventListener("resize", resize);
-
-    var renderScene = function (timeSec) {
-      var p = Math.max(0, Math.min(1, storyState.progress));
-
-      /* Blend Formations 0 -> 1 -> 2 */
-      var isFirst = p < 0.5;
-      var t = isFirst ? smooth(p / 0.5) : smooth((p - 0.5) / 0.5);
-      var A = isFirst ? f0 : f1;
-      var B = isFirst ? f1 : f2;
-
-      for (var i = 0; i < COUNT; i++) {
-        var a = A[i], b = B[i];
-        dummy.position.set(lerp(a.x, b.x, t), lerp(a.y, b.y, t), lerp(a.z, b.z, t));
-        dummy.scale.set(lerp(a.sx, b.sx, t), lerp(a.sy, b.sy, t), lerp(a.sz, b.sz, t));
-        dummy.rotation.set(0, lerp(a.ry, b.ry, t) + (p > 0.5 ? timeSec * 0.12 : 0), 0);
-        dummy.updateMatrix();
-        blocks.setMatrixAt(i, dummy.matrix);
-      }
-      blocks.instanceMatrix.needsUpdate = true;
-
-      /* Supporting objects transitions */
-      grid.material.opacity = lerp(0.5, 0.14, smooth(Math.min(1, p * 1.4)));
-      ribbonMesh.material.opacity = Math.max(0, 0.72 * (1 - p * 1.6));
-      var coreVis = smooth(Math.max(0, (p - 0.35) / 0.55));
-      coreGroup.scale.setScalar(Math.max(0.01, coreVis));
-      if (!reduced) {
-        coreOct.rotation.y = timeSec * 0.35;
-        coreWire.rotation.y = -timeSec * 0.2;
-        halo1.rotation.z = timeSec * 0.25;
-        halo2.rotation.z = -timeSec * 0.18;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      if (THREE.ACESFilmicToneMapping) {
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.18;
       }
 
-      /* Camera choreography across the 3 Acts (+ gentle ambient + pointer offset) */
-      var camX, camY, camZ;
-      if (isFirst) {
-        camX = lerp(9.8, -6.4, t);
-        camY = lerp(5.8, 2.7, t);
-        camZ = lerp(11.2, 10.6, t);
-      } else {
-        camX = lerp(-6.4, 2.4, t);
-        camY = lerp(2.7, 4.2, t);
-        camZ = lerp(10.6, 11.4, t);
-      }
-      var targetOffsetX = window.innerWidth >= 864 ? -2.2 : 0;
-      var targetOffsetY = window.innerWidth >= 864 ? 0.1 : -1.1;
-      camera.position.set(
-        camX + storyState.mx * 0.85,
-        camY - storyState.my * 0.45,
-        camZ
-      );
-      camera.lookAt(targetOffsetX, targetOffsetY, 0);
+      var scene = new THREE.Scene();
+      var fogColor = new THREE.Color(isLight ? 0xf3f6fb : 0x03060d);
+      scene.fog = new THREE.FogExp2(fogColor, 0.024);
 
-      if (!reduced) {
-        root.rotation.y = Math.sin(timeSec * 0.18) * 0.06 + (p * 0.38);
-      }
+      var camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 140);
+      camera.position.set(0, 4.5, 16);
 
-      renderer.render(scene, camera);
-    };
+      /* Studio Lighting */
+      scene.add(new THREE.AmbientLight(0x93c5fd, isLight ? 0.85 : 0.45));
+      var keyLight = new THREE.DirectionalLight(0xe0f2fe, isLight ? 1.4 : 1.9);
+      keyLight.position.set(12, 16, 14);
+      scene.add(keyLight);
+      var rimLight = new THREE.DirectionalLight(0x0071e3, 2.5);
+      rimLight.position.set(-14, 6, -12);
+      scene.add(rimLight);
+      var cyanPt = new THREE.PointLight(0x00e5ff, 3.0, 32);
+      cyanPt.position.set(2, 3, 4);
+      scene.add(cyanPt);
 
-    if (!reduced && matchMedia("(hover: hover) and (pointer: fine)").matches && storyEl) {
-      storyEl.addEventListener("pointermove", function (e) {
-        var r = storyEl.getBoundingClientRect();
-        storyState.mx = ((e.clientX - r.left) / r.width) - 0.5;
-        storyState.my = ((e.clientY - r.top) / r.height) - 0.5;
-      });
-    }
+      var universe = new THREE.Group();
+      scene.add(universe);
 
-    if ("IntersectionObserver" in window && storyEl) {
-      new IntersectionObserver(function (entries) {
-        storyState.visible = entries[0].isIntersecting;
-      }, { threshold: 0.01 }).observe(storyEl);
-    }
-
-    renderScene(0);
-    if (!reduced) {
-      var tick = function (ms) {
-        if (storyState.visible) renderScene(ms * 0.001);
-        requestAnimationFrame(tick);
+      /* ---- GLSL 1: Holographic LiDAR Terrain & Pulsing Scan Ring ---- */
+      var terrainUniforms = {
+        uTime: { value: 0 },
+        uDim: { value: 1.0 },
+        uLightMode: { value: isLight ? 1.0 : 0.0 },
+        uColorA: { value: new THREE.Color(0x0052d9) },
+        uColorB: { value: new THREE.Color(0x00e5ff) }
       };
-      requestAnimationFrame(tick);
+      var terrainMat = new THREE.ShaderMaterial({
+        uniforms: terrainUniforms,
+        transparent: true,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        blending: isLight ? THREE.NormalBlending : THREE.AdditiveBlending,
+        vertexShader: [
+          "uniform float uTime;",
+          "varying vec3 vPos;",
+          "varying float vElev;",
+          "void main() {",
+          "  vec3 p = position;",
+          "  float dist = length(p.xy);",
+          "  float wave = sin(p.x * 0.24 + uTime * 0.4) * cos(p.y * 0.24 - uTime * 0.25) * 0.9;",
+          "  float bowl = smoothstep(4.0, 26.0, dist) * 1.4;",
+          "  p.z += wave + bowl * 0.35;",
+          "  vElev = p.z;",
+          "  vec4 wp = modelMatrix * vec4(p, 1.0);",
+          "  vPos = wp.xyz;",
+          "  gl_Position = projectionMatrix * viewMatrix * wp;",
+          "}"
+        ].join("\n"),
+        fragmentShader: [
+          "uniform float uTime;",
+          "uniform float uDim;",
+          "uniform float uLightMode;",
+          "uniform vec3 uColorA;",
+          "uniform vec3 uColorB;",
+          "varying vec3 vPos;",
+          "varying float vElev;",
+          "void main() {",
+          "  float r = length(vPos.xz);",
+          "  vec2 gv = abs(fract(vPos.xz * 0.45 - 0.5) - 0.5);",
+          "  float gx = smoothstep(0.045, 0.0, gv.x);",
+          "  float gz = smoothstep(0.045, 0.0, gv.y);",
+          "  float line = max(gx, gz);",
+          "  float scanR = mod(uTime * 5.2, 34.0);",
+          "  float scan = smoothstep(1.8, 0.0, abs(r - scanR)) * 0.95;",
+          "  float fade = smoothstep(34.0, 4.0, r);",
+          "  vec3 col = mix(uColorA, uColorB, clamp((vElev + 1.0) * 0.4 + scan, 0.0, 1.0));",
+          "  float baseAlpha = (line * 0.42 + scan * 0.72) * fade * uDim;",
+          "  float alpha = mix(baseAlpha, baseAlpha * 0.38, uLightMode);",
+          "  if (alpha < 0.01) discard;",
+          "  gl_FragColor = vec4(col, alpha);",
+          "}"
+        ].join("\n")
+      });
+      var terrainGeo = new THREE.PlaneGeometry(72, 72, 68, 68);
+      var terrain = new THREE.Mesh(terrainGeo, terrainMat);
+      terrain.rotation.x = -Math.PI * 0.5;
+      terrain.position.y = -4.2;
+      universe.add(terrain);
+
+      /* ---- GLSL 2: Volumetric Fresnel AI Core + Gyroscopic Gimbal Rings ---- */
+      var coreAssembly = new THREE.Group();
+      universe.add(coreAssembly);
+
+      var fresnelUniforms = {
+        uTime: { value: 0 },
+        uDim: { value: 1.0 },
+        uColor1: { value: new THREE.Color(0x0052d9) },
+        uColor2: { value: new THREE.Color(0x00f0ff) }
+      };
+      var fresnelMat = new THREE.ShaderMaterial({
+        uniforms: fresnelUniforms,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        vertexShader: [
+          "varying vec3 vNorm;",
+          "varying vec3 vView;",
+          "void main() {",
+          "  vec4 mv = modelViewMatrix * vec4(position, 1.0);",
+          "  vNorm = normalize(normalMatrix * normal);",
+          "  vView = normalize(-mv.xyz);",
+          "  gl_Position = projectionMatrix * mv;",
+          "}"
+        ].join("\n"),
+        fragmentShader: [
+          "uniform float uTime;",
+          "uniform float uDim;",
+          "uniform vec3 uColor1;",
+          "uniform vec3 uColor2;",
+          "varying vec3 vNorm;",
+          "varying vec3 vView;",
+          "void main() {",
+          "  float ndv = max(dot(normalize(vNorm), normalize(vView)), 0.0);",
+          "  float rim = pow(1.0 - ndv, 2.35);",
+          "  float pulse = 0.72 + 0.28 * sin(uTime * 1.9);",
+          "  vec3 col = mix(uColor1, uColor2, rim * pulse);",
+          "  gl_FragColor = vec4(col, (0.14 + rim * 0.85) * uDim);",
+          "}"
+        ].join("\n")
+      });
+
+      var coreInnerMat = new THREE.MeshStandardMaterial({
+        color: isLight ? 0x0a2e7a : 0x051430,
+        emissive: isLight ? 0x0052d9 : 0x0077ff,
+        emissiveIntensity: isLight ? 0.5 : 0.45,
+        metalness: 0.85,
+        roughness: 0.16,
+        flatShading: true
+      });
+      var coreInner = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.18, 1),
+        coreInnerMat
+      );
+      var coreInnerWire = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.24, 1),
+        new THREE.MeshBasicMaterial({ color: isLight ? 0x0284c7 : 0x00f0ff, wireframe: true, transparent: true, opacity: 0.72 })
+      );
+      var coreShell = new THREE.Mesh(new THREE.IcosahedronGeometry(1.9, 4), fresnelMat);
+      var coreCage = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(2.26, 1),
+        new THREE.MeshBasicMaterial({ color: isLight ? 0x0052d9 : 0x38bdf8, wireframe: true, transparent: true, opacity: 0.36 })
+      );
+      coreAssembly.add(coreInner, coreInnerWire, coreShell, coreCage);
+
+      var mkRing = function (rad, tube, color, op, rx, ry) {
+        var r = new THREE.Mesh(
+          new THREE.TorusGeometry(rad, tube, 14, 112),
+          new THREE.MeshBasicMaterial({ color: color, transparent: true, opacity: op })
+        );
+        r.rotation.set(rx, ry, 0);
+        return r;
+      };
+      var gimbal1 = mkRing(3.05, 0.032, 0x38bdf8, 0.62, Math.PI * 0.36, 0.2);
+      var gimbal2 = mkRing(3.85, 0.022, 0x2563eb, 0.5, Math.PI * 0.56, -0.45);
+      var gimbal3 = mkRing(4.65, 0.018, 0x7dd3fc, 0.34, Math.PI * 0.22, Math.PI * 0.34);
+      coreAssembly.add(gimbal1, gimbal2, gimbal3);
+
+      /* Orbiting satellite beacons on the gimbals */
+      var satGeo = new THREE.OctahedronGeometry(0.16, 0);
+      var satMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff });
+      for (var s = 0; s < 4; s++) {
+        var sat = new THREE.Mesh(satGeo, satMat);
+        var sa = (s / 4) * Math.PI * 2;
+        sat.position.set(Math.cos(sa) * 3.05, Math.sin(sa) * 3.05, 0);
+        gimbal1.add(sat);
+      }
+
+      /* ---- GLSL 3: Optical LiDAR Depth Point-Cloud Field ---- */
+      var PCOUNT = 820;
+      var pPositions = new Float32Array(PCOUNT * 3);
+      var pSizes = new Float32Array(PCOUNT);
+      for (var pi = 0; pi < PCOUNT; pi++) {
+        var pr = 4.5 + Math.random() * 26;
+        var pa = Math.random() * Math.PI * 2;
+        pPositions[pi * 3] = Math.cos(pa) * pr;
+        pPositions[pi * 3 + 1] = (Math.random() - 0.38) * 18;
+        pPositions[pi * 3 + 2] = Math.sin(pa) * pr;
+        pSizes[pi] = 1.6 + Math.random() * 2.8;
+      }
+      var pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute("position", new THREE.BufferAttribute(pPositions, 3));
+      pGeo.setAttribute("aSize", new THREE.BufferAttribute(pSizes, 1));
+      var pointUniforms = { uTime: { value: 0 }, uDim: { value: 1.0 } };
+      var pMat = new THREE.ShaderMaterial({
+        uniforms: pointUniforms,
+        transparent: true,
+        depthWrite: false,
+        blending: isLight ? THREE.NormalBlending : THREE.AdditiveBlending,
+        vertexShader: [
+          "attribute float aSize;",
+          "uniform float uTime;",
+          "varying float vAlpha;",
+          "void main() {",
+          "  vec4 mv = modelViewMatrix * vec4(position, 1.0);",
+          "  gl_PointSize = aSize * (160.0 / max(1.0, -mv.z));",
+          "  vAlpha = 0.25 + 0.35 * sin(uTime * 1.4 + position.x * 0.5 + position.z * 0.5);",
+          "  gl_Position = projectionMatrix * mv;",
+          "}"
+        ].join("\n"),
+        fragmentShader: [
+          "uniform float uDim;",
+          "varying float vAlpha;",
+          "void main() {",
+          "  vec2 uv = gl_PointCoord - 0.5;",
+          "  float d = length(uv);",
+          "  if (d > 0.5) discard;",
+          "  float glow = smoothstep(0.5, 0.05, d);",
+          "  gl_FragColor = vec4(0.22, 0.78, 1.0, glow * vAlpha * uDim);",
+          "}"
+        ].join("\n")
+      });
+      var pointField = new THREE.Points(pGeo, pMat);
+      universe.add(pointField);
+
+      /* ---- Construct 4: 168 Morphing Semantic Occupancy Voxels + Graph Edges ---- */
+      var COUNT = 168;
+      var vGeo = new THREE.BoxGeometry(0.62, 0.62, 0.62);
+      var vMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        metalness: 0.48,
+        roughness: 0.2,
+        transparent: true,
+        opacity: 0.9
+      });
+      var voxels = new THREE.InstancedMesh(vGeo, vMat, COUNT);
+      universe.add(voxels);
+
+      var egoCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-8.2, -2.5, 6.2),
+        new THREE.Vector3(-3.0, -1.9, 2.5),
+        new THREE.Vector3(1.2, -1.4, 0.2),
+        new THREE.Vector3(5.4, -0.6, -3.4),
+        new THREE.Vector3(8.8, 0.3, -6.8)
+      ]);
+      var egoRibbon = new THREE.Mesh(
+        new THREE.TubeGeometry(egoCurve, 72, 0.06, 8, false),
+        new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.75 })
+      );
+      universe.add(egoRibbon);
+
+      var palette = [
+        new THREE.Color(0x0052d9),
+        new THREE.Color(0x1a73ff),
+        new THREE.Color(0x00d4ff),
+        new THREE.Color(0x0ea5e9),
+        new THREE.Color(0x94a3b8)
+      ];
+
+      var f0 = [], f1 = [], f2 = [];
+      for (var i = 0; i < COUNT; i++) {
+        voxels.setColorAt(i, palette[(i * 7) % palette.length]);
+
+        /* Formation 0: 10-Frame 3D Semantic Occupancy Corridor */
+        var col = i % 12;
+        var row = Math.floor(i / 12) % 7;
+        var stack = Math.floor(i / 84);
+        var gx = (col - 5.5) * 1.12;
+        var gz = (row - 3.0) * 1.25;
+        var lane = Math.abs(gx + gz * 0.48) < 1.8;
+        var hb = lane ? 0.24 : (0.58 + ((col * 3 + row * 5) % 4) * 0.62);
+        f0.push({ x: gx, y: -2.8 + stack * 0.92 + hb * 0.5, z: gz, sx: 0.8, sy: hb, sz: 0.8, ry: 0 });
+
+        /* Formation 1: 3 Stacked Multimodal Reasoning Fact Strata */
+        var layer = i % 3;
+        var sub = Math.floor(i / 3);
+        var lx = (sub % 8) - 3.5;
+        var lz = Math.floor(sub / 8) - 3.0;
+        f1.push({ x: lx * 1.15, y: (layer - 1) * 2.3, z: lz * 1.15, sx: 0.85, sy: 0.24, sz: 0.85, ry: layer * 0.25 });
+
+        /* Formation 2: 3 Inclined RSI Orbital Rings */
+        var ring = i % 3;
+        var ang = (Math.floor(i / 3) / (COUNT / 3)) * Math.PI * 2;
+        var rad = 3.2 + ring * 1.35;
+        var tilt = ring === 0 ? 0.52 : (ring === 1 ? -0.58 : 0.16);
+        f2.push({
+          x: Math.cos(ang) * rad,
+          y: Math.sin(ang) * Math.sin(tilt) * rad,
+          z: Math.sin(ang) * Math.cos(tilt) * rad,
+          sx: 0.44, sy: 0.44, sz: 0.44, ry: -ang
+        });
+      }
+      if (voxels.instanceColor) voxels.instanceColor.needsUpdate = true;
+
+      /* Neural filament lattice (shown brightly in Act 02) */
+      var edgePts = [];
+      for (var ei = 0; ei < 84; ei++) {
+        var a = f1[(ei * 3) % COUNT];
+        var b = f1[(ei * 3 + 1) % COUNT];
+        var c = f1[(ei * 3 + 2) % COUNT];
+        edgePts.push(a.x, a.y, a.z, b.x, b.y, b.z, b.x, b.y, b.z, c.x, c.y, c.z);
+      }
+      var edgeGeo = new THREE.BufferGeometry();
+      edgeGeo.setAttribute("position", new THREE.Float32BufferAttribute(edgePts, 3));
+      var edgeMat = new THREE.LineBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0.0 });
+      var neuralEdges = new THREE.LineSegments(edgeGeo, edgeMat);
+      universe.add(neuralEdges);
+
+      var dummy = new THREE.Object3D();
+      var smooth = function (t) { return t * t * (3 - 2 * t); };
+      var lerp = function (a, b, t) { return a + (b - a) * t; };
+
+      var resize = function () {
+        var w = Math.max(1, window.innerWidth);
+        var h = Math.max(1, window.innerHeight);
+        renderer.setSize(w, h, false);
+        camera.fov = w < 720 ? 58 : 44;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      };
+      resize();
+      addEventListener("resize", resize);
+
+      worldApi = {
+        setTheme: function (light) {
+          isLight = light;
+          fogColor.setHex(light ? 0xf3f6fb : 0x03060d);
+          scene.fog.color.copy(fogColor);
+          terrainUniforms.uLightMode.value = light ? 1.0 : 0.0;
+          terrainMat.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+          terrainMat.needsUpdate = true;
+          pMat.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+          pMat.needsUpdate = true;
+          coreInnerMat.color.setHex(light ? 0x0a2e7a : 0x051430);
+          coreInnerMat.emissive.setHex(light ? 0x0052d9 : 0x0077ff);
+          coreInnerWire.material.color.setHex(light ? 0x0284c7 : 0x00f0ff);
+          coreCage.material.color.setHex(light ? 0x0052d9 : 0x38bdf8);
+          fresnelUniforms.uColor1.value.setHex(0x0052d9);
+          fresnelUniforms.uColor2.value.setHex(light ? 0x0284c7 : 0x00f0ff);
+          keyLight.intensity = light ? 1.4 : 1.9;
+        }
+      };
+
+      var lastHudTick = 0;
+      var camCur = { x: 0, y: 2.6, z: 11.6, lx: window.innerWidth >= 980 ? -3.4 : 0, ly: -0.15, sw: 0, vs: 0.01, cs: 1.18 };
+      var firstFrame = true;
+
+      var render = function (ms) {
+        var t = ms * 0.001;
+        state.smx += (state.mx - state.smx) * 0.06;
+        state.smy += (state.my - state.smy) * 0.06;
+
+        var sp = Math.max(0, Math.min(1, state.storyProg));
+        var pp = state.pageProg;
+
+        /* Fade background subtly once user scrolls past pinned 3D story into reading panels */
+        var contentDim = pp > 0.34 ? lerp(1.0, isLight ? 0.36 : 0.48, smooth(Math.min(1, (pp - 0.34) / 0.18))) : 1.0;
+
+        terrainUniforms.uTime.value = reduced ? 1.2 : t;
+        terrainUniforms.uDim.value = contentDim * (isLight ? 0.65 : 1.0);
+        fresnelUniforms.uTime.value = reduced ? 0.5 : t;
+        fresnelUniforms.uDim.value = contentDim * (isLight ? 0.72 : 1.0);
+        pointUniforms.uTime.value = reduced ? 0.8 : t;
+        pointUniforms.uDim.value = contentDim * (isLight ? 0.25 : 0.9);
+
+        /* Blend voxel formations: 0 -> 1 -> 2 */
+        var isFirst = sp < 0.5;
+        var morphT = isFirst ? smooth(sp / 0.5) : smooth((sp - 0.5) / 0.5);
+        var A = isFirst ? f0 : f1;
+        var B = isFirst ? f1 : f2;
+
+        /* Emphasize core in Hero & Act 03; emphasize voxels inside pinned story */
+        var heroFactor = 1.0 - smooth(Math.min(1, pp / 0.09));
+        var targetSW = state.inStory;
+        var targetCS = lerp(0.88, 1.18, heroFactor) * (targetSW > 0.2 ? lerp(0.16, 1.08, smooth(Math.max(0, (sp - 0.42) / 0.45))) : 1.0);
+        var targetVS = targetSW > 0.2 ? 1.0 : lerp(0.01, 0.32, 1.0 - heroFactor);
+
+        /* Cinematic Camera Targets */
+        var wideDesk = window.innerWidth >= 980;
+        var tx, ty, tz, tlx, tly;
+
+        if (targetSW > 0.2) {
+          if (isFirst) {
+            tx = lerp(9.8, -6.5, morphT);
+            ty = lerp(5.4, 2.8, morphT);
+            tz = lerp(11.6, 10.6, morphT);
+          } else {
+            tx = lerp(-6.5, 2.8, morphT);
+            ty = lerp(2.8, 4.4, morphT);
+            tz = lerp(10.6, 11.4, morphT);
+          }
+          tlx = wideDesk ? -2.2 : 0;
+          tly = wideDesk ? 0.0 : -0.9;
+        } else if (heroFactor > 0.25) {
+          tx = Math.sin(t * 0.25) * 0.6;
+          ty = 2.6;
+          tz = wideDesk ? 11.6 : 15.2;
+          tlx = wideDesk ? -3.4 : 0;
+          tly = wideDesk ? -0.15 : 0.4;
+        } else {
+          var orb = pp * Math.PI * 1.45;
+          tx = Math.sin(orb) * 14.5;
+          ty = 5.2 + Math.cos(orb * 0.8) * 1.8;
+          tz = Math.cos(orb) * 14.5;
+          tlx = 0;
+          tly = -0.8;
+        }
+
+        var easeAmt = (firstFrame || reduced) ? 1.0 : 0.085;
+        camCur.x += (tx - camCur.x) * easeAmt;
+        camCur.y += (ty - camCur.y) * easeAmt;
+        camCur.z += (tz - camCur.z) * easeAmt;
+        camCur.lx += (tlx - camCur.lx) * easeAmt;
+        camCur.ly += (tly - camCur.ly) * easeAmt;
+        camCur.sw += (targetSW - camCur.sw) * easeAmt;
+        camCur.vs += (targetVS - camCur.vs) * easeAmt;
+        camCur.cs += (targetCS - camCur.cs) * easeAmt;
+        firstFrame = false;
+
+        for (var i = 0; i < COUNT; i++) {
+          var a = A[i], b = B[i];
+          var bob = reduced ? 0 : Math.sin(t * 1.15 + i * 0.14) * 0.08;
+          dummy.position.set(lerp(a.x, b.x, morphT), lerp(a.y, b.y, morphT) + bob, lerp(a.z, b.z, morphT));
+          dummy.scale.set(
+            lerp(a.sx, b.sx, morphT) * camCur.vs,
+            lerp(a.sy, b.sy, morphT) * camCur.vs,
+            lerp(a.sz, b.sz, morphT) * camCur.vs
+          );
+          dummy.rotation.set(0, lerp(a.ry, b.ry, morphT) + (sp > 0.5 && !reduced ? t * 0.14 : 0), 0);
+          dummy.updateMatrix();
+          voxels.setMatrixAt(i, dummy.matrix);
+        }
+        voxels.instanceMatrix.needsUpdate = true;
+
+        coreAssembly.scale.setScalar(Math.max(0.01, camCur.cs));
+        egoRibbon.material.opacity = camCur.sw * Math.max(0, 0.78 * (1.0 - sp * 1.8));
+        edgeMat.opacity = camCur.sw * Math.max(0, 0.65 * Math.sin(sp * Math.PI)) * (sp > 0.15 && sp < 0.85 ? 1.0 : 0.0);
+
+        if (!reduced) {
+          coreInner.rotation.y = t * 0.28;
+          coreInnerWire.rotation.y = t * 0.28;
+          coreInnerWire.rotation.x = -t * 0.14;
+          coreCage.rotation.y = -t * 0.16;
+          coreCage.rotation.x = t * 0.08;
+          gimbal1.rotation.z = t * 0.34;
+          gimbal2.rotation.z = -t * 0.22;
+          gimbal3.rotation.y = t * 0.18;
+          pointField.rotation.y = t * 0.018;
+        }
+
+        camera.position.set(
+          camCur.x + state.smx * 1.35,
+          camCur.y - state.smy * 0.85,
+          camCur.z
+        );
+        camera.lookAt(camCur.lx, camCur.ly, 0);
+
+        renderer.render(scene, camera);
+
+        /* Throttle DOM telemetry text updates */
+        if (ms - lastHudTick > 140) {
+          lastHudTick = ms;
+          if (camCoordEl) {
+            camCoordEl.textContent = "CAM [" + camera.position.x.toFixed(1) + ", " + camera.position.y.toFixed(1) + ", " + camera.position.z.toFixed(1) + "]";
+          }
+          if (modeTagEl) {
+            var mi = targetSW > 0.2 ? (state.act + 1) : 0;
+            modeTagEl.textContent = modeTags[mi];
+          }
+        }
+      };
+
+      render(0);
+      if (!reduced) {
+        var loop = function (ms) {
+          render(ms);
+          requestAnimationFrame(loop);
+        };
+        requestAnimationFrame(loop);
+      }
+    } catch (e) {
+      /* Graceful fallback: CSS blueprint grid remains fully visible */
     }
   }
 
-  /* ---------- 3. GSAP + ScrollTrigger Pinned 3D Choreography + Lenis ---------- */
+  addEventListener("spatial-theme-change", function (ev) {
+    if (worldApi && ev.detail) worldApi.setTheme(!!ev.detail.light);
+  });
+
+  /* ---------- 6. GSAP ScrollTrigger Pinned Narrative + Lenis Smooth Scroll ---------- */
 
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
@@ -326,105 +655,64 @@
     gsap.ticker.lagSmoothing(0);
     $('a[href^="#"]').forEach(function (a) {
       a.addEventListener("click", function (e) {
-        var t = d.querySelector(a.getAttribute("href"));
-        if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -56, duration: .95 }); }
+        var id = a.getAttribute("href");
+        var t = d.querySelector(id);
+        if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -64, duration: .95 }); }
       });
     });
   }
 
-  if (reduced) return;
-  d.documentElement.classList.add("motion");
-  var ease = "power3.out";
-
-  /* Pinned 3D Scroll Narrative (Desktop >= 864px) + Interactive Dot Controls */
-  var setupStoryTrigger = function () {
-    if (!storyEl) return;
+  var pinTrigger = null;
+  if (storyEl && !reduced) {
     if (window.innerWidth >= 864) {
       pinTrigger = ScrollTrigger.create({
-        trigger: ".spatial-story",
+        trigger: ".story-section",
         pin: ".story-pin",
         start: "top top",
-        end: "+=1900",
+        end: "+=2000",
         scrub: 0.75,
         refreshPriority: 10,
+        onToggle: function (self) { state.inStory = self.isActive ? 1 : 0; },
         onUpdate: function (self) {
-          storyState.progress = self.progress;
-          var idx = self.progress < 0.34 ? 0 : (self.progress < 0.70 ? 1 : 2);
-          setBeat(idx);
+          state.inStory = 1;
+          state.storyProg = self.progress;
+          var idx = self.progress < 0.34 ? 0 : (self.progress < 0.69 ? 1 : 2);
+          setAct(idx);
         }
       });
     } else {
       ScrollTrigger.create({
-        trigger: ".spatial-story",
-        start: "top bottom",
-        end: "bottom top",
-        scrub: 0.5,
-        onUpdate: function (self) {
-          storyState.progress = Math.max(0, Math.min(1, (self.progress - 0.15) * 1.4));
-        }
+        trigger: ".story-section",
+        start: "top 80%",
+        end: "bottom 20%",
+        onToggle: function (self) { state.inStory = self.isActive ? 1 : 0; }
       });
     }
 
-    dots.forEach(function (dot) {
-      dot.addEventListener("click", function () {
-        var idx = parseInt(dot.getAttribute("data-goto"), 10) || 0;
-        var targetProg = idx === 0 ? 0.08 : (idx === 1 ? 0.5 : 0.92);
+    tabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var idx = parseInt(btn.getAttribute("data-goto"), 10) || 0;
+        var p = idx === 0 ? 0.08 : (idx === 1 ? 0.5 : 0.92);
         if (pinTrigger && window.innerWidth >= 864) {
-          var destY = pinTrigger.start + (pinTrigger.end - pinTrigger.start) * targetProg;
-          if (lenis) lenis.scrollTo(destY, { duration: 0.9 });
-          else window.scrollTo({ top: destY, behavior: "smooth" });
+          var y = pinTrigger.start + (pinTrigger.end - pinTrigger.start) * p;
+          if (lenis) lenis.scrollTo(y, { duration: 0.9 });
+          else window.scrollTo({ top: y, behavior: "smooth" });
         } else {
-          setBeat(idx);
-          gsap.to(storyState, { progress: targetProg, duration: 0.85, ease: "power2.inOut" });
+          setAct(idx);
+          gsap.to(state, { storyProg: p, duration: 0.85, ease: "power2.inOut" });
         }
       });
     });
-  };
-  setupStoryTrigger();
+  }
 
-  /* Clean Hero entrance (no CSS transform collision) */
-  gsap.from(".hero-copy > *", { y: 14, opacity: 0, duration: .52, stagger: .045, delay: .04, ease: ease, clearProps: "all" });
-
-  /* Count-up numbers */
-  $("[data-count]").forEach(function (el) {
-    var n = parseFloat(el.getAttribute("data-count")), dec = +el.getAttribute("data-dec") || 0, o = { v: 0 };
-    el.textContent = (0).toFixed(dec);
-    gsap.to(o, {
-      v: n, duration: 1.1, delay: .22, ease: ease,
-      onUpdate: function () { el.textContent = o.v.toFixed(dec); },
-      onComplete: function () { el.textContent = n.toFixed(dec); }
-    });
-  });
-
-  /* Flicker-free scroll reveal on cards (only pre-hide below-fold cards; force visible on pass) */
-  var batchEls = $(".interests > li, .media-card, .exp-card, .bento-work .card, .pub-card");
-  var pending = batchEls.filter(function (el) { return el.getBoundingClientRect().top > window.innerHeight * 0.95; });
-  gsap.set(pending, { opacity: 0, y: 12 });
-  ScrollTrigger.batch(pending, {
-    start: "top 94%",
-    once: true,
-    onEnter: function (els) {
-      gsap.to(els, { opacity: 1, y: 0, duration: .46, stagger: .05, ease: ease, clearProps: "transform,opacity" });
-    },
-    onLeave: function (els) {
-      gsap.set(els, { opacity: 1, y: 0, clearProps: "transform,opacity" });
-    }
-  });
-
-  /* Data bars grow */
-  $(".bar i").forEach(function (i) {
-    gsap.from(i, {
-      scaleX: 0, duration: .72, ease: ease, transformOrigin: "0 50%",
-      scrollTrigger: { trigger: i, start: "top 95%", once: true }
-    });
-  });
-
-  /* Active top-nav chapter */
-  var navLinks = $(".top-nav a");
+  /* Active top-nav chapter highlight */
+  var navLinks = $(".hud-nav a");
   $("section").forEach(function (sec) {
     if (!sec.id) return;
     ScrollTrigger.create({
-      trigger: sec, start: "top 55%", end: "bottom 55%",
+      trigger: sec,
+      start: "top 52%",
+      end: "bottom 52%",
       onToggle: function (self) {
         navLinks.forEach(function (a) {
           if (a.getAttribute("href") === "#" + sec.id) a.classList.toggle("on", self.isActive);
@@ -433,6 +721,8 @@
     });
   });
 
-  $(".sw").forEach(function (r) { r.addEventListener("change", function () { setTimeout(ScrollTrigger.refresh, 60); }); });
+  $(".sw").forEach(function (r) {
+    r.addEventListener("change", function () { setTimeout(ScrollTrigger.refresh, 60); });
+  });
   addEventListener("load", function () { ScrollTrigger.refresh(); });
 })();

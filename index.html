@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,9 +31,6 @@
 <meta name="twitter:title" content="Haijun Huang (黄海军) — Central South University">
 <meta name="twitter:description" content="M.S. student in computer science at Central South University. Multimodal AI and AI agents; browser-agent benchmarks, RAG, VLM.">
 <meta name="twitter:image" content="https://buzhimingLF.github.io/assets/og.png">
-
-<!-- <meta name="msvalidate.01" content=""> -->
-<!-- <meta name="baidu-site-verification" content=""> -->
 
 <script type="application/ld+json">
 {
@@ -87,12 +84,12 @@
 
 <body>
 <script>
-(function(){var d=document,k="lang",tk="theme_v2",s,t;
+(function(){var d=document,k="lang",tk="spatial_theme",s,t;
 try{s=localStorage.getItem(k);t=localStorage.getItem(tk);}catch(e){}
 var zh=s?s==="zh":/^zh/i.test(navigator.language||"");
-var dark=t==="dark";
+var light=t==="light";
 d.documentElement.classList.add("js");
-if(dark)d.documentElement.classList.add("dark");
+if(light)d.documentElement.classList.add("light");
 d.documentElement.lang=zh?"zh-CN":"en";
 d.addEventListener("DOMContentLoaded",function(){
   if(zh){var r=d.getElementById("l-zh");if(r)r.checked=true;}
@@ -105,11 +102,12 @@ d.addEventListener("DOMContentLoaded",function(){
   });
   var tb=d.getElementById("theme-btn");
   if(tb){
-    tb.setAttribute("aria-pressed",dark?"true":"false");
+    tb.setAttribute("aria-pressed",light?"true":"false");
     tb.addEventListener("click",function(){
-      var isD=d.documentElement.classList.toggle("dark");
-      tb.setAttribute("aria-pressed",isD?"true":"false");
-      try{localStorage.setItem(tk,isD?"dark":"light")}catch(e){}
+      var isL=d.documentElement.classList.toggle("light");
+      tb.setAttribute("aria-pressed",isL?"true":"false");
+      try{localStorage.setItem(tk,isL?"light":"dark")}catch(e){}
+      window.dispatchEvent(new CustomEvent("spatial-theme-change",{detail:{light:isL}}));
     });
   }
 });
@@ -119,12 +117,22 @@ d.addEventListener("DOMContentLoaded",function(){
 <input class="sw" type="radio" name="lang" id="l-zh" aria-label="中文">
 
 <a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh" lang="zh-CN">跳到正文</span></a>
-<div class="progress" aria-hidden="true"></div>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="#top">Haijun Huang <span class="brand-zh" lang="zh-CN">黄海军</span></a>
-    <nav class="top-nav" aria-label="Primary">
+<!-- Persistent full-viewport WebGL 3D universe -->
+<canvas id="world3d" class="world-canvas" aria-hidden="true"></canvas>
+<div class="world-grid-bg" aria-hidden="true"></div>
+<div class="progress-rail" aria-hidden="true"><i id="scroll-prog"></i></div>
+
+<!-- Floating Global Navigation Bar -->
+<header class="hud-bar">
+  <div class="hud-bar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-en">Haijun Huang</span>
+      <span class="brand-zh" lang="zh-CN">黄海军</span>
+    </a>
+    <nav class="hud-nav" aria-label="Primary">
+      <a href="#spatial-story"><span class="en">3D Lab</span><span class="zh" lang="zh-CN">3D 叙事</span></a>
       <a href="#about"><span class="en">About</span><span class="zh" lang="zh-CN">简介</span></a>
       <a href="#education"><span class="en">Education</span><span class="zh" lang="zh-CN">教育</span></a>
       <a href="#experience"><span class="en">Experience</span><span class="zh" lang="zh-CN">经历</span></a>
@@ -132,321 +140,394 @@ d.addEventListener("DOMContentLoaded",function(){
       <a href="#publications"><span class="en">Papers</span><span class="zh" lang="zh-CN">论文</span></a>
       <a href="#honors"><span class="en">Honors</span><span class="zh" lang="zh-CN">荣誉</span></a>
     </nav>
-    <div class="topbar-right">
-      <div class="lang" role="group" aria-label="Language / 语言">
+    <div class="hud-controls">
+      <div class="lang-switch" role="group" aria-label="Language / 语言">
         <label for="l-en">EN</label><i aria-hidden="true">/</i><label for="l-zh" lang="zh-CN">中文</label>
       </div>
-      <button id="theme-btn" class="theme-btn" type="button" aria-label="Toggle theme" aria-pressed="false" title="Switch theme">
-        <svg class="ic-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle theme" aria-pressed="false" title="Switch theme">
         <svg class="ic-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
   </div>
 </header>
 
-<div class="shell" id="top">
+<div class="site-wrap" id="top">
 
-<header class="hero">
-  <div class="hero-grid">
+<!-- ==================== HERO: FULL-VIEWPORT 3D COMMAND STAGE ==================== -->
+<header class="hero-stage">
+  <div class="hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="en">Central South University &middot; CS M.S.</span><span class="zh" lang="zh-CN">中南大学 &middot; 计算机学院硕士</span></p>
-      <h1>Haijun&nbsp;Huang <span class="cjk" lang="zh-CN">黄海军</span></h1>
-      <p class="role">
+      <div class="status-badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="en">CENTRAL SOUTH UNIVERSITY &middot; CS M.S.</span>
+        <span class="zh" lang="zh-CN">中南大学 &middot; 计算机学院硕士</span>
+      </div>
+
+      <h1 class="display-title">
+        <span class="title-main">Haijun Huang</span>
+        <span class="title-sub" lang="zh-CN">黄海军</span>
+      </h1>
+
+      <p class="hero-role">
         <span class="en">Agent, Multimodal &amp; RSI Algorithms &mdash; advised by <strong>Prof. Minlie Huang</strong> (Tsinghua)</span>
-        <span class="zh" lang="zh-CN">Agent、多模态与 RSI 算法 &mdash; 导师：<strong>黄民烈教授</strong>（清华大学）</span>
+        <span class="zh" lang="zh-CN">Agent、多模态与 RSI 算法研发 &mdash; 导师：<strong>黄民烈教授</strong>（清华大学）</span>
       </p>
-      <p class="lede en">Multimodal LLM reasoning, recursive self-improvement (RSI) &amp; skill evolution at JD JoyCode, 3D occupancy at Momenta, and hybrid RAG at ByteDance.</p>
-      <p class="lede zh" lang="zh-CN">专注多模态推理、Agent 递归自进化（RSI）与 3D 感知算法：京东 JoyCode、Momenta 与字节跳动算法研发，ACL / CGI 学术论文作者。</p>
 
-      <dl class="stats">
-        <div><dt><span class="en">Rank</span><span class="zh" lang="zh-CN">本科排名</span></dt><dd>1/74</dd></div>
-        <div><dt><span class="en">GPA</span><span class="zh" lang="zh-CN">学分绩点</span></dt><dd><span data-count="4.10" data-dec="2">4.10</span><small>/5.0</small></dd></div>
-        <div><dt><span class="en">Eval Tasks</span><span class="zh" lang="zh-CN">评测任务</span></dt><dd data-count="4017">4017</dd></div>
-        <div><dt><span class="en">Moli Stars</span><span class="zh" lang="zh-CN">配套浏览器</span></dt><dd>25.2<small>k&#9733;</small></dd></div>
-      </dl>
+      <p class="hero-lede en">Multimodal LLM reasoning, recursive self-improvement (RSI) &amp; skill evolution at JD JoyCode, 3D occupancy perception at Momenta, and hybrid RAG at ByteDance.</p>
+      <p class="hero-lede zh" lang="zh-CN">专注多模态推理纠偏、Agent 递归自进化（RSI）与 3D 空间感知算法：京东 JoyCode、Momenta 与字节跳动算法研发，ACL / CGI 学术论文作者。</p>
 
-      <nav class="contact" aria-label="Contact">
-        <a class="cta-primary" href="mailto:264712142@csu.edu.cn"><span class="en">Email</span><span class="zh" lang="zh-CN">邮箱</span></a>
-        <a href="https://github.com/buzhimingLF" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://dblp.org/rec/conf/cgi/MaZHCSHSZYZ25" target="_blank" rel="noopener noreferrer">DBLP</a>
-        <a href="https://doi.org/10.1007/978-3-032-22264-0_8" target="_blank" rel="noopener noreferrer">DOI</a>
+      <div class="hero-kpi-grid">
+        <div class="kpi-tile">
+          <span class="kpi-lbl"><span class="en">RANK</span><span class="zh" lang="zh-CN">本科排名</span></span>
+          <strong class="kpi-val">1/74</strong>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-lbl"><span class="en">GPA</span><span class="zh" lang="zh-CN">学分绩点</span></span>
+          <strong class="kpi-val"><span data-count="4.10" data-dec="2">4.10</span><small>/5.0</small></strong>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-lbl"><span class="en">BENCHMARK</span><span class="zh" lang="zh-CN">评测任务</span></span>
+          <strong class="kpi-val" data-count="4017">4017</strong>
+        </div>
+        <a class="kpi-tile kpi-link" href="https://github.com/lexmount/moli" target="_blank" rel="noopener noreferrer">
+          <span class="kpi-lbl"><span class="en">LEX MOLI</span><span class="zh" lang="zh-CN">配套浏览器</span></span>
+          <strong class="kpi-val">25.2<small>k&#9733;</small></strong>
+        </a>
+      </div>
+
+      <nav class="hero-actions" aria-label="Primary Links">
+        <a class="btn-primary" href="mailto:264712142@csu.edu.cn"><span class="en">Email</span><span class="zh" lang="zh-CN">联系邮箱</span></a>
+        <a class="btn-ghost" href="https://github.com/buzhimingLF" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn-ghost" href="https://dblp.org/rec/conf/cgi/MaZHCSHSZYZ25" target="_blank" rel="noopener noreferrer">DBLP</a>
+        <a class="btn-ghost" href="https://doi.org/10.1007/978-3-032-22264-0_8" target="_blank" rel="noopener noreferrer">DOI</a>
       </nav>
     </div>
 
-    <div class="hero-gallery">
-      <figure class="gal-item wide">
-        <img src="/assets/img/lidar.jpg" width="1100" height="618" decoding="async" alt="3D LiDAR point cloud perception">
-        <figcaption><span class="en">3D Point-Cloud Perception</span><span class="zh" lang="zh-CN">3D 点云与空间感知</span></figcaption>
-      </figure>
-      <figure class="gal-item">
-        <img src="/assets/img/csu-gate.jpg" width="1100" height="733" decoding="async" alt="Central South University main gate">
-        <figcaption><span class="en">Central South University</span><span class="zh" lang="zh-CN">中南大学</span></figcaption>
-      </figure>
-      <figure class="gal-item">
-        <img src="/assets/img/scmu.jpg" width="1100" height="733" decoding="async" alt="South-Central Minzu University Twin Towers">
-        <figcaption><span class="en">SCMU &middot; Twin Towers</span><span class="zh" lang="zh-CN">中南民族大学双子塔</span></figcaption>
-      </figure>
+    <!-- Unobstructed viewport window letting the live 3D Fresnel Core + LiDAR Scan shine -->
+    <div class="hero-viewport-slot" aria-hidden="true">
+      <div class="hud-reticle">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <div class="reticle-top">
+          <span>3D WORLD MODEL // ONLINE</span>
+          <span id="hud-cam-coords">CAM [10.4, 5.2, 13.8]</span>
+        </div>
+        <div class="reticle-bottom">
+          <span class="en">Agent &middot; Multimodal &middot; RSI</span>
+          <span class="zh" lang="zh-CN">智能体 &middot; 多模态 &middot; 递归自进化</span>
+          <span id="hud-mode-tag">CORE_SYNC</span>
+        </div>
+      </div>
     </div>
   </div>
 </header>
 
 <main id="main">
 
-<section id="spatial-story" class="spatial-story" aria-label="3D Scroll Narrative">
+<!-- ==================== PINNED 3D SCROLL-TELLING UNIVERSE ==================== -->
+<section id="spatial-story" class="story-section" aria-label="3D Scroll Narrative">
   <div class="story-pin">
-    <canvas id="story3d" class="story-canvas" aria-hidden="true"></canvas>
-    <div class="story-vignette" aria-hidden="true"></div>
-    <div class="story-overlay">
-      <div class="story-rail">
-        <p class="story-eyebrow"><span class="en">SCROLL NARRATIVE &middot; 3D ARCHITECTURE</span><span class="zh" lang="zh-CN">3D 滚动叙事 &middot; 核心技术演进</span></p>
+    <div class="story-inner">
+      <div class="story-hud">
+        <div class="story-head">
+          <span class="sec-code">SYS.00 // 3D ARCHITECTURE</span>
+          <span class="story-prog-text" id="story-pct">01 / 03</span>
+        </div>
+
         <div class="story-beats">
           <article class="story-beat active" data-beat="0">
-            <span class="beat-num">01 / 03 &middot; MOMENTA GTP</span>
+            <span class="beat-tag">MOMENTA GTP &middot; SPATIAL PERCEPTION</span>
             <h2 class="en">10-Frame 3D Occupancy &amp; Space-Filling Curves</h2>
             <h2 class="zh" lang="zh-CN">10 帧时序 3D 占用与空间填充曲线</h2>
-            <p class="en">STCOcc temporal fusion over voxel space with 4 space-filling curve tokenizers for LiDAR segmentation and 25-class 2D BEV / 3D ground truth.</p>
-            <p class="zh" lang="zh-CN">围绕 STCOcc 构建 10 帧时序体素融合与 4 种空间填充曲线点云序列化分割，打通 25 类场景 2D BEV / 3D 真值产线。</p>
+            <p class="en">Temporal voxel fusion on STCOcc paired with 4 space-filling curve LiDAR tokenizers (16&ndash;4096 patches) and a 25-class 2D BEV / 3D ground-truth pipeline.</p>
+            <p class="zh" lang="zh-CN">围绕 STCOcc 构建 10 帧时序体素融合与 4 种空间填充曲线激光雷达序列化分割，打通 25 类场景 2D BEV / 3D 真值产线。</p>
+            <div class="beat-specs">
+              <span>10-FRAME STCOcc</span><span>4 SFC CURVES</span><span>25-CLASS GT</span>
+            </div>
           </article>
+
           <article class="story-beat" data-beat="1">
-            <span class="beat-num">02 / 03 &middot; ACL &amp; BYTEDANCE</span>
-            <h2 class="en">Multimodal Fact Extraction &amp; Hybrid RAG</h2>
+            <span class="beat-tag">ACL 2026 &amp; BYTEDANCE &middot; REASONING GRAPH</span>
+            <h2 class="en">Visual Fact Decoupling &amp; Hybrid Dense RAG</h2>
             <h2 class="zh" lang="zh-CN">视觉事实解耦纠偏与混合 RAG 检索</h2>
-            <p class="en">Separates visual perception into structured fact layers before running deterministic constraints, paired with 1024-D dense + BM25 hybrid retrieval.</p>
-            <p class="zh" lang="zh-CN">先抽取多层视觉对象、属性与关系事实，再由确定性逻辑程序纠偏；结合 1024 维稠密检索、BM25 与重排路由实现高精问答。</p>
+            <p class="en">Extracts object, attribute &amp; relation graphs before executing deterministic AND/OR/NOT checks, alongside 50+ page 1024-D dense + BM25 + rerank retrieval.</p>
+            <p class="zh" lang="zh-CN">先抽取视觉对象、属性与关系图谱，再交由确定性逻辑程序执行纠偏；结合 50+ 子页面 1024 维稠密、BM25 与重排路由实现高精检索。</p>
+            <div class="beat-specs">
+              <span>BLINK NET +16</span><span>0 FALSE EDITS (DEV)</span><span>1024-D + BM25</span>
+            </div>
           </article>
+
           <article class="story-beat" data-beat="2">
-            <span class="beat-num">03 / 03 &middot; JD JOYCODE &amp; LEXBENCH</span>
-            <h2 class="en">Recursive Self-Improvement &amp; 4,017-Task Agents</h2>
-            <h2 class="zh" lang="zh-CN">Agent 递归自进化（RSI）与多智能体评测矩阵</h2>
-            <p class="en">Trajectory-driven JoyCode Skill self-evolution, Auto-Model routing &amp; training, and LexBenchServer scaling browser-agent evaluation 10&times; alongside Lex moli 25.2k&#9733;.</p>
-            <p class="zh" lang="zh-CN">依托执行轨迹驱动 JoyCode Skill 自进化与 Auto 模型决策训练，并以 LexBenchServer 10&times; 并发评测平台赋能 Lex moli（25.2k&#9733;）生态。</p>
+            <span class="beat-tag">JD JOYCODE &amp; LEXBENCH &middot; AGENT RSI CORE</span>
+            <h2 class="en">Recursive Self-Improvement &amp; Multi-Agent Orchestration</h2>
+            <h2 class="zh" lang="zh-CN">Agent 递归自进化与高并发评测核心</h2>
+            <p class="en">Trajectory-driven JoyCode Skill self-evolution, Auto-Model routing &amp; training pipelines, and LexBenchServer scaling 4,017 browser-agent tasks 10&times; alongside Lex moli (25.2k&#9733;).</p>
+            <p class="zh" lang="zh-CN">基于轨迹反馈驱动 JoyCode Skill 自进化（RSI）、Auto 模型路由决策与训练流水线，依托 LexBenchServer 实现 4017 任务 10 倍并发评测并联动 Lex moli（25.2k&#9733;）。</p>
+            <div class="beat-specs">
+              <span>4,017 TASKS</span><span>32m &rarr; 1.8m</span><span>25.2k&#9733; MOLI</span>
+            </div>
           </article>
         </div>
-        <div class="story-nav" role="tablist" aria-label="3D Story Chapters">
-          <button type="button" class="story-dot active" data-goto="0">01 <span class="en">3D Occupancy</span><span class="zh" lang="zh-CN">3D 感知</span></button>
-          <button type="button" class="story-dot" data-goto="1">02 <span class="en">Multimodal &amp; RAG</span><span class="zh" lang="zh-CN">多模态纠偏</span></button>
-          <button type="button" class="story-dot" data-goto="2">03 <span class="en">RSI &amp; Agents</span><span class="zh" lang="zh-CN">自进化 Agent</span></button>
+
+        <div class="story-tabs" role="tablist" aria-label="3D Chapters">
+          <button type="button" class="story-tab active" data-goto="0"><span>01</span><em class="en">3D Occupancy</em><em class="zh" lang="zh-CN">3D 感知</em></button>
+          <button type="button" class="story-tab" data-goto="1"><span>02</span><em class="en">Fact Graph &amp; RAG</em><em class="zh" lang="zh-CN">事实图谱</em></button>
+          <button type="button" class="story-tab" data-goto="2"><span>03</span><em class="en">RSI Agent Core</em><em class="zh" lang="zh-CN">自进化核心</em></button>
         </div>
+      </div>
+
+      <!-- Subtle live 3D visual caption anchoring bottom-right of viewport -->
+      <div class="story-readout" aria-hidden="true">
+        <span class="readout-line"></span>
+        <span id="story-stage-label">FORMATION // OCCUPANCY_GRID_168</span>
       </div>
     </div>
   </div>
 </section>
 
-<section id="about">
-  <div class="rail"><h2><span class="num">01</span><span class="en">About</span><span class="zh" lang="zh-CN">简介</span></h2></div>
-  <div class="body">
-    <p class="pull en">Can a multimodal model faithfully reason with the visual facts it already extracted, and can an agent recursively evolve its own skills and model routing?</p>
-    <p class="pull zh" lang="zh-CN">多模态模型能否用上自己已提取的视觉事实？智能体又能否通过递归自进化（RSI）持续优化技能与模型决策？</p>
-    <div class="tag-cloud">
-      <span>Skill Self-Evolution (RSI)</span><span>Auto-Model Routing</span><span>Auto-Model Training</span><span>Language-Prior Correction</span><span>Neuro-Symbolic Execution</span><span>LangGraph</span><span>Hybrid BM25 + Dense RAG</span><span>10-Frame 3D Occupancy</span><span>Space-Filling Curve LiDAR</span><span>Small-Object Attention</span>
+<!-- ==================== 01 ABOUT ==================== -->
+<section id="about" class="band">
+  <div class="band-inner">
+    <div class="sec-rail">
+      <span class="sec-num">01</span>
+      <h2><span class="en">About</span><span class="zh" lang="zh-CN">简介</span></h2>
+    </div>
+    <div class="sec-body">
+      <p class="statement en">Can a multimodal model faithfully reason with the visual facts it already extracted, and can an agent recursively evolve its own skills and model routing?</p>
+      <p class="statement zh" lang="zh-CN">多模态模型能否忠实利用自身已提取的视觉事实？智能体又能否通过递归自进化（RSI）持续优化技能与模型决策策略？</p>
+
+      <div class="tech-matrix">
+        <span>Skill Self-Evolution (RSI)</span><span>Auto-Model Routing</span><span>Auto-Model Training</span>
+        <span>Language-Prior Correction</span><span>Neuro-Symbolic Execution</span><span>LangGraph</span>
+        <span>Hybrid BM25 + Dense RAG</span><span>10-Frame 3D Occupancy</span><span>Space-Filling Curve LiDAR</span>
+        <span>Small-Object Attention</span><span>Browser-Agent Benchmarks</span><span>Multi-Agent Memory</span>
+      </div>
+
+      <figure class="wide-media reveal">
+        <img src="/assets/img/lidar.jpg" width="1100" height="618" loading="lazy" decoding="async" alt="3D LiDAR point cloud perception">
+        <figcaption><span class="en">3D Point-Cloud &amp; Spatial Perception</span><span class="zh" lang="zh-CN">3D 点云与空间感知</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<section id="research">
-  <div class="rail"><h2><span class="num">02</span><span class="en">Research</span><span class="zh" lang="zh-CN">研究</span></h2></div>
-  <div class="body">
-    <ol class="interests">
-      <li>
-        <span class="idx">02.1</span>
-        <h3 class="en">Multimodal Reasoning</h3><h3 class="zh" lang="zh-CN">多模态推理纠偏</h3>
-        <p class="en">Decouples visual fact extraction from deterministic constraint execution (and/or/not) to fix language-prior hallucinations.</p>
-        <p class="zh" lang="zh-CN">解耦视觉事实抽取与确定性逻辑程序执行，仅在证据明确时修正语言先验幻觉。</p>
-      </li>
-      <li>
-        <span class="idx">02.2</span>
-        <h3 class="en">Agent &amp; RSI Algorithms</h3><h3 class="zh" lang="zh-CN">Agent 与 RSI 自进化</h3>
-        <p class="en">Trajectory-driven skill self-evolution, auto-model routing &amp; training, plus 4,017-task browser-agent evaluation.</p>
-        <p class="zh" lang="zh-CN">轨迹驱动 Skill 自进化、Auto 模型决策与训练，以及 4017 项浏览器 Agent 评测。</p>
-      </li>
-      <li>
-        <span class="idx">02.3</span>
-        <h3 class="en">3D &amp; Small-Object Vision</h3><h3 class="zh" lang="zh-CN">时序 3D 与小目标感知</h3>
-        <p class="en">10-frame temporal 3D occupancy, Z-order / Hilbert LiDAR segmentation, and high-resolution trajectory filtering.</p>
-        <p class="zh" lang="zh-CN">10 帧时序 3D 占用预测、空间填充曲线点云分割，以及高分辨率轨迹滤波检测。</p>
-      </li>
-    </ol>
+<!-- ==================== 02 RESEARCH ==================== -->
+<section id="research" class="band">
+  <div class="band-inner">
+    <div class="sec-rail">
+      <span class="sec-num">02</span>
+      <h2><span class="en">Research</span><span class="zh" lang="zh-CN">研究</span></h2>
+    </div>
+    <div class="sec-body">
+      <ol class="tri-grid">
+        <li class="panel reveal">
+          <span class="panel-idx">02.1 // VLM</span>
+          <h3 class="en">Multimodal Reasoning</h3><h3 class="zh" lang="zh-CN">多模态推理纠偏</h3>
+          <p class="en">Decouples visual fact extraction from deterministic constraint execution (AND / OR / NOT) to suppress language-prior hallucinations.</p>
+          <p class="zh" lang="zh-CN">解耦视觉事实抽取与确定性逻辑程序执行，仅在视觉证据明确时修正语言先验幻觉。</p>
+        </li>
+        <li class="panel reveal">
+          <span class="panel-idx">02.2 // AGENT</span>
+          <h3 class="en">Agent &amp; RSI Algorithms</h3><h3 class="zh" lang="zh-CN">Agent 与 RSI 自进化</h3>
+          <p class="en">Trajectory-driven skill self-evolution, auto-model routing &amp; training pipelines, and 4,017-task browser-agent evaluation.</p>
+          <p class="zh" lang="zh-CN">轨迹驱动 Skill 自进化、Auto 模型路由决策与训练，以及 4017 项浏览器 Agent 基准评测。</p>
+        </li>
+        <li class="panel reveal">
+          <span class="panel-idx">02.3 // 3D</span>
+          <h3 class="en">3D &amp; Small-Object Vision</h3><h3 class="zh" lang="zh-CN">时序 3D 与小目标感知</h3>
+          <p class="en">10-frame temporal 3D occupancy, Z-order / Hilbert LiDAR segmentation, and high-resolution trajectory filtering.</p>
+          <p class="zh" lang="zh-CN">10 帧时序 3D 占用预测、空间填充曲线点云分割，以及高分辨率小目标轨迹滤波检测。</p>
+        </li>
+      </ol>
+    </div>
   </div>
 </section>
 
-<section id="education">
-  <div class="rail"><h2><span class="num">03</span><span class="en">Education</span><span class="zh" lang="zh-CN">教育</span></h2></div>
-  <div class="body">
-    <ol class="media-grid">
-      <li class="media-card">
-        <figure class="photo">
-          <img src="/assets/img/csu-gate.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="Main gate of Central South University">
-          <figcaption><span class="en">Central South University</span><span class="zh" lang="zh-CN">中南大学校门</span></figcaption>
-        </figure>
-        <div class="what">
-          <p class="when">2026.09 &ndash; 2029.06</p>
+<!-- ==================== 03 EDUCATION ==================== -->
+<section id="education" class="band">
+  <div class="band-inner">
+    <div class="sec-rail">
+      <span class="sec-num">03</span>
+      <h2><span class="en">Education</span><span class="zh" lang="zh-CN">教育</span></h2>
+    </div>
+    <div class="sec-body">
+      <ol class="duo-grid">
+        <li class="panel media-panel reveal">
+          <figure class="frame">
+            <img src="/assets/img/csu-gate.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="Main gate of Central South University">
+            <figcaption><span class="en">Central South University</span><span class="zh" lang="zh-CN">中南大学校门</span></figcaption>
+          </figure>
+          <div class="panel-meta">
+            <span class="mono-dim">2026.09 &ndash; 2029.06</span>
+            <span class="chip chip-blue"><span class="en">M.S. CS</span><span class="zh" lang="zh-CN">推免保研</span></span>
+          </div>
           <h3 class="en">Central South University</h3><h3 class="zh" lang="zh-CN">中南大学</h3>
-          <p class="sub en">M.S. in Computer Science &middot; Recommendation Track</p><p class="sub zh" lang="zh-CN">计算机科学与技术硕士 &middot; 推免保研</p>
-          <p class="en">Advised by <strong>Prof. Minlie Huang</strong> (Tsinghua University).</p>
-          <p class="zh" lang="zh-CN">导师：<strong>黄民烈教授</strong>（清华大学教授，中南大学挂职）。</p>
-        </div>
-      </li>
-      <li class="media-card">
-        <figure class="photo">
-          <img src="/assets/img/scmu.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="Twin Towers Library of South-Central Minzu University">
-          <figcaption><span class="en">Twin Towers Library, SCMU</span><span class="zh" lang="zh-CN">中南民族大学双子塔图书馆</span></figcaption>
-        </figure>
-        <div class="what">
-          <p class="when">2022.09 &ndash; 2026.06</p>
+          <p class="sub en">M.S. in Computer Science &middot; Recommendation Track</p>
+          <p class="sub zh" lang="zh-CN">计算机科学与技术硕士 &middot; 推免保研</p>
+          <p class="copy en">Advised by <strong>Prof. Minlie Huang</strong> (Tsinghua University).</p>
+          <p class="copy zh" lang="zh-CN">导师：<strong>黄民烈教授</strong>（清华大学教授，中南大学挂职）。</p>
+        </li>
+        <li class="panel media-panel reveal">
+          <figure class="frame">
+            <img src="/assets/img/scmu.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="Twin Towers Library of South-Central Minzu University">
+            <figcaption><span class="en">Twin Towers Library, SCMU</span><span class="zh" lang="zh-CN">中南民族大学双子塔图书馆</span></figcaption>
+          </figure>
+          <div class="panel-meta">
+            <span class="mono-dim">2022.09 &ndash; 2026.06</span>
+            <span class="chip chip-cyan">1/74 &middot; 4.10/5.0</span>
+          </div>
           <h3 class="en">South-Central Minzu University</h3><h3 class="zh" lang="zh-CN">中南民族大学</h3>
           <p class="sub en">B.Eng. Network Engineering &middot; GPA 4.10/5.0 &middot; Rank 1/74</p>
           <p class="sub zh" lang="zh-CN">网络工程学士 &middot; 绩点 4.10/5.0 &middot; 排名 1/74</p>
-          <p class="en">Outstanding Graduate &middot; President&rsquo;s Scholarship &middot; National Scholarship</p>
-          <p class="zh" lang="zh-CN">优秀毕业生 &middot; 校长奖学金（全校 9 人）&middot; 国家奖学金</p>
-        </div>
-      </li>
-    </ol>
+          <p class="copy en">Outstanding Graduate &middot; President&rsquo;s Scholarship &middot; National Scholarship</p>
+          <p class="copy zh" lang="zh-CN">优秀毕业生 &middot; 校长奖学金（全校 9 人）&middot; 国家奖学金</p>
+        </li>
+      </ol>
+    </div>
   </div>
 </section>
 
-<section id="experience">
-  <div class="rail"><h2><span class="num">04</span><span class="en">Experience</span><span class="zh" lang="zh-CN">经历</span></h2></div>
-  <div class="body">
-    <ol class="exp-grid">
-
-      <li class="exp-card">
-        <figure class="photo">
-          <img src="/assets/img/jd.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="JD.com Headquarters, Beijing">
-          <figcaption><span class="en">JD.com Headquarters, Beijing</span><span class="zh" lang="zh-CN">京东总部大楼（北京）</span></figcaption>
-        </figure>
-        <div class="exp-body">
-          <div class="exp-top">
-            <span class="when"><span class="en">Internship</span><span class="zh" lang="zh-CN">实习</span></span>
-            <span class="tag-pill">JoyCode</span>
+<!-- ==================== 04 EXPERIENCE ==================== -->
+<section id="experience" class="band">
+  <div class="band-inner">
+    <div class="sec-rail">
+      <span class="sec-num">04</span>
+      <h2><span class="en">Experience</span><span class="zh" lang="zh-CN">经历</span></h2>
+    </div>
+    <div class="sec-body">
+      <ol class="duo-grid">
+        <li class="panel media-panel reveal">
+          <figure class="frame">
+            <img src="/assets/img/jd.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="JD.com Headquarters, Beijing">
+            <figcaption><span class="en">JD.com Headquarters, Beijing</span><span class="zh" lang="zh-CN">京东总部大楼（北京）</span></figcaption>
+          </figure>
+          <div class="panel-meta">
+            <span class="mono-dim"><span class="en">Internship</span><span class="zh" lang="zh-CN">实习</span></span>
+            <span class="chip chip-blue">JoyCode</span>
           </div>
           <h3 class="en">JD.com &middot; JoyCode</h3><h3 class="zh" lang="zh-CN">京东 &middot; JoyCode 部门</h3>
           <p class="sub en">JoyCode Agent Algorithm Intern</p><p class="sub zh" lang="zh-CN">JoyCode Agent 算法开发</p>
-          <p class="concise en">Skill self-evolution (RSI) from agent trajectories, auto-model routing &amp; decision policy, and auto-model training pipelines.</p>
-          <p class="concise zh" lang="zh-CN">负责 JoyCode Agent Skill 自进化（RSI）、Auto 模型路由决策策略与 Auto 模型训练流水线。</p>
-        </div>
-      </li>
+          <p class="copy en">Skill self-evolution (RSI) from agent trajectories, auto-model routing &amp; decision policy, and auto-model training pipelines.</p>
+          <p class="copy zh" lang="zh-CN">负责 JoyCode Agent Skill 自进化（RSI）、Auto 模型路由决策策略与 Auto 模型训练流水线。</p>
+        </li>
 
-      <li class="exp-card">
-        <figure class="photo">
-          <img src="/assets/img/momenta.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="Momenta Beijing office">
-          <figcaption><span class="en">Momenta &middot; Beijing (GTP)</span><span class="zh" lang="zh-CN">Momenta 北京办公区（GTP 部门）</span></figcaption>
-        </figure>
-        <div class="exp-body">
-          <div class="exp-top">
-            <span class="when">2025.12 &ndash; 2026.06</span>
-            <span class="tag-pill">GTP</span>
+        <li class="panel media-panel reveal">
+          <figure class="frame">
+            <img src="/assets/img/momenta.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="Momenta Beijing office">
+            <figcaption><span class="en">Momenta &middot; Beijing (GTP)</span><span class="zh" lang="zh-CN">Momenta 北京办公区（GTP 部门）</span></figcaption>
+          </figure>
+          <div class="panel-meta">
+            <span class="mono-dim">2025.12 &ndash; 2026.06</span>
+            <span class="chip chip-cyan">GTP</span>
           </div>
           <h3 class="en">Momenta &middot; Beijing</h3><h3 class="zh" lang="zh-CN">Momenta &middot; 北京</h3>
           <p class="sub en">Algorithm Intern</p><p class="sub zh" lang="zh-CN">算法实习生</p>
-          <p class="concise en">STCOcc 10-frame temporal 3D occupancy, 4 space-filling curve LiDAR segmentation (16&ndash;4096 patches), and 25-class 2D BEV / 3D GT pipeline.</p>
-          <p class="concise zh" lang="zh-CN">STCOcc 10 帧时序 3D 占用预测、4 种空间填充曲线激光雷达分割，以及 25 类场景 2D BEV / 3D 真值产线。</p>
-        </div>
-      </li>
+          <p class="copy en">STCOcc 10-frame temporal 3D occupancy, 4 space-filling curve LiDAR segmentation (16&ndash;4096 patches), and 25-class 2D BEV / 3D GT pipeline.</p>
+          <p class="copy zh" lang="zh-CN">STCOcc 10 帧时序 3D 占用预测、4 种空间填充曲线激光雷达分割，以及 25 类场景 2D BEV / 3D 真值产线。</p>
+        </li>
 
-      <li class="exp-card">
-        <figure class="photo">
-          <img src="/assets/img/caohejing.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="Caohejing Hi-Tech Park, Shanghai">
-          <figcaption><span class="en">ByteDance &middot; Shanghai Caohejing</span><span class="zh" lang="zh-CN">字节跳动（上海漕河泾办公区）</span></figcaption>
-        </figure>
-        <div class="exp-body">
-          <div class="exp-top">
-            <span class="when">2025.06 &ndash; 2025.09</span>
-            <span class="tag-pill"><span class="en">Commerce &amp; Ads</span><span class="zh" lang="zh-CN">交易与广告</span></span>
+        <li class="panel media-panel reveal">
+          <figure class="frame">
+            <img src="/assets/img/caohejing.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="Caohejing Hi-Tech Park, Shanghai">
+            <figcaption><span class="en">ByteDance &middot; Shanghai Caohejing</span><span class="zh" lang="zh-CN">字节跳动（上海漕河泾办公区）</span></figcaption>
+          </figure>
+          <div class="panel-meta">
+            <span class="mono-dim">2025.06 &ndash; 2025.09</span>
+            <span class="chip"><span class="en">Commerce &amp; Ads</span><span class="zh" lang="zh-CN">交易与广告</span></span>
           </div>
           <h3 class="en">ByteDance &middot; Shanghai</h3><h3 class="zh" lang="zh-CN">字节跳动 &middot; 上海漕河泾</h3>
           <p class="sub en">AI Application Development Intern</p><p class="sub zh" lang="zh-CN">AI 应用开发实习生</p>
-          <p class="concise en">50+ page hybrid RAG (1024-d dense + BM25 + Top3 rerank + intent routing) and Doubao 2K multimodal GenAI livestream cards.</p>
-          <p class="concise zh" lang="zh-CN">50+ 子页面混合 RAG（1024 维稠密 + BM25 + 重排 + 意图路由）与豆包 API 2K 直播间多模态生成卡片。</p>
-        </div>
-      </li>
+          <p class="copy en">50+ page hybrid RAG (1024-d dense + BM25 + Top3 rerank + intent routing) and Doubao 2K multimodal GenAI livestream cards.</p>
+          <p class="copy zh" lang="zh-CN">50+ 子页面混合 RAG（1024 维稠密 + BM25 + 重排 + 意图路由）与豆包 API 2K 直播间多模态生成卡片。</p>
+        </li>
 
-      <li class="exp-card">
-        <figure class="photo">
-          <img src="/assets/img/hangzhou.jpg" width="1100" height="445" loading="lazy" decoding="async" alt="Aerial view of Hangzhou">
-          <figcaption><span class="en">Hangzhou, OxSci Team</span><span class="zh" lang="zh-CN">杭州（OxSci 团队所在地）</span></figcaption>
-        </figure>
-        <div class="exp-body">
-          <div class="exp-top">
-            <span class="when"><span class="en">Research</span><span class="zh" lang="zh-CN">研究</span></span>
-            <span class="tag-pill">DeepResearch</span>
+        <li class="panel media-panel reveal">
+          <figure class="frame">
+            <img src="/assets/img/hangzhou.jpg" width="1100" height="445" loading="lazy" decoding="async" alt="Aerial view of Hangzhou">
+            <figcaption><span class="en">Hangzhou, OxSci Team</span><span class="zh" lang="zh-CN">杭州（OxSci 团队所在地）</span></figcaption>
+          </figure>
+          <div class="panel-meta">
+            <span class="mono-dim"><span class="en">Research</span><span class="zh" lang="zh-CN">研究</span></span>
+            <span class="chip">DeepResearch</span>
           </div>
           <h3 class="en">OxSci &middot; Hangzhou</h3><h3 class="zh" lang="zh-CN">牛津大学校企 OxSci &middot; 杭州</h3>
           <p class="sub en">Research Team Member</p><p class="sub zh" lang="zh-CN">研究团队成员</p>
-          <p class="concise en">Agentic retrieval, multi-step search planning, and long-horizon reasoning for DeepResearch.</p>
-          <p class="concise zh" lang="zh-CN">面向 DeepResearch 的智能体检索、多步查询规划与长程反思推理。</p>
-        </div>
-      </li>
-
-    </ol>
+          <p class="copy en">Agentic retrieval, multi-step search planning, and long-horizon reasoning for DeepResearch.</p>
+          <p class="copy zh" lang="zh-CN">面向 DeepResearch 的智能体检索、多步查询规划与长程反思推理。</p>
+        </li>
+      </ol>
+    </div>
   </div>
 </section>
 
-<section id="work">
-  <div class="rail"><h2><span class="num">05</span><span class="en">Projects</span><span class="zh" lang="zh-CN">项目</span></h2></div>
-  <div class="body bento-work">
+<!-- ==================== 05 PROJECTS ==================== -->
+<section id="work" class="band">
+  <div class="band-inner">
+    <div class="sec-rail">
+      <span class="sec-num">05</span>
+      <h2><span class="en">Projects</span><span class="zh" lang="zh-CN">项目</span></h2>
+    </div>
+    <div class="sec-body bento-grid">
 
-    <!-- 1. LexBenchServer + Clean Technical SVG Diagram -->
-    <article class="card span-2" id="work-lexbench">
-      <div class="card-split">
+      <!-- LexBenchServer -->
+      <article class="panel span-2 split-panel reveal" id="work-lexbench">
         <div>
-          <div class="exp-top">
-            <p class="when">2025.09 &ndash; 2026.04</p>
-            <a class="tag-pill link-pill" href="https://github.com/lexmount/moli" target="_blank" rel="noopener noreferrer">Lex moli &middot; 25.2k&#9733; &nearr;</a>
+          <div class="panel-meta">
+            <span class="mono-dim">2025.09 &ndash; 2026.04</span>
+            <a class="chip chip-link" href="https://github.com/lexmount/moli" target="_blank" rel="noopener noreferrer">Lex moli &middot; 25.2k&#9733; &nearr;</a>
           </div>
           <h3>LexBenchServer</h3>
           <p class="sub en">Browser-agent evaluation benchmark paired with <a href="https://github.com/lexmount/moli" target="_blank" rel="noopener noreferrer">Lex moli (25.2k&#9733;)</a></p>
           <p class="sub zh" lang="zh-CN">浏览器 Agent 评测平台（与 <a href="https://github.com/lexmount/moli" target="_blank" rel="noopener noreferrer">Lex moli · 25.2k&#9733;</a> 配套）</p>
-          <p class="concise en"><strong>4,017 standardized tasks</strong> across 3 difficulty tiers (logins &amp; custom CAPTCHAs) at <strong>98.7% annotation accuracy</strong>; adapts Agent-TARS, browser-use &amp; skyvern with 10&times; concurrency (32m &rarr; 1.8m).</p>
-          <p class="concise zh" lang="zh-CN"><strong>4017 条三档难度评测集</strong>（含登录与自研验证码），标注准确率 <strong>98.7%</strong>；适配 Agent-TARS、browser-use 与 skyvern，调度并发提升 10 倍（32m &rarr; 1.8m）。</p>
-          <figure class="fig compact-fig">
-            <div class="bar"><span><b class="en">Before</b><b class="zh" lang="zh-CN">优化前</b></span><div class="track"><i style="--w:100%"></i></div><em>32 min</em></div>
-            <div class="bar hi"><span><b class="en">After</b><b class="zh" lang="zh-CN">优化后</b></span><div class="track"><i style="--w:5.6%"></i></div><em>1.8 min</em></div>
-          </figure>
+          <p class="copy en"><strong>4,017 standardized tasks</strong> across 3 difficulty tiers (logins &amp; custom CAPTCHAs) at <strong>98.7% annotation accuracy</strong>; adapts Agent-TARS, browser-use &amp; skyvern with 10&times; concurrency (32m &rarr; 1.8m).</p>
+          <p class="copy zh" lang="zh-CN"><strong>4017 条三档难度评测集</strong>（含登录与自研验证码），标注准确率 <strong>98.7%</strong>；适配 Agent-TARS、browser-use 与 skyvern，调度并发提升 10 倍（32m &rarr; 1.8m）。</p>
+          <div class="bars-block">
+            <div class="bar-row"><span><b class="en">Before</b><b class="zh" lang="zh-CN">优化前</b></span><div class="bar-track"><i style="--w:100%"></i></div><em>32 min</em></div>
+            <div class="bar-row hi"><span><b class="en">After</b><b class="zh" lang="zh-CN">优化后</b></span><div class="bar-track"><i style="--w:5.6%"></i></div><em>1.8 min</em></div>
+          </div>
         </div>
-        <figure class="diagram-box">
+        <figure class="blueprint">
           <svg viewBox="0 0 440 240" width="440" height="240" role="img" aria-label="LexBenchServer evaluation architecture">
-            <defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1l6 3-6 3z" class="d-arr"/></marker></defs>
-            <rect x="10" y="18" width="122" height="58" rx="6" class="d-box"/>
-            <text x="71" y="42" text-anchor="middle" class="d-lbl">4,017 TASKS</text>
-            <text x="71" y="60" text-anchor="middle" class="d-sub">3 Tiers &middot; 98.7% Acc</text>
-
-            <rect x="10" y="96" width="122" height="58" rx="6" class="d-box"/>
-            <text x="71" y="120" text-anchor="middle" class="d-lbl">AUTH &amp; CAPTCHA</text>
-            <text x="71" y="138" text-anchor="middle" class="d-sub">Dynamic DOM</text>
-
-            <path d="M132 47h34v39h20" class="d-line" marker-end="url(#arr)"/><path d="M132 125h34V86h20" class="d-line" marker-end="url(#arr)"/>
-
-            <rect x="188" y="48" width="110" height="82" rx="6" class="d-box-hi"/>
-            <text x="243" y="80" text-anchor="middle" class="d-lbl-hi">KESTRA 10&times;</text>
-            <text x="243" y="99" text-anchor="middle" class="d-sub-hi">32m &rarr; 1.8m</text>
-            <text x="243" y="116" text-anchor="middle" class="d-sub-hi">58s Cold Start</text>
-
-            <path d="M298 89h24M322 42v144" class="d-line"/>
-            <path d="M322 42h12" class="d-line" marker-end="url(#arr)"/><path d="M322 89h12" class="d-line" marker-end="url(#arr)"/><path d="M322 136h12" class="d-line" marker-end="url(#arr)"/><path d="M322 186h12" class="d-line" marker-end="url(#arr)"/>
-
-            <rect x="336" y="24" width="94" height="34" rx="5" class="d-chip"/><text x="383" y="45" text-anchor="middle" class="d-sub">Lex moli 25.2k&#9733;</text>
-            <rect x="336" y="72" width="94" height="34" rx="5" class="d-chip"/><text x="383" y="93" text-anchor="middle" class="d-sub">Agent-TARS</text>
-            <rect x="336" y="119" width="94" height="34" rx="5" class="d-chip"/><text x="383" y="140" text-anchor="middle" class="d-sub">browser-use</text>
-            <rect x="336" y="168" width="94" height="34" rx="5" class="d-chip"/><text x="383" y="189" text-anchor="middle" class="d-sub">skyvern</text>
+            <defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1l6 3-6 3z" class="bp-arr"/></marker></defs>
+            <rect x="10" y="18" width="122" height="58" rx="8" class="bp-node"/>
+            <text x="71" y="42" text-anchor="middle" class="bp-lbl">4,017 TASKS</text>
+            <text x="71" y="60" text-anchor="middle" class="bp-sub">3 Tiers &middot; 98.7% Acc</text>
+            <rect x="10" y="96" width="122" height="58" rx="8" class="bp-node"/>
+            <text x="71" y="120" text-anchor="middle" class="bp-lbl">AUTH &amp; CAPTCHA</text>
+            <text x="71" y="138" text-anchor="middle" class="bp-sub">Dynamic DOM</text>
+            <path d="M132 47h34v39h20" class="bp-wire" marker-end="url(#arr)"/>
+            <path d="M132 125h34V86h20" class="bp-wire" marker-end="url(#arr)"/>
+            <rect x="188" y="48" width="110" height="82" rx="8" class="bp-core"/>
+            <text x="243" y="80" text-anchor="middle" class="bp-lbl-hi">KESTRA 10&times;</text>
+            <text x="243" y="99" text-anchor="middle" class="bp-sub-hi">32m &rarr; 1.8m</text>
+            <text x="243" y="116" text-anchor="middle" class="bp-sub-hi">58s Cold Start</text>
+            <path d="M298 89h24M322 42v144" class="bp-wire"/>
+            <path d="M322 42h12" class="bp-wire" marker-end="url(#arr)"/>
+            <path d="M322 89h12" class="bp-wire" marker-end="url(#arr)"/>
+            <path d="M322 136h12" class="bp-wire" marker-end="url(#arr)"/>
+            <path d="M322 186h12" class="bp-wire" marker-end="url(#arr)"/>
+            <rect x="336" y="24" width="94" height="34" rx="6" class="bp-chip"/><text x="383" y="45" text-anchor="middle" class="bp-sub">Lex moli 25.2k&#9733;</text>
+            <rect x="336" y="72" width="94" height="34" rx="6" class="bp-chip"/><text x="383" y="93" text-anchor="middle" class="bp-sub">Agent-TARS</text>
+            <rect x="336" y="119" width="94" height="34" rx="6" class="bp-chip"/><text x="383" y="140" text-anchor="middle" class="bp-sub">browser-use</text>
+            <rect x="336" y="168" width="94" height="34" rx="6" class="bp-chip"/><text x="383" y="189" text-anchor="middle" class="bp-sub">skyvern</text>
           </svg>
           <figcaption><span class="en">Evaluation Pipeline &amp; Agent Adaptation</span><span class="zh" lang="zh-CN">评测流水线与多 Agent 适配架构</span></figcaption>
         </figure>
-      </div>
-    </article>
+      </article>
 
-    <!-- 2. Tongren Hospital + Real Photo + Interactive Personas -->
-    <article class="card span-2">
-      <div class="card-split">
+      <!-- Tongren Hospital -->
+      <article class="panel span-2 split-panel reveal">
         <div>
-          <div class="exp-top">
-            <p class="when">2026.06 &ndash; 2026.07</p>
-            <span class="tag-pill"><span class="en">Clinical Multi-Agent</span><span class="zh" lang="zh-CN">眼科临床教学</span></span>
+          <div class="panel-meta">
+            <span class="mono-dim">2026.06 &ndash; 2026.07</span>
+            <span class="chip"><span class="en">Clinical Multi-Agent</span><span class="zh" lang="zh-CN">眼科临床教学</span></span>
           </div>
           <h3 class="en">Beijing Tongren Hospital</h3><h3 class="zh" lang="zh-CN">北京同仁医院 &middot; AI 标准化病人</h3>
           <p class="sub en">4 role agents &middot; 6 patient personas &middot; digital-twin trust state machine</p>
           <p class="sub zh" lang="zh-CN">四角色智能体 &middot; 六类患者人设 &middot; 数字孪生信任状态机</p>
-          <p class="concise en">Trust evolves dynamically from empathy and follow-up depth; 4-tier scored clue unlocking prevents history leakage, graded over 7 process metrics.</p>
-          <p class="concise zh" lang="zh-CN">依据共情与追问深度演化信任度，四级线索打分解锁防泄露，三层记忆协同七项过程指标加权评分。</p>
+          <p class="copy en">Trust evolves dynamically from empathy and follow-up depth; 4-tier scored clue unlocking prevents history leakage, graded over 7 process metrics.</p>
+          <p class="copy zh" lang="zh-CN">依据共情与追问深度演化信任度，四级线索打分解锁防泄露，三层记忆协同七项过程指标加权评分。</p>
           <div class="persona-box" data-personas>
             <div class="persona-pills">
               <button type="button" class="p-pill active" data-state-en="Baseline trust 0.70 · Expected 10 turns" data-state-zh="初始信任 0.70 · 预期问诊 10 轮"><span class="en">Cooperative</span><span class="zh" lang="zh-CN">正常配合</span></button>
@@ -460,259 +541,260 @@ d.addEventListener("DOMContentLoaded",function(){
           </div>
           <p class="metric-ribbon">ICE &middot; HAR &middot; OCR &middot; CARS &middot; DRS &middot; RSR &middot; IBI</p>
         </div>
-        <figure class="photo">
+        <figure class="frame">
           <img src="/assets/img/tongren.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="Beijing Tongren Hospital">
           <figcaption><span class="en">Beijing Tongren Hospital</span><span class="zh" lang="zh-CN">北京同仁医院</span></figcaption>
         </figure>
-      </div>
-    </article>
+      </article>
 
-    <!-- 3. Rainbow Clinic + Clean Architecture Diagram -->
-    <article class="card span-2">
-      <div class="card-split">
+      <!-- Rainbow Clinic -->
+      <article class="panel span-2 split-panel reveal">
         <div>
-          <div class="exp-top">
-            <p class="when">2026.07 &ndash; 2026.08</p>
-            <span class="tag-pill accent"><span class="en">500K RMB Funded &middot; Live</span><span class="zh" lang="zh-CN">获 50 万元投资 &middot; 已上线</span></span>
+          <div class="panel-meta">
+            <span class="mono-dim">2026.07 &ndash; 2026.08</span>
+            <span class="chip chip-cyan"><span class="en">500K RMB Funded &middot; Live</span><span class="zh" lang="zh-CN">获 50 万元投资 &middot; 已上线</span></span>
           </div>
           <h3 class="en">Rainbow Clinic</h3><h3 class="zh" lang="zh-CN">心灵彩虹诊所 &middot; 儿童心理健康平台</h3>
           <p class="sub en">Pediatric ADHD multi-agent platform &middot; Mini Program: 跃维实验室</p>
           <p class="sub zh" lang="zh-CN">ADHD 家庭陪跑多智能体平台 &middot; 小程序：跃维实验室</p>
-          <p class="concise en">End-to-end mini-program, orchestrator (10 capability agents + 8-node LangGraph), event-sourced vector memory, 47-chapter progressive KB, and 12 cognitive games.</p>
-          <p class="concise zh" lang="zh-CN">独立完成小程序、中央编排器（10 类能力智能体 + 8 节点 LangGraph）、事件溯源向量记忆、47 章渐进式知识库与 12 款训练游戏。</p>
+          <p class="copy en">End-to-end mini-program, orchestrator (10 capability agents + 8-node LangGraph), event-sourced vector memory, 47-chapter progressive KB, and 12 cognitive games.</p>
+          <p class="copy zh" lang="zh-CN">独立完成小程序、中央编排器（10 类能力智能体 + 8 节点 LangGraph）、事件溯源向量记忆、47 章渐进式知识库与 12 款训练游戏。</p>
         </div>
-        <figure class="diagram-box">
+        <figure class="blueprint">
           <svg viewBox="0 0 440 230" width="440" height="230" role="img" aria-label="Rainbow Clinic multi-agent architecture">
-            <rect x="14" y="20" width="126" height="44" rx="6" class="d-box"/>
-            <text x="77" y="46" text-anchor="middle" class="d-lbl">MINI PROGRAM</text>
-            <rect x="14" y="88" width="126" height="44" rx="6" class="d-box-hi"/>
-            <text x="77" y="108" text-anchor="middle" class="d-lbl-hi">ORCHESTRATOR</text>
-            <text x="77" y="124" text-anchor="middle" class="d-sub-hi">10 Agents &middot; 8-Node</text>
-            <rect x="14" y="156" width="126" height="44" rx="6" class="d-box"/>
-            <text x="77" y="182" text-anchor="middle" class="d-lbl">4D POLICY GATE</text>
-
-            <path d="M77 64v22" class="d-line" marker-end="url(#arr)"/><path d="M77 132v22" class="d-line" marker-end="url(#arr)"/><path d="M140 110h36M176 48v126" class="d-line"/><path d="M176 48h18" class="d-line" marker-end="url(#arr)"/><path d="M176 110h18" class="d-line" marker-end="url(#arr)"/><path d="M176 174h18" class="d-line" marker-end="url(#arr)"/>
-
-            <rect x="196" y="22" width="230" height="48" rx="6" class="d-chip"/>
-            <text x="311" y="43" text-anchor="middle" class="d-lbl">EVENT-SOURCED MEMORY</text>
-            <text x="311" y="59" text-anchor="middle" class="d-sub">Snapshots + Semantic Vector Recall</text>
-
-            <rect x="196" y="86" width="230" height="48" rx="6" class="d-chip"/>
-            <text x="311" y="107" text-anchor="middle" class="d-lbl">3-TIER KNOWLEDGE BASE</text>
-            <text x="311" y="123" text-anchor="middle" class="d-sub">47 Chapters Progressive Disclosure</text>
-
-            <rect x="196" y="150" width="230" height="48" rx="6" class="d-chip"/>
-            <text x="311" y="171" text-anchor="middle" class="d-lbl">12 COGNITIVE GAMES</text>
-            <text x="311" y="187" text-anchor="middle" class="d-sub">500K RMB Funded &middot; Live</text>
+            <rect x="14" y="20" width="126" height="44" rx="8" class="bp-node"/>
+            <text x="77" y="46" text-anchor="middle" class="bp-lbl">MINI PROGRAM</text>
+            <rect x="14" y="88" width="126" height="44" rx="8" class="bp-core"/>
+            <text x="77" y="108" text-anchor="middle" class="bp-lbl-hi">ORCHESTRATOR</text>
+            <text x="77" y="124" text-anchor="middle" class="bp-sub-hi">10 Agents &middot; 8-Node</text>
+            <rect x="14" y="156" width="126" height="44" rx="8" class="bp-node"/>
+            <text x="77" y="182" text-anchor="middle" class="bp-lbl">4D POLICY GATE</text>
+            <path d="M77 64v22" class="bp-wire" marker-end="url(#arr)"/>
+            <path d="M77 132v22" class="bp-wire" marker-end="url(#arr)"/>
+            <path d="M140 110h36M176 48v126" class="bp-wire"/>
+            <path d="M176 48h18" class="bp-wire" marker-end="url(#arr)"/>
+            <path d="M176 110h18" class="bp-wire" marker-end="url(#arr)"/>
+            <path d="M176 174h18" class="bp-wire" marker-end="url(#arr)"/>
+            <rect x="196" y="22" width="230" height="48" rx="8" class="bp-chip"/>
+            <text x="311" y="43" text-anchor="middle" class="bp-lbl">EVENT-SOURCED MEMORY</text>
+            <text x="311" y="59" text-anchor="middle" class="bp-sub">Snapshots + Semantic Vector Recall</text>
+            <rect x="196" y="86" width="230" height="48" rx="8" class="bp-chip"/>
+            <text x="311" y="107" text-anchor="middle" class="bp-lbl">3-TIER KNOWLEDGE BASE</text>
+            <text x="311" y="123" text-anchor="middle" class="bp-sub">47 Chapters Progressive Disclosure</text>
+            <rect x="196" y="150" width="230" height="48" rx="8" class="bp-chip"/>
+            <text x="311" y="171" text-anchor="middle" class="bp-lbl">12 COGNITIVE GAMES</text>
+            <text x="311" y="187" text-anchor="middle" class="bp-sub">500K RMB Funded &middot; Live</text>
           </svg>
           <figcaption><span class="en">Orchestrator, Memory &amp; 3-Tier KB</span><span class="zh" lang="zh-CN">多智能体编排与记忆架构</span></figcaption>
         </figure>
-      </div>
-    </article>
+      </article>
 
-    <!-- 4. Smart shuttlecock (with photo) -->
-    <article class="card">
-      <figure class="photo card-top-photo">
-        <img src="/assets/img/shuttlecock.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="Shuttlecocks on racket">
-        <figcaption><span class="en">Smart Shuttlecock Platform</span><span class="zh" lang="zh-CN">智慧毽球服务平台</span></figcaption>
-      </figure>
-      <div class="exp-top">
-        <p class="when">2024.09 &ndash; 2025.04</p>
-        <span class="tag-pill"><span class="en">Software Copyright</span><span class="zh" lang="zh-CN">软件著作权</span></span>
-      </div>
-      <h3 class="en">Smart Shuttlecock Platform</h3><h3 class="zh" lang="zh-CN">基于边缘智能的智慧毽球服务平台</h3>
-      <p class="concise en">Dual sensor-vision counting at <strong>96.2% accuracy</strong>; 80&times;80 small-object branch &amp; trajectory filtering (+6.0 mAP@0.5, &minus;18.2% miss).</p>
-      <p class="concise zh" lang="zh-CN">双模态计数准确率 <strong>96.2%</strong>；80&times;80 小目标分支与轨迹滤波（mAP@0.5 +6.0、漏检率 &minus;18.2%）。</p>
-    </article>
+      <!-- Shuttlecock -->
+      <article class="panel media-panel reveal">
+        <figure class="frame">
+          <img src="/assets/img/shuttlecock.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="Shuttlecocks on racket">
+          <figcaption><span class="en">Smart Shuttlecock Platform</span><span class="zh" lang="zh-CN">智慧毽球服务平台</span></figcaption>
+        </figure>
+        <div class="panel-meta">
+          <span class="mono-dim">2024.09 &ndash; 2025.04</span>
+          <span class="chip"><span class="en">Software Copyright</span><span class="zh" lang="zh-CN">软件著作权</span></span>
+        </div>
+        <h3 class="en">Smart Shuttlecock Platform</h3><h3 class="zh" lang="zh-CN">基于边缘智能的智慧毽球服务平台</h3>
+        <p class="copy en">Dual sensor-vision counting at <strong>96.2% accuracy</strong>; 80&times;80 small-object branch &amp; trajectory filtering (+6.0 mAP@0.5, &minus;18.2% miss).</p>
+        <p class="copy zh" lang="zh-CN">双模态计数准确率 <strong>96.2%</strong>；80&times;80 小目标分支与轨迹滤波（mAP@0.5 +6.0、漏检率 &minus;18.2%）。</p>
+      </article>
 
-    <!-- 5. Nushu -->
-    <article class="card nushu-card">
-      <div class="exp-top">
-        <p class="when"><span class="en">Research</span><span class="zh" lang="zh-CN">研究</span></p>
-        <span class="tag-pill"><span class="en">CG Accepted</span><span class="zh" lang="zh-CN">CG 会议录用</span></span>
-      </div>
-      <figure class="diagram-box nushu-diagram">
-        <svg viewBox="0 0 420 185" width="420" height="185" role="img" aria-label="Nushu script recognition and error correction pipeline">
-          <rect x="14" y="24" width="110" height="58" rx="6" class="d-box"/>
-          <text x="69" y="49" text-anchor="middle" class="d-lbl">N&Uuml;SHU SCRIPT</text>
-          <text x="69" y="67" text-anchor="middle" class="d-sub">Stroke &amp; Glyph</text>
-          <path d="M124 53h28" class="d-line" marker-end="url(#arr)"/>
-          <rect x="154" y="24" width="114" height="58" rx="6" class="d-box"/>
-          <text x="211" y="49" text-anchor="middle" class="d-lbl">HCI + MODEL</text>
-          <text x="211" y="67" text-anchor="middle" class="d-sub">Top-K Candidates</text>
-          <path d="M268 53h28" class="d-line" marker-end="url(#arr)"/>
-          <rect x="298" y="24" width="108" height="58" rx="6" class="d-box-hi"/>
-          <text x="352" y="49" text-anchor="middle" class="d-lbl-hi">92% ACC</text>
-          <text x="352" y="67" text-anchor="middle" class="d-sub-hi">Error Correction</text>
-          <rect x="14" y="106" width="392" height="58" rx="6" class="d-chip"/>
-          <text x="28" y="131" class="d-lbl">INTERACTIVE CORRECTION LOOP</text>
-          <text x="28" y="149" class="d-sub">Context disambiguation + stroke feedback &rarr; 92% end-to-end recognition</text>
-        </svg>
-        <figcaption><span class="en">Interactive Recognition &amp; Correction</span><span class="zh" lang="zh-CN">女书交互识别与纠错闭环</span></figcaption>
-      </figure>
-      <h3 class="en">N&uuml;shu Script Recognition</h3><h3 class="zh" lang="zh-CN">女书文字识别与交互纠错</h3>
-      <p class="concise en">Interactive recognition &amp; error-correction algorithm boosting N&uuml;shu character accuracy to 92%; accepted at a computer graphics conference.</p>
-      <p class="concise zh" lang="zh-CN">负责女书字符识别交互设计与后处理纠错算法，将识别准确率提升至 92%，相关论文被计算机图形学会议录用。</p>
-    </article>
-
+      <!-- Nushu -->
+      <article class="panel reveal">
+        <div class="panel-meta">
+          <span class="mono-dim"><span class="en">Research</span><span class="zh" lang="zh-CN">研究</span></span>
+          <span class="chip chip-blue"><span class="en">CG Accepted</span><span class="zh" lang="zh-CN">CG 会议录用</span></span>
+        </div>
+        <figure class="blueprint nushu-bp">
+          <svg viewBox="0 0 420 185" width="420" height="185" role="img" aria-label="Nushu script recognition and error correction pipeline">
+            <rect x="14" y="24" width="110" height="58" rx="8" class="bp-node"/>
+            <text x="69" y="49" text-anchor="middle" class="bp-lbl">N&Uuml;SHU SCRIPT</text>
+            <text x="69" y="67" text-anchor="middle" class="bp-sub">Stroke &amp; Glyph</text>
+            <path d="M124 53h28" class="bp-wire" marker-end="url(#arr)"/>
+            <rect x="154" y="24" width="114" height="58" rx="8" class="bp-node"/>
+            <text x="211" y="49" text-anchor="middle" class="bp-lbl">HCI + MODEL</text>
+            <text x="211" y="67" text-anchor="middle" class="bp-sub">Top-K Candidates</text>
+            <path d="M268 53h28" class="bp-wire" marker-end="url(#arr)"/>
+            <rect x="298" y="24" width="108" height="58" rx="8" class="bp-core"/>
+            <text x="352" y="49" text-anchor="middle" class="bp-lbl-hi">92% ACC</text>
+            <text x="352" y="67" text-anchor="middle" class="bp-sub-hi">Error Correction</text>
+            <rect x="14" y="106" width="392" height="58" rx="8" class="bp-chip"/>
+            <text x="28" y="131" class="bp-lbl">INTERACTIVE CORRECTION LOOP</text>
+            <text x="28" y="149" class="bp-sub">Context disambiguation + stroke feedback &rarr; 92% end-to-end recognition</text>
+          </svg>
+          <figcaption><span class="en">Interactive Recognition &amp; Correction</span><span class="zh" lang="zh-CN">女书交互识别与纠错闭环</span></figcaption>
+        </figure>
+        <h3 class="en">N&uuml;shu Script Recognition</h3><h3 class="zh" lang="zh-CN">女书文字识别与交互纠错</h3>
+        <p class="copy en">Interactive recognition &amp; error-correction algorithm boosting N&uuml;shu character accuracy to 92%; accepted at a computer graphics conference.</p>
+        <p class="copy zh" lang="zh-CN">负责女书字符识别交互设计与后处理纠错算法，将识别准确率提升至 92%，相关论文被计算机图形学会议录用。</p>
+      </article>
+    </div>
   </div>
 </section>
 
-<section id="publications">
-  <div class="rail"><h2><span class="num">06</span><span class="en">Papers</span><span class="zh" lang="zh-CN">论文</span></h2></div>
-  <div class="body">
-    <ol class="pubs">
+<!-- ==================== 06 PAPERS ==================== -->
+<section id="publications" class="band">
+  <div class="band-inner">
+    <div class="sec-rail">
+      <span class="sec-num">06</span>
+      <h2><span class="en">Papers</span><span class="zh" lang="zh-CN">论文</span></h2>
+    </div>
+    <div class="sec-body stack-list">
 
-      <!-- ACL Paper: SVG Pipeline + Interactive 4-Tab Bar Chart -->
-      <li class="pub-card">
-        <div class="pub-split">
-          <div class="pub-body">
-            <div class="exp-top">
-              <p class="when">ACL &middot; 2026</p>
-              <span class="tag-pill accent">Multimodal Reasoning</span>
+      <article class="panel split-panel reveal">
+        <div>
+          <div class="panel-meta">
+            <span class="mono-dim">ACL &middot; 2026</span>
+            <span class="chip chip-cyan">Multimodal Reasoning</span>
+          </div>
+          <h3>Language-Prior Correction Beyond Error Rates: A Controlled Study of Scores and Wording</h3>
+          <p class="authors"><strong>Haijun Huang</strong></p>
+          <p class="copy en">Extracts visual objects, attributes, and relations in one pass, then executes deterministic AND / OR / NOT constraints &mdash; overriding answers only on unambiguous evidence.</p>
+          <p class="copy zh" lang="zh-CN">先抽取视觉对象、属性与关系事实，再由确定性程序执行与/或/非约束，仅在证据明确时覆盖原答案。</p>
+
+          <div class="ablation-box" data-tabs="acl">
+            <div class="tab-bar" role="tablist">
+              <button type="button" class="tab-btn active" data-tab="blink">BLINK (1901 Qs)</button>
+              <button type="button" class="tab-btn" data-tab="dev"><span class="en">Feedback (50)</span><span class="zh" lang="zh-CN">文字回输 (50)</span></button>
+              <button type="button" class="tab-btn" data-tab="coord"><span class="en">Coord (97)</span><span class="zh" lang="zh-CN">坐标执行 (97)</span></button>
+              <button type="button" class="tab-btn" data-tab="num"><span class="en">Numeric (120)</span><span class="zh" lang="zh-CN">数字映射 (120)</span></button>
             </div>
-            <h3>Language-Prior Correction Beyond Error Rates: A Controlled Study of Scores and Wording</h3>
-            <p class="authors"><strong>Haijun Huang</strong></p>
-            <p class="concise en">Extracts visual objects, attributes, and relations in one pass, then executes deterministic and/or/not constraints &mdash; overriding answers only on unambiguous evidence.</p>
-            <p class="concise zh" lang="zh-CN">先抽取视觉对象、属性与关系事实，再由确定性程序执行与/或/非约束，仅在证据明确时覆盖原答案。</p>
-
-            <div class="ablation-box" data-tabs="acl">
-              <div class="tab-bar" role="tablist">
-                <button type="button" class="tab-btn active" data-tab="blink">BLINK (1901 Qs)</button>
-                <button type="button" class="tab-btn" data-tab="dev"><span class="en">Feedback (50)</span><span class="zh" lang="zh-CN">文字回输 (50)</span></button>
-                <button type="button" class="tab-btn" data-tab="coord"><span class="en">Coord (97)</span><span class="zh" lang="zh-CN">坐标执行 (97)</span></button>
-                <button type="button" class="tab-btn" data-tab="num"><span class="en">Numeric (120)</span><span class="zh" lang="zh-CN">数字映射 (120)</span></button>
-              </div>
-              <div class="tab-pane active" data-pane="blink">
-                <figure class="fig">
-                  <figcaption><span class="en">BLINK (1901 Qs, 7604 preds) &middot; Net +16</span><span class="zh" lang="zh-CN">BLINK 全集（1901 题）&middot; 净增 +16</span></figcaption>
-                  <div class="bar hi"><span><b class="en">Repaired</b><b class="zh" lang="zh-CN">错改对</b></span><div class="track"><i style="--w:100%"></i></div><em>61</em></div>
-                  <div class="bar"><span><b class="en">Broken</b><b class="zh" lang="zh-CN">对改错</b></span><div class="track"><i style="--w:73.8%"></i></div><em>45</em></div>
-                </figure>
-              </div>
-              <div class="tab-pane" data-pane="dev">
-                <figure class="fig">
-                  <figcaption><span class="en">Text feedback (50 dev Qs) &middot; 0 false edits</span><span class="zh" lang="zh-CN">事实文字回输（50 题）&middot; 0 误改</span></figcaption>
-                  <div class="bar"><span><b class="en">Baseline</b><b class="zh" lang="zh-CN">基线</b></span><div class="track"><i style="--w:74%"></i></div><em>37 / 50</em></div>
-                  <div class="bar hi"><span><b class="en">Feedback</b><b class="zh" lang="zh-CN">回输后</b></span><div class="track"><i style="--w:96%"></i></div><em>48 / 50</em></div>
-                </figure>
-              </div>
-              <div class="tab-pane" data-pane="coord">
-                <figure class="fig">
-                  <figcaption><span class="en">Coordinate execution (97 Qs) &middot; 0 false edits</span><span class="zh" lang="zh-CN">坐标程序化执行（97 题）&middot; 0 误改</span></figcaption>
-                  <div class="bar"><span><b class="en">Baseline</b><b class="zh" lang="zh-CN">基线</b></span><div class="track"><i style="--w:71.1%"></i></div><em>69 / 97</em></div>
-                  <div class="bar hi"><span><b class="en">Program</b><b class="zh" lang="zh-CN">执行后</b></span><div class="track"><i style="--w:89.7%"></i></div><em>87 / 97</em></div>
-                </figure>
-              </div>
-              <div class="tab-pane" data-pane="num">
-                <figure class="fig">
-                  <figcaption><span class="en">Numeric mapping + feedback (120 Qs)</span><span class="zh" lang="zh-CN">数字映射加回输（120 题）</span></figcaption>
-                  <div class="bar"><span><b class="en">Baseline</b><b class="zh" lang="zh-CN">基线</b></span><div class="track"><i style="--w:74.2%"></i></div><em>89 / 120</em></div>
-                  <div class="bar hi"><span><b class="en">Combined</b><b class="zh" lang="zh-CN">组合后</b></span><div class="track"><i style="--w:77.5%"></i></div><em>93 / 120</em></div>
-                </figure>
-              </div>
+            <div class="tab-pane active" data-pane="blink">
+              <div class="bar-cap"><span class="en">BLINK (1901 Qs, 7604 preds) &middot; Net +16</span><span class="zh" lang="zh-CN">BLINK 全集（1901 题）&middot; 净增 +16</span></div>
+              <div class="bar-row hi"><span><b class="en">Repaired</b><b class="zh" lang="zh-CN">错改对</b></span><div class="bar-track"><i style="--w:100%"></i></div><em>61</em></div>
+              <div class="bar-row"><span><b class="en">Broken</b><b class="zh" lang="zh-CN">对改错</b></span><div class="bar-track"><i style="--w:73.8%"></i></div><em>45</em></div>
+            </div>
+            <div class="tab-pane" data-pane="dev">
+              <div class="bar-cap"><span class="en">Text feedback (50 dev Qs) &middot; 0 false edits</span><span class="zh" lang="zh-CN">事实文字回输（50 题）&middot; 0 误改</span></div>
+              <div class="bar-row"><span><b class="en">Baseline</b><b class="zh" lang="zh-CN">基线</b></span><div class="bar-track"><i style="--w:74%"></i></div><em>37 / 50</em></div>
+              <div class="bar-row hi"><span><b class="en">Feedback</b><b class="zh" lang="zh-CN">回输后</b></span><div class="bar-track"><i style="--w:96%"></i></div><em>48 / 50</em></div>
+            </div>
+            <div class="tab-pane" data-pane="coord">
+              <div class="bar-cap"><span class="en">Coordinate execution (97 Qs) &middot; 0 false edits</span><span class="zh" lang="zh-CN">坐标程序化执行（97 题）&middot; 0 误改</span></div>
+              <div class="bar-row"><span><b class="en">Baseline</b><b class="zh" lang="zh-CN">基线</b></span><div class="bar-track"><i style="--w:71.1%"></i></div><em>69 / 97</em></div>
+              <div class="bar-row hi"><span><b class="en">Program</b><b class="zh" lang="zh-CN">执行后</b></span><div class="bar-track"><i style="--w:89.7%"></i></div><em>87 / 97</em></div>
+            </div>
+            <div class="tab-pane" data-pane="num">
+              <div class="bar-cap"><span class="en">Numeric mapping + feedback (120 Qs)</span><span class="zh" lang="zh-CN">数字映射加回输（120 题）</span></div>
+              <div class="bar-row"><span><b class="en">Baseline</b><b class="zh" lang="zh-CN">基线</b></span><div class="bar-track"><i style="--w:74.2%"></i></div><em>89 / 120</em></div>
+              <div class="bar-row hi"><span><b class="en">Combined</b><b class="zh" lang="zh-CN">组合后</b></span><div class="bar-track"><i style="--w:77.5%"></i></div><em>93 / 120</em></div>
             </div>
           </div>
-
-          <figure class="diagram-box">
-            <svg viewBox="0 0 440 240" width="440" height="240" role="img" aria-label="Language-Prior Correction method diagram">
-              <rect x="14" y="24" width="110" height="64" rx="6" class="d-box"/>
-              <text x="69" y="51" text-anchor="middle" class="d-lbl">VISUAL INPUT</text>
-              <text x="69" y="69" text-anchor="middle" class="d-sub">Image + Question</text>
-
-              <path d="M124 56h30" class="d-line" marker-end="url(#arr)"/>
-
-              <rect x="156" y="24" width="128" height="64" rx="6" class="d-box"/>
-              <text x="220" y="51" text-anchor="middle" class="d-lbl">FACT EXTRACTION</text>
-              <text x="220" y="69" text-anchor="middle" class="d-sub">Object &middot; Attr &middot; Rel</text>
-
-              <path d="M220 88v32" class="d-line" marker-end="url(#arr)"/>
-
-              <rect x="140" y="122" width="160" height="64" rx="6" class="d-box-hi"/>
-              <text x="220" y="149" text-anchor="middle" class="d-lbl-hi">DETERMINISTIC PROG</text>
-              <text x="220" y="167" text-anchor="middle" class="d-sub-hi">AND / OR / NOT Check</text>
-
-              <path d="M300 154h30M330 100v108" class="d-line"/><path d="M330 100h14" class="d-line" marker-end="url(#arr)"/><path d="M330 208h14" class="d-line" marker-end="url(#arr)"/>
-
-              <rect x="346" y="76" width="84" height="48" rx="5" class="d-chip"/>
-              <text x="388" y="97" text-anchor="middle" class="d-lbl">OVERRIDE</text>
-              <text x="388" y="113" text-anchor="middle" class="d-sub">Clear Evidence</text>
-
-              <rect x="346" y="184" width="84" height="48" rx="5" class="d-chip"/>
-              <text x="388" y="205" text-anchor="middle" class="d-lbl">FALLBACK</text>
-              <text x="388" y="221" text-anchor="middle" class="d-sub">Ambiguous</text>
-            </svg>
-            <figcaption><span class="en">Neuro-Symbolic Constraint Pipeline</span><span class="zh" lang="zh-CN">视觉事实抽取与确定性逻辑纠偏流程</span></figcaption>
-          </figure>
         </div>
-      </li>
 
-      <!-- CGI 2025 Paper: Real Shuttlecock Photo with Clean Detection Callouts -->
-      <li class="pub-card">
-        <div class="pub-split">
-          <div class="pub-body">
-            <div class="exp-top">
-              <p class="when">CGI 2025</p>
-              <span class="tag-pill">CCF-C &middot; Springer LNCS</span>
-            </div>
-            <h3>An Improved Small Object Detection Method for Shuttlecock Activity Analysis</h3>
-            <p class="authors">Xin Ma, Guiren Zhou, <strong>Haijun Huang</strong>, Jianwen Chen, Xiaoxu Shi, Yuxin Hong, Meng Sun, Xiao Zhang, Bo Yang, Jianlin Zhu</p>
-            <p class="concise en">80&times;80 high-resolution small-object branch, spatial &amp; channel attention, multi-component loss, and OpenCV trajectory filtering on 681 annotated frames + Mosaic.</p>
-            <p class="concise zh" lang="zh-CN">80&times;80 高分辨率小目标分支、空间/通道注意力、多组件损失与 OpenCV 轨迹滤波（681 张自建数据集 + Mosaic）。</p>
-            <div class="metric-chips">
-              <span>+6.0 mAP@0.5</span><span>&minus;18.2% Miss Rate</span><span>681 Images</span>
-            </div>
-            <p class="links"><a href="https://doi.org/10.1007/978-3-032-22264-0_8" target="_blank" rel="noopener noreferrer">DOI &nearr;</a><a href="https://dblp.org/rec/conf/cgi/MaZHCSHSZYZ25" target="_blank" rel="noopener noreferrer">DBLP &nearr;</a></p>
+        <figure class="blueprint">
+          <svg viewBox="0 0 440 240" width="440" height="240" role="img" aria-label="Language-Prior Correction method diagram">
+            <rect x="14" y="24" width="110" height="64" rx="8" class="bp-node"/>
+            <text x="69" y="51" text-anchor="middle" class="bp-lbl">VISUAL INPUT</text>
+            <text x="69" y="69" text-anchor="middle" class="bp-sub">Image + Question</text>
+            <path d="M124 56h30" class="bp-wire" marker-end="url(#arr)"/>
+            <rect x="156" y="24" width="128" height="64" rx="8" class="bp-node"/>
+            <text x="220" y="51" text-anchor="middle" class="bp-lbl">FACT EXTRACTION</text>
+            <text x="220" y="69" text-anchor="middle" class="bp-sub">Object &middot; Attr &middot; Rel</text>
+            <path d="M220 88v32" class="bp-wire" marker-end="url(#arr)"/>
+            <rect x="140" y="122" width="160" height="64" rx="8" class="bp-core"/>
+            <text x="220" y="149" text-anchor="middle" class="bp-lbl-hi">DETERMINISTIC PROG</text>
+            <text x="220" y="167" text-anchor="middle" class="bp-sub-hi">AND / OR / NOT Check</text>
+            <path d="M300 154h30M330 100v108" class="bp-wire"/>
+            <path d="M330 100h14" class="bp-wire" marker-end="url(#arr)"/>
+            <path d="M330 208h14" class="bp-wire" marker-end="url(#arr)"/>
+            <rect x="346" y="76" width="84" height="48" rx="6" class="bp-chip"/>
+            <text x="388" y="97" text-anchor="middle" class="bp-lbl">OVERRIDE</text>
+            <text x="388" y="113" text-anchor="middle" class="bp-sub">Clear Evidence</text>
+            <rect x="346" y="184" width="84" height="48" rx="6" class="bp-chip"/>
+            <text x="388" y="205" text-anchor="middle" class="bp-lbl">FALLBACK</text>
+            <text x="388" y="221" text-anchor="middle" class="bp-sub">Ambiguous</text>
+          </svg>
+          <figcaption><span class="en">Neuro-Symbolic Constraint Pipeline</span><span class="zh" lang="zh-CN">视觉事实抽取与确定性逻辑纠偏流程</span></figcaption>
+        </figure>
+      </article>
+
+      <article class="panel split-panel reveal">
+        <div>
+          <div class="panel-meta">
+            <span class="mono-dim">CGI 2025</span>
+            <span class="chip">CCF-C &middot; Springer LNCS</span>
           </div>
-          <figure class="photo">
-            <img src="/assets/img/shuttlecock.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="Shuttlecock small-object detection">
-            <figcaption><span class="en">Shuttlecock Small-Object Detection</span><span class="zh" lang="zh-CN">高速小目标毽球检测（CGI 2025）</span></figcaption>
-          </figure>
+          <h3>An Improved Small Object Detection Method for Shuttlecock Activity Analysis</h3>
+          <p class="authors">Xin Ma, Guiren Zhou, <strong>Haijun Huang</strong>, Jianwen Chen, Xiaoxu Shi, Yuxin Hong, Meng Sun, Xiao Zhang, Bo Yang, Jianlin Zhu</p>
+          <p class="copy en">80&times;80 high-resolution small-object branch, spatial &amp; channel attention, multi-component loss, and OpenCV trajectory filtering on 681 annotated frames + Mosaic.</p>
+          <p class="copy zh" lang="zh-CN">80&times;80 高分辨率小目标分支、空间/通道注意力、多组件损失与 OpenCV 轨迹滤波（681 张自建数据集 + Mosaic）。</p>
+          <div class="metric-chips">
+            <span>+6.0 mAP@0.5</span><span>&minus;18.2% Miss Rate</span><span>681 Images</span>
+          </div>
+          <div class="text-links">
+            <a href="https://doi.org/10.1007/978-3-032-22264-0_8" target="_blank" rel="noopener noreferrer">DOI &nearr;</a>
+            <a href="https://dblp.org/rec/conf/cgi/MaZHCSHSZYZ25" target="_blank" rel="noopener noreferrer">DBLP &nearr;</a>
+          </div>
         </div>
-      </li>
-    </ol>
+        <figure class="frame">
+          <img src="/assets/img/shuttlecock.jpg" width="1100" height="733" loading="lazy" decoding="async" alt="Shuttlecock small-object detection">
+          <figcaption><span class="en">Shuttlecock Small-Object Detection</span><span class="zh" lang="zh-CN">高速小目标毽球检测（CGI 2025）</span></figcaption>
+        </figure>
+      </article>
+    </div>
   </div>
 </section>
 
-<section id="honors">
-  <div class="rail"><h2><span class="num">07</span><span class="en">Honors</span><span class="zh" lang="zh-CN">荣誉</span></h2></div>
-  <div class="body">
-    <ul class="honors">
-      <li><span class="yr">2025</span><div><strong class="en">President&rsquo;s Scholarship</strong><strong class="zh" lang="zh-CN">校长奖学金</strong> <span class="en">&mdash; 9 students university-wide</span><span class="zh" lang="zh-CN">&mdash; 全校仅 9 人</span></div></li>
-      <li><span class="yr">2024&ndash;25</span><div><strong class="en">National Inspirational Scholarship</strong><strong class="zh" lang="zh-CN">国家励志奖学金</strong></div></li>
-      <li><span class="yr">2023&ndash;24</span><div><strong class="en">National Scholarship</strong><strong class="zh" lang="zh-CN">国家奖学金</strong></div></li>
-      <li><span class="yr">&mdash;</span><div><strong class="en">Outstanding Graduate</strong><strong class="zh" lang="zh-CN">优秀毕业生</strong></div></li>
-      <li><span class="yr">2025</span><div><span class="en">National First Prize, 13th &ldquo;Teddy Cup&rdquo; Data Mining Challenge</span><span class="zh" lang="zh-CN">第十三届「泰迪杯」数据挖掘挑战赛 国家级一等奖</span></div></li>
-      <li><span class="yr">2024</span><div><span class="en">National First Prize (B) &amp; Second Prize (A), 7th &ldquo;Teddy Cup&rdquo; Data Analysis</span><span class="zh" lang="zh-CN">第七届「泰迪杯」数据分析技能赛 国家级一等奖（B 题）、二等奖（A 题）</span></div></li>
-      <li><span class="yr">&mdash;</span><div><span class="en">National Third Prize, Collegiate Computing Design Competition</span><span class="zh" lang="zh-CN">中国大学生计算机设计大赛 国家级三等奖</span></div></li>
-      <li><span class="yr">&mdash;</span><div><span class="en">Excellent completion, national undergraduate innovation program</span><span class="zh" lang="zh-CN">国家级大学生创新创业训练计划 优秀结项</span></div></li>
-    </ul>
-    <p class="footnote en">31 undergraduate honors in total (5 national) &middot; 1 software copyright.</p>
-    <p class="footnote zh" lang="zh-CN">本科累计获奖 31 项（国家级 5 项）&middot; 软件著作权 1 项。</p>
+<!-- ==================== 07 HONORS ==================== -->
+<section id="honors" class="band">
+  <div class="band-inner">
+    <div class="sec-rail">
+      <span class="sec-num">07</span>
+      <h2><span class="en">Honors</span><span class="zh" lang="zh-CN">荣誉</span></h2>
+    </div>
+    <div class="sec-body">
+      <ul class="panel list-panel reveal">
+        <li><span class="yr">2025</span><div><strong class="en">President&rsquo;s Scholarship</strong><strong class="zh" lang="zh-CN">校长奖学金</strong> <span class="en">&mdash; 9 students university-wide</span><span class="zh" lang="zh-CN">&mdash; 全校仅 9 人</span></div></li>
+        <li><span class="yr">2024&ndash;25</span><div><strong class="en">National Inspirational Scholarship</strong><strong class="zh" lang="zh-CN">国家励志奖学金</strong></div></li>
+        <li><span class="yr">2023&ndash;24</span><div><strong class="en">National Scholarship</strong><strong class="zh" lang="zh-CN">国家奖学金</strong></div></li>
+        <li><span class="yr">&mdash;</span><div><strong class="en">Outstanding Graduate</strong><strong class="zh" lang="zh-CN">优秀毕业生</strong></div></li>
+        <li><span class="yr">2025</span><div><span class="en">National First Prize, 13th &ldquo;Teddy Cup&rdquo; Data Mining Challenge</span><span class="zh" lang="zh-CN">第十三届「泰迪杯」数据挖掘挑战赛 国家级一等奖</span></div></li>
+        <li><span class="yr">2024</span><div><span class="en">National First Prize (B) &amp; Second Prize (A), 7th &ldquo;Teddy Cup&rdquo; Data Analysis</span><span class="zh" lang="zh-CN">第七届「泰迪杯」数据分析技能赛 国家级一等奖（B 题）、二等奖（A 题）</span></div></li>
+        <li><span class="yr">&mdash;</span><div><span class="en">National Third Prize, Collegiate Computing Design Competition</span><span class="zh" lang="zh-CN">中国大学生计算机设计大赛 国家级三等奖</span></div></li>
+        <li><span class="yr">&mdash;</span><div><span class="en">Excellent completion, national undergraduate innovation program</span><span class="zh" lang="zh-CN">国家级大学生创新创业训练计划 优秀结项</span></div></li>
+      </ul>
+      <p class="footnote en">31 undergraduate honors in total (5 national) &middot; 1 software copyright.</p>
+      <p class="footnote zh" lang="zh-CN">本科累计获奖 31 项（国家级 5 项）&middot; 软件著作权 1 项。</p>
+    </div>
   </div>
 </section>
 
-<section id="elsewhere">
-  <div class="rail"><h2><span class="num">08</span><span class="en">Elsewhere</span><span class="zh" lang="zh-CN">更多</span></h2></div>
-  <div class="body">
-    <ul class="elsewhere">
-      <li><a href="https://github.com/buzhimingLF" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a><span class="en">Code &amp; benchmarks</span><span class="zh" lang="zh-CN">代码与基准</span></li>
-      <li><a href="https://dblp.org/rec/conf/cgi/MaZHCSHSZYZ25" target="_blank" rel="noopener noreferrer">DBLP &nearr;</a><span class="en">Publication record</span><span class="zh" lang="zh-CN">论文记录</span></li>
-      <li><a href="https://www.scuec.edu.cn/jky/info/1142/5677.htm" target="_blank" rel="noopener noreferrer"><span class="en">School of Computer Science, SCMU &nearr;</span><span class="zh" lang="zh-CN">中南民族大学计算机科学学院 &nearr;</span></a><span class="en">President&rsquo;s Scholarship final</span><span class="zh" lang="zh-CN">校长奖学金终评报道</span></li>
-      <li><a href="https://mp.weixin.qq.com/s/EJww4rAIR_LxGsfzhLvJDQ" target="_blank" rel="noopener noreferrer"><span class="en">SCMU Student Affairs &nearr;</span><span class="zh" lang="zh-CN">中南民族大学学工 &nearr;</span></a><span class="en">Scholarship feature</span><span class="zh" lang="zh-CN">奖学金专题报道</span></li>
-      <li><a href="mailto:264712142@csu.edu.cn">264712142@csu.edu.cn</a><span class="en">Email</span><span class="zh" lang="zh-CN">学术邮箱</span></li>
-    </ul>
+<!-- ==================== 08 ELSEWHERE ==================== -->
+<section id="elsewhere" class="band">
+  <div class="band-inner">
+    <div class="sec-rail">
+      <span class="sec-num">08</span>
+      <h2><span class="en">Elsewhere</span><span class="zh" lang="zh-CN">更多</span></h2>
+    </div>
+    <div class="sec-body">
+      <ul class="panel list-panel links-panel reveal">
+        <li><a href="https://github.com/buzhimingLF" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a><span class="en">Code &amp; benchmarks</span><span class="zh" lang="zh-CN">代码与基准</span></li>
+        <li><a href="https://dblp.org/rec/conf/cgi/MaZHCSHSZYZ25" target="_blank" rel="noopener noreferrer">DBLP &nearr;</a><span class="en">Publication record</span><span class="zh" lang="zh-CN">论文记录</span></li>
+        <li><a href="https://www.scuec.edu.cn/jky/info/1142/5677.htm" target="_blank" rel="noopener noreferrer"><span class="en">School of Computer Science, SCMU &nearr;</span><span class="zh" lang="zh-CN">中南民族大学计算机科学学院 &nearr;</span></a><span class="en">President&rsquo;s Scholarship final</span><span class="zh" lang="zh-CN">校长奖学金终评报道</span></li>
+        <li><a href="https://mp.weixin.qq.com/s/EJww4rAIR_LxGsfzhLvJDQ" target="_blank" rel="noopener noreferrer"><span class="en">SCMU Student Affairs &nearr;</span><span class="zh" lang="zh-CN">中南民族大学学工 &nearr;</span></a><span class="en">Scholarship feature</span><span class="zh" lang="zh-CN">奖学金专题报道</span></li>
+        <li><a href="mailto:264712142@csu.edu.cn">264712142@csu.edu.cn</a><span class="en">Email</span><span class="zh" lang="zh-CN">学术邮箱</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
 </main>
 
-<footer>
-  <p class="foot-name">Haijun Huang &middot; 黄海军</p>
-  <p class="foot-meta"><a href="mailto:264712142@csu.edu.cn">264712142@csu.edu.cn</a> &middot; &copy; 2026</p>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="foot-name">Haijun Huang &middot; 黄海军</p>
+    <p class="foot-meta"><a href="mailto:264712142@csu.edu.cn">264712142@csu.edu.cn</a> &middot; &copy; 2026</p>
+  </div>
 </footer>
 
 </div>
+
 <script src="/assets/vendor/three.min.js"></script>
 <script src="/assets/vendor/gsap.min.js"></script>
 <script src="/assets/vendor/ScrollTrigger.min.js"></script>
