@@ -102,7 +102,7 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 #l-zh:checked ~ * .en { display: none !important; }
 #l-zh:checked ~ .site-wrap { letter-spacing: .01em; }
 
-/* ---------- Fixed Full-Viewport 3D WebGL Layer ---------- */
+/* Fixed Full-Viewport 3D WebGL Layer */
 .world-canvas {
   position: fixed;
   inset: 0;
@@ -111,6 +111,50 @@ a:hover { color: var(--accent); text-decoration-color: var(--accent); }
   z-index: 0;
   display: block;
   pointer-events: none;
+}
+
+/* 3D-Projected Semantic Callout Pins */
+.world-labels {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.w-pin {
+  position: absolute;
+  top: 0; left: 0;
+  display: inline-flex; align-items: center; gap: .38rem;
+  padding: .22rem .58rem;
+  border-radius: 6px;
+  background: rgba(5, 11, 24, .78);
+  border: 1px solid rgba(56, 189, 248, .48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--mono);
+  font-size: .58rem;
+  letter-spacing: .07em;
+  color: #e0f2fe;
+  white-space: nowrap;
+  opacity: 0;
+  will-change: transform, opacity;
+  box-shadow: 0 6px 20px -8px rgba(0, 140, 255, .45);
+}
+.w-pin::before {
+  content: "";
+  width: 5px; height: 5px; border-radius: 50%;
+  background: #00f0ff;
+  box-shadow: 0 0 8px #00f0ff;
+}
+.w-pin.amber::before { background: #3b82f6; box-shadow: 0 0 8px #3b82f6; }
+html.light .w-pin {
+  background: rgba(255, 255, 255, .88);
+  border-color: rgba(0, 82, 217, .38);
+  color: #0f172a;
+}
+html.light .w-pin::before { background: #0052d9; box-shadow: 0 0 6px rgba(0, 82, 217, .45); }
+@media (max-width: 62rem) {
+  .world-labels { display: none; }
 }
 
 /* Fallback & atmospheric blueprint grid */
@@ -230,7 +274,16 @@ html.light .ic-moon { display: block; }
   display: flex; align-items: center;
   padding: 6.4rem max(3vw, 1.2rem) 3.5rem;
 }
+.hero-stage::before {
+  content: "";
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: linear-gradient(90deg, rgba(3, 6, 13, .92) 0%, rgba(3, 6, 13, .76) 36%, rgba(3, 6, 13, .18) 60%, transparent 100%);
+}
+html.light .hero-stage::before {
+  background: linear-gradient(90deg, rgba(243, 246, 251, .96) 0%, rgba(243, 246, 251, .84) 38%, rgba(243, 246, 251, .22) 62%, transparent 100%);
+}
 .hero-inner {
+  position: relative; z-index: 2;
   width: 100%;
   max-width: min(86rem, 100%);
   margin: 0 auto;

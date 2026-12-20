@@ -1,5 +1,7 @@
-/* Haijun Huang — Spatial Lab V2
-   Persistent Full-Viewport Custom-GLSL Three.js Universe + Pinned Scroll-Telling + Lenis */
+/* Haijun Huang — Domain-Authentic 3D Digital Twin Universe
+   Group A: Momenta GTP Ego-Vehicle + 3D LiDAR + BBoxes + STCOcc 10-Frame + Hilbert SFC
+   Group B: CGI 2025 Real Photo -> ByteDance Hybrid RAG Graph -> ACL 2026 Logic Gate
+   Group C: JD JoyCode RSI + Auto-Model Router + LexBenchServer (4,017) + Lex moli (25.2k★) */
 (function () {
   var d = document;
   var $ = function (q, r) { return [].slice.call((r || d).querySelectorAll(q)); };
@@ -59,8 +61,7 @@
     }, { rootMargin: "0px 0px -36px 0px", threshold: 0.04 });
 
     reveals.forEach(function (el) {
-      var rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 1.05) {
+      if (el.getBoundingClientRect().top < window.innerHeight * 1.05) {
         el.classList.add("in");
       } else {
         io.observe(el);
@@ -86,7 +87,7 @@
     });
   }
 
-  /* ---------- 4. Global Scroll Progress & Live Telemetry State ---------- */
+  /* ---------- 4. Global Scroll State & Telemetry ---------- */
 
   var progBar = d.getElementById("scroll-prog");
   var camCoordEl = d.getElementById("hud-cam-coords");
@@ -96,11 +97,11 @@
   var storyEl = d.getElementById("spatial-story");
   var beats = $(".story-beat", storyEl);
   var tabs = $(".story-tab", storyEl);
+  var labelsRoot = d.getElementById("world-labels");
 
   var state = {
     pageProg: 0,
     storyProg: 0,
-    storyActive: 0,
     inStory: 0,
     act: 0,
     mx: 0,
@@ -110,11 +111,11 @@
   };
 
   var stageLabels = [
-    "FORMATION // OCCUPANCY_GRID_168",
-    "FORMATION // NEURO_SYMBOLIC_LATTICE",
-    "FORMATION // RSI_ORBITAL_CORE"
+    "MOMENTA // EGO_OCCUPANCY_CORRIDOR",
+    "ACL + BYTEDANCE // VISION_TO_LOGIC",
+    "JOYCODE + LEXBENCH // AGENT_RSI_LOOP"
   ];
-  var modeTags = ["CORE_SYNC", "OCC_SCAN", "FACT_GRAPH", "RSI_EVOLVE"];
+  var modeTags = ["PERCEPTION_LIVE", "OCC_STCOcc_10F", "FACT_GRAPH_RAG", "AGENT_RSI_LOOP"];
 
   var setAct = function (idx) {
     if (idx === state.act) return;
@@ -140,7 +141,53 @@
     }, { passive: true });
   }
 
-  /* ---------- 5. Persistent Custom-GLSL Three.js 3D Universe ---------- */
+  /* ---------- 5. HiDPI Procedural CanvasTexture Helper ---------- */
+
+  function makeHudTexture(w, h, drawFn) {
+    var c = d.createElement("canvas");
+    c.width = w; c.height = h;
+    var ctx = c.getContext("2d");
+    drawFn(ctx, w, h);
+    var tex = new window.THREE.CanvasTexture(c);
+    tex.anisotropy = 4;
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function makeMonitorPanel(THREE, w3, h3, tex, borderHex) {
+    var g = new THREE.Group();
+    var body = new THREE.Mesh(
+      new THREE.BoxGeometry(w3 + 0.14, h3 + 0.14, 0.08),
+      new THREE.MeshStandardMaterial({ color: 0x0b1222, metalness: 0.72, roughness: 0.25 })
+    );
+    var screen = new THREE.Mesh(
+      new THREE.PlaneGeometry(w3, h3),
+      new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide })
+    );
+    screen.position.z = 0.048;
+    var edges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(w3 + 0.16, h3 + 0.16, 0.09)),
+      new THREE.LineBasicMaterial({ color: borderHex || 0x38bdf8, transparent: true, opacity: 0.72 })
+    );
+    g.add(body, screen, edges);
+    return g;
+  }
+
+  /* ---------- 6. Domain-Authentic Three.js 3D Digital Twin ---------- */
 
   var canvas = d.getElementById("world3d");
   var worldApi = null;
@@ -157,319 +204,481 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       if (THREE.ACESFilmicToneMapping) {
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.18;
+        renderer.toneMappingExposure = 1.15;
       }
 
       var scene = new THREE.Scene();
       var fogColor = new THREE.Color(isLight ? 0xf3f6fb : 0x03060d);
-      scene.fog = new THREE.FogExp2(fogColor, 0.024);
+      scene.fog = new THREE.FogExp2(fogColor, 0.022);
 
-      var camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 140);
-      camera.position.set(0, 4.5, 16);
+      var camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 140);
+      camera.position.set(8.5, 4.4, 10.5);
 
-      /* Studio Lighting */
-      scene.add(new THREE.AmbientLight(0x93c5fd, isLight ? 0.85 : 0.45));
-      var keyLight = new THREE.DirectionalLight(0xe0f2fe, isLight ? 1.4 : 1.9);
-      keyLight.position.set(12, 16, 14);
-      scene.add(keyLight);
-      var rimLight = new THREE.DirectionalLight(0x0071e3, 2.5);
-      rimLight.position.set(-14, 6, -12);
-      scene.add(rimLight);
-      var cyanPt = new THREE.PointLight(0x00e5ff, 3.0, 32);
-      cyanPt.position.set(2, 3, 4);
-      scene.add(cyanPt);
+      /* Lighting */
+      scene.add(new THREE.AmbientLight(0xb6d4ff, isLight ? 0.95 : 0.58));
+      var sun = new THREE.DirectionalLight(0xe0f2fe, isLight ? 1.35 : 1.75);
+      sun.position.set(10, 18, 12);
+      scene.add(sun);
+      var rim = new THREE.DirectionalLight(0x0071e3, 2.2);
+      rim.position.set(-12, 6, -10);
+      scene.add(rim);
+      var accentPt = new THREE.PointLight(0x00e5ff, 2.4, 30);
+      accentPt.position.set(0, 3.5, 2);
+      scene.add(accentPt);
 
-      var universe = new THREE.Group();
-      scene.add(universe);
+      /* Subtle sparse depth LiDAR points */
+      var PCOUNT = 460;
+      var pPos = new Float32Array(PCOUNT * 3);
+      for (var pi = 0; pi < PCOUNT; pi++) {
+        var r = 6 + Math.random() * 26;
+        var a = Math.random() * Math.PI * 2;
+        pPos[pi * 3] = Math.cos(a) * r;
+        pPos[pi * 3 + 1] = -2.2 + Math.random() * 14;
+        pPos[pi * 3 + 2] = Math.sin(a) * r;
+      }
+      var pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+      var pMat = new THREE.PointsMaterial({ color: isLight ? 0x0284c7 : 0x38bdf8, size: 0.09, transparent: true, opacity: isLight ? 0.25 : 0.48 });
+      var bgPoints = new THREE.Points(pGeo, pMat);
+      scene.add(bgPoints);
 
-      /* ---- GLSL 1: Holographic LiDAR Terrain & Pulsing Scan Ring ---- */
-      var terrainUniforms = {
+      /* ========== GROUP A: MOMENTA GTP AUTONOMOUS DRIVING & 3D OCCUPANCY ========== */
+      var occGroup = new THREE.Group();
+      scene.add(occGroup);
+
+      /* Pulsing LiDAR HD Road Plane (GLSL ShaderMaterial — WebGL1-safe!) */
+      var roadUniforms = {
         uTime: { value: 0 },
         uDim: { value: 1.0 },
-        uLightMode: { value: isLight ? 1.0 : 0.0 },
-        uColorA: { value: new THREE.Color(0x0052d9) },
-        uColorB: { value: new THREE.Color(0x00e5ff) }
+        uLight: { value: isLight ? 1.0 : 0.0 }
       };
-      var terrainMat = new THREE.ShaderMaterial({
-        uniforms: terrainUniforms,
+      var roadMat = new THREE.ShaderMaterial({
+        uniforms: roadUniforms,
         transparent: true,
         depthWrite: false,
         side: THREE.DoubleSide,
         blending: isLight ? THREE.NormalBlending : THREE.AdditiveBlending,
         vertexShader: [
-          "uniform float uTime;",
-          "varying vec3 vPos;",
-          "varying float vElev;",
-          "void main() {",
-          "  vec3 p = position;",
-          "  float dist = length(p.xy);",
-          "  float wave = sin(p.x * 0.24 + uTime * 0.4) * cos(p.y * 0.24 - uTime * 0.25) * 0.9;",
-          "  float bowl = smoothstep(4.0, 26.0, dist) * 1.4;",
-          "  p.z += wave + bowl * 0.35;",
-          "  vElev = p.z;",
-          "  vec4 wp = modelMatrix * vec4(p, 1.0);",
-          "  vPos = wp.xyz;",
+          "varying vec3 vW;",
+          "void main(){",
+          "  vec4 wp = modelMatrix * vec4(position, 1.0);",
+          "  vW = wp.xyz;",
           "  gl_Position = projectionMatrix * viewMatrix * wp;",
           "}"
         ].join("\n"),
         fragmentShader: [
           "uniform float uTime;",
           "uniform float uDim;",
-          "uniform float uLightMode;",
-          "uniform vec3 uColorA;",
-          "uniform vec3 uColorB;",
-          "varying vec3 vPos;",
-          "varying float vElev;",
-          "void main() {",
-          "  float r = length(vPos.xz);",
-          "  vec2 gv = abs(fract(vPos.xz * 0.45 - 0.5) - 0.5);",
-          "  float gx = smoothstep(0.045, 0.0, gv.x);",
-          "  float gz = smoothstep(0.045, 0.0, gv.y);",
-          "  float line = max(gx, gz);",
-          "  float scanR = mod(uTime * 5.2, 34.0);",
-          "  float scan = smoothstep(1.8, 0.0, abs(r - scanR)) * 0.95;",
-          "  float fade = smoothstep(34.0, 4.0, r);",
-          "  vec3 col = mix(uColorA, uColorB, clamp((vElev + 1.0) * 0.4 + scan, 0.0, 1.0));",
-          "  float baseAlpha = (line * 0.42 + scan * 0.72) * fade * uDim;",
-          "  float alpha = mix(baseAlpha, baseAlpha * 0.38, uLightMode);",
-          "  if (alpha < 0.01) discard;",
-          "  gl_FragColor = vec4(col, alpha);",
+          "uniform float uLight;",
+          "varying vec3 vW;",
+          "void main(){",
+          "  float r = length(vW.xz);",
+          "  vec2 gv = abs(fract(vW.xz * 0.5 - 0.5) - 0.5);",
+          "  float grid = max(smoothstep(0.035, 0.0, gv.x), smoothstep(0.035, 0.0, gv.y));",
+          "  float scanR = mod(uTime * 5.8, 22.0);",
+          "  float pulse = smoothstep(1.3, 0.0, abs(r - scanR));",
+          "  float fade = smoothstep(26.0, 4.0, r);",
+          "  /* Crisp 3-lane highway markings along Z axis */",
+          "  float laneDash = step(0.42, fract((vW.z + uTime * 2.2) * 0.25));",
+          "  float laneLine = (smoothstep(0.08, 0.0, abs(abs(vW.x) - 1.75)) * laneDash + smoothstep(0.09, 0.0, abs(abs(vW.x) - 5.2)));",
+          "  vec3 col = mix(vec3(0.04, 0.34, 0.85), vec3(0.0, 0.90, 1.0), clamp(pulse + laneLine * 0.7, 0.0, 1.0));",
+          "  float a = (grid * 0.26 + pulse * 0.72 + laneLine * 0.55) * fade * uDim;",
+          "  a = mix(a, a * 0.42, uLight);",
+          "  if (a < 0.01) discard;",
+          "  gl_FragColor = vec4(col, a);",
           "}"
         ].join("\n")
       });
-      var terrainGeo = new THREE.PlaneGeometry(72, 72, 68, 68);
-      var terrain = new THREE.Mesh(terrainGeo, terrainMat);
-      terrain.rotation.x = -Math.PI * 0.5;
-      terrain.position.y = -4.2;
-      universe.add(terrain);
+      var roadMesh = new THREE.Mesh(new THREE.PlaneGeometry(54, 54, 1, 1), roadMat);
+      roadMesh.rotation.x = -Math.PI * 0.5;
+      roadMesh.position.y = -0.02;
+      occGroup.add(roadMesh);
 
-      /* ---- GLSL 2: Volumetric Fresnel AI Core + Gyroscopic Gimbal Rings ---- */
-      var coreAssembly = new THREE.Group();
-      universe.add(coreAssembly);
+      /* Sculpted 3D Ego Vehicle + Spinning Roof LiDAR Rig */
+      var egoCar = new THREE.Group();
+      var chassisMat = new THREE.MeshStandardMaterial({ color: 0x101829, metalness: 0.78, roughness: 0.22 });
+      var glassMat = new THREE.MeshStandardMaterial({ color: 0x0b3a82, emissive: 0x0071e3, emissiveIntensity: 0.32, metalness: 0.9, roughness: 0.1, transparent: true, opacity: 0.86 });
+      var baseBody = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.58, 4.15), chassisMat);
+      baseBody.position.y = 0.56;
+      var cabinGeo = new THREE.CylinderGeometry(0.68, 0.98, 0.56, 4);
+      cabinGeo.rotateY(Math.PI * 0.25);
+      cabinGeo.scale(1.12, 1.0, 1.72);
+      var cabin = new THREE.Mesh(cabinGeo, glassMat);
+      cabin.position.set(0, 1.06, 0.16);
+      var cabinEdge = new THREE.LineSegments(
+        new THREE.EdgesGeometry(cabinGeo),
+        new THREE.LineBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.65 })
+      );
+      cabinEdge.position.set(0, 1.06, 0.16);
+      var bodyEdge = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(1.8, 0.6, 4.18)),
+        new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.65 })
+      );
+      bodyEdge.position.y = 0.56;
+      var headLight = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.08, 0.08), new THREE.MeshBasicMaterial({ color: 0x7dd3fc }));
+      headLight.position.set(0, 0.58, -2.09);
+      var tailLight = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.08, 0.08), new THREE.MeshBasicMaterial({ color: 0x3b82f6 }));
+      tailLight.position.set(0, 0.58, 2.09);
 
-      var fresnelUniforms = {
-        uTime: { value: 0 },
-        uDim: { value: 1.0 },
-        uColor1: { value: new THREE.Color(0x0052d9) },
-        uColor2: { value: new THREE.Color(0x00f0ff) }
-      };
-      var fresnelMat = new THREE.ShaderMaterial({
-        uniforms: fresnelUniforms,
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-        vertexShader: [
-          "varying vec3 vNorm;",
-          "varying vec3 vView;",
-          "void main() {",
-          "  vec4 mv = modelViewMatrix * vec4(position, 1.0);",
-          "  vNorm = normalize(normalMatrix * normal);",
-          "  vView = normalize(-mv.xyz);",
-          "  gl_Position = projectionMatrix * mv;",
-          "}"
-        ].join("\n"),
-        fragmentShader: [
-          "uniform float uTime;",
-          "uniform float uDim;",
-          "uniform vec3 uColor1;",
-          "uniform vec3 uColor2;",
-          "varying vec3 vNorm;",
-          "varying vec3 vView;",
-          "void main() {",
-          "  float ndv = max(dot(normalize(vNorm), normalize(vView)), 0.0);",
-          "  float rim = pow(1.0 - ndv, 2.35);",
-          "  float pulse = 0.72 + 0.28 * sin(uTime * 1.9);",
-          "  vec3 col = mix(uColor1, uColor2, rim * pulse);",
-          "  gl_FragColor = vec4(col, (0.14 + rim * 0.85) * uDim);",
-          "}"
-        ].join("\n")
+      var wheelGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.24, 16);
+      wheelGeo.rotateZ(Math.PI * 0.5);
+      var wheelMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 });
+      [[-0.86, 0.32, -1.25], [0.86, 0.32, -1.25], [-0.86, 0.32, 1.25], [0.86, 0.32, 1.25]].forEach(function (wp) {
+        var wh = new THREE.Mesh(wheelGeo, wheelMat);
+        wh.position.set(wp[0], wp[1], wp[2]);
+        egoCar.add(wh);
       });
 
-      var coreInnerMat = new THREE.MeshStandardMaterial({
-        color: isLight ? 0x0a2e7a : 0x051430,
-        emissive: isLight ? 0x0052d9 : 0x0077ff,
-        emissiveIntensity: isLight ? 0.5 : 0.45,
-        metalness: 0.85,
-        roughness: 0.16,
-        flatShading: true
-      });
-      var coreInner = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(1.18, 1),
-        coreInnerMat
+      /* Spinning LiDAR dome & translucent sweep sector */
+      var lidarRig = new THREE.Group();
+      lidarRig.position.set(0, 1.48, 0.12);
+      var lidarPuck = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.22, 0.25, 0.22, 20),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x00e5ff, emissiveIntensity: 0.65, metalness: 0.8, roughness: 0.2 })
       );
-      var coreInnerWire = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(1.24, 1),
-        new THREE.MeshBasicMaterial({ color: isLight ? 0x0284c7 : 0x00f0ff, wireframe: true, transparent: true, opacity: 0.72 })
+      var sweepCone = new THREE.Mesh(
+        new THREE.ConeGeometry(3.2, 7.6, 20, 1, true),
+        new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0.1, side: THREE.DoubleSide, depthWrite: false })
       );
-      var coreShell = new THREE.Mesh(new THREE.IcosahedronGeometry(1.9, 4), fresnelMat);
-      var coreCage = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(2.26, 1),
-        new THREE.MeshBasicMaterial({ color: isLight ? 0x0052d9 : 0x38bdf8, wireframe: true, transparent: true, opacity: 0.36 })
-      );
-      coreAssembly.add(coreInner, coreInnerWire, coreShell, coreCage);
+      sweepCone.rotation.x = Math.PI * 0.5;
+      sweepCone.position.z = -3.8;
+      lidarRig.add(lidarPuck, sweepCone);
+      egoCar.add(baseBody, cabin, cabinEdge, bodyEdge, headLight, tailLight, lidarRig);
+      occGroup.add(egoCar);
 
-      var mkRing = function (rad, tube, color, op, rx, ry) {
-        var r = new THREE.Mesh(
-          new THREE.TorusGeometry(rad, tube, 14, 112),
-          new THREE.MeshBasicMaterial({ color: color, transparent: true, opacity: op })
+      /* STCOcc 10-Frame Temporal Trajectory Frames (T-9 ... T-0) */
+      var trailGroup = new THREE.Group();
+      for (var tf = 1; tf <= 9; tf++) {
+        var ghost = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(1.62, 0.9, 3.6)),
+          new THREE.LineBasicMaterial({ color: 0x00d4ff, transparent: true, opacity: Math.max(0.06, 0.38 - tf * 0.036) })
         );
-        r.rotation.set(rx, ry, 0);
-        return r;
-      };
-      var gimbal1 = mkRing(3.05, 0.032, 0x38bdf8, 0.62, Math.PI * 0.36, 0.2);
-      var gimbal2 = mkRing(3.85, 0.022, 0x2563eb, 0.5, Math.PI * 0.56, -0.45);
-      var gimbal3 = mkRing(4.65, 0.018, 0x7dd3fc, 0.34, Math.PI * 0.22, Math.PI * 0.34);
-      coreAssembly.add(gimbal1, gimbal2, gimbal3);
-
-      /* Orbiting satellite beacons on the gimbals */
-      var satGeo = new THREE.OctahedronGeometry(0.16, 0);
-      var satMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff });
-      for (var s = 0; s < 4; s++) {
-        var sat = new THREE.Mesh(satGeo, satMat);
-        var sa = (s / 4) * Math.PI * 2;
-        sat.position.set(Math.cos(sa) * 3.05, Math.sin(sa) * 3.05, 0);
-        gimbal1.add(sat);
+        ghost.position.set(Math.sin(tf * 0.22) * 0.18, 0.55, tf * 1.45);
+        trailGroup.add(ghost);
       }
+      occGroup.add(trailGroup);
 
-      /* ---- GLSL 3: Optical LiDAR Depth Point-Cloud Field ---- */
-      var PCOUNT = 820;
-      var pPositions = new Float32Array(PCOUNT * 3);
-      var pSizes = new Float32Array(PCOUNT);
-      for (var pi = 0; pi < PCOUNT; pi++) {
-        var pr = 4.5 + Math.random() * 26;
-        var pa = Math.random() * Math.PI * 2;
-        pPositions[pi * 3] = Math.cos(pa) * pr;
-        pPositions[pi * 3 + 1] = (Math.random() - 0.38) * 18;
-        pPositions[pi * 3 + 2] = Math.sin(pa) * pr;
-        pSizes[pi] = 1.6 + Math.random() * 2.8;
-      }
-      var pGeo = new THREE.BufferGeometry();
-      pGeo.setAttribute("position", new THREE.BufferAttribute(pPositions, 3));
-      pGeo.setAttribute("aSize", new THREE.BufferAttribute(pSizes, 1));
-      var pointUniforms = { uTime: { value: 0 }, uDim: { value: 1.0 } };
-      var pMat = new THREE.ShaderMaterial({
-        uniforms: pointUniforms,
-        transparent: true,
-        depthWrite: false,
-        blending: isLight ? THREE.NormalBlending : THREE.AdditiveBlending,
-        vertexShader: [
-          "attribute float aSize;",
-          "uniform float uTime;",
-          "varying float vAlpha;",
-          "void main() {",
-          "  vec4 mv = modelViewMatrix * vec4(position, 1.0);",
-          "  gl_PointSize = aSize * (160.0 / max(1.0, -mv.z));",
-          "  vAlpha = 0.25 + 0.35 * sin(uTime * 1.4 + position.x * 0.5 + position.z * 0.5);",
-          "  gl_Position = projectionMatrix * mv;",
-          "}"
-        ].join("\n"),
-        fragmentShader: [
-          "uniform float uDim;",
-          "varying float vAlpha;",
-          "void main() {",
-          "  vec2 uv = gl_PointCoord - 0.5;",
-          "  float d = length(uv);",
-          "  if (d > 0.5) discard;",
-          "  float glow = smoothstep(0.5, 0.05, d);",
-          "  gl_FragColor = vec4(0.22, 0.78, 1.0, glow * vAlpha * uDim);",
-          "}"
-        ].join("\n")
-      });
-      var pointField = new THREE.Points(pGeo, pMat);
-      universe.add(pointField);
-
-      /* ---- Construct 4: 168 Morphing Semantic Occupancy Voxels + Graph Edges ---- */
-      var COUNT = 168;
-      var vGeo = new THREE.BoxGeometry(0.62, 0.62, 0.62);
-      var vMat = new THREE.MeshStandardMaterial({
-        color: 0xffffff,
-        metalness: 0.48,
-        roughness: 0.2,
-        transparent: true,
-        opacity: 0.9
-      });
-      var voxels = new THREE.InstancedMesh(vGeo, vMat, COUNT);
-      universe.add(voxels);
-
-      var egoCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-8.2, -2.5, 6.2),
-        new THREE.Vector3(-3.0, -1.9, 2.5),
-        new THREE.Vector3(1.2, -1.4, 0.2),
-        new THREE.Vector3(5.4, -0.6, -3.4),
-        new THREE.Vector3(8.8, 0.3, -6.8)
-      ]);
-      var egoRibbon = new THREE.Mesh(
-        new THREE.TubeGeometry(egoCurve, 72, 0.06, 8, false),
-        new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.75 })
-      );
-      universe.add(egoRibbon);
-
-      var palette = [
-        new THREE.Color(0x0052d9),
-        new THREE.Color(0x1a73ff),
-        new THREE.Color(0x00d4ff),
-        new THREE.Color(0x0ea5e9),
-        new THREE.Color(0x94a3b8)
+      /* Detected Traffic Vehicles with crisp 3D Wireframe Bounding Boxes (25-Class GT) */
+      var detVehicles = [
+        { x: -3.45, z: -5.6, w: 1.75, h: 1.45, l: 4.1, c: 0x00e5ff },
+        { x: 3.45, z: -2.2, w: 1.82, h: 1.52, l: 4.3, c: 0x2563eb },
+        { x: 3.45, z: -9.8, w: 1.95, h: 2.15, l: 5.4, c: 0x38bdf8 },
+        { x: -3.45, z: 3.2, w: 1.72, h: 1.4, l: 3.9, c: 0x3b82f6 },
+        { x: 0.0, z: -11.4, w: 1.78, h: 1.42, l: 4.0, c: 0x00f0ff }
       ];
+      var detMeshes = [];
+      detVehicles.forEach(function (v) {
+        var dg = new THREE.Group();
+        var inner = new THREE.Mesh(
+          new THREE.BoxGeometry(v.w * 0.88, v.h * 0.72, v.l * 0.88),
+          new THREE.MeshStandardMaterial({ color: 0x0f1c36, metalness: 0.65, roughness: 0.28, transparent: true, opacity: 0.82 })
+        );
+        inner.position.y = v.h * 0.38;
+        var bbox = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(v.w, v.h, v.l)),
+          new THREE.LineBasicMaterial({ color: v.c, transparent: true, opacity: 0.92 })
+        );
+        bbox.position.y = v.h * 0.5;
+        dg.add(inner, bbox);
+        dg.position.set(v.x, 0, v.z);
+        dg.userData.baseZ = v.z;
+        occGroup.add(dg);
+        detMeshes.push(dg);
+      });
 
-      var f0 = [], f1 = [], f2 = [];
-      for (var i = 0; i < COUNT; i++) {
-        voxels.setColorAt(i, palette[(i * 7) % palette.length]);
-
-        /* Formation 0: 10-Frame 3D Semantic Occupancy Corridor */
-        var col = i % 12;
-        var row = Math.floor(i / 12) % 7;
-        var stack = Math.floor(i / 84);
-        var gx = (col - 5.5) * 1.12;
-        var gz = (row - 3.0) * 1.25;
-        var lane = Math.abs(gx + gz * 0.48) < 1.8;
-        var hb = lane ? 0.24 : (0.58 + ((col * 3 + row * 5) % 4) * 0.62);
-        f0.push({ x: gx, y: -2.8 + stack * 0.92 + hb * 0.5, z: gz, sx: 0.8, sy: hb, sz: 0.8, ry: 0 });
-
-        /* Formation 1: 3 Stacked Multimodal Reasoning Fact Strata */
-        var layer = i % 3;
-        var sub = Math.floor(i / 3);
-        var lx = (sub % 8) - 3.5;
-        var lz = Math.floor(sub / 8) - 3.0;
-        f1.push({ x: lx * 1.15, y: (layer - 1) * 2.3, z: lz * 1.15, sx: 0.85, sy: 0.24, sz: 0.85, ry: layer * 0.25 });
-
-        /* Formation 2: 3 Inclined RSI Orbital Rings */
-        var ring = i % 3;
-        var ang = (Math.floor(i / 3) / (COUNT / 3)) * Math.PI * 2;
-        var rad = 3.2 + ring * 1.35;
-        var tilt = ring === 0 ? 0.52 : (ring === 1 ? -0.58 : 0.16);
-        f2.push({
-          x: Math.cos(ang) * rad,
-          y: Math.sin(ang) * Math.sin(tilt) * rad,
-          z: Math.sin(ang) * Math.cos(tilt) * rad,
-          sx: 0.44, sy: 0.44, sz: 0.44, ry: -ang
-        });
-      }
-      if (voxels.instanceColor) voxels.instanceColor.needsUpdate = true;
-
-      /* Neural filament lattice (shown brightly in Act 02) */
-      var edgePts = [];
-      for (var ei = 0; ei < 84; ei++) {
-        var a = f1[(ei * 3) % COUNT];
-        var b = f1[(ei * 3 + 1) % COUNT];
-        var c = f1[(ei * 3 + 2) % COUNT];
-        edgePts.push(a.x, a.y, a.z, b.x, b.y, b.z, b.x, b.y, b.z, c.x, c.y, c.z);
-      }
-      var edgeGeo = new THREE.BufferGeometry();
-      edgeGeo.setAttribute("position", new THREE.Float32BufferAttribute(edgePts, 3));
-      var edgeMat = new THREE.LineBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0.0 });
-      var neuralEdges = new THREE.LineSegments(edgeGeo, edgeMat);
-      universe.add(neuralEdges);
-
+      /* Low-profile Curb Semantic Occupancy Voxels (sparse, authentic BEV/Occ) */
+      var VCOUNT = 64;
+      var vMesh = new THREE.InstancedMesh(
+        new THREE.BoxGeometry(0.68, 0.55, 0.68),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.35, roughness: 0.28, transparent: true, opacity: 0.82 }),
+        VCOUNT
+      );
+      var occColors = [new THREE.Color(0x0052d9), new THREE.Color(0x1a73ff), new THREE.Color(0x00d4ff), new THREE.Color(0x475569)];
       var dummy = new THREE.Object3D();
-      var smooth = function (t) { return t * t * (3 - 2 * t); };
-      var lerp = function (a, b, t) { return a + (b - a) * t; };
+      var sfcPts = [];
+      for (var vi = 0; vi < VCOUNT; vi++) {
+        var side = vi < 32 ? -1 : 1;
+        var local = vi % 32;
+        var row = Math.floor(local / 2);
+        var col = local % 2;
+        var vx = side * (6.2 + col * 0.95);
+        var vz = (row - 7.5) * 1.15;
+        var vh = 0.55 + ((vi * 5) % 4) * 0.52;
+        dummy.position.set(vx, vh * 0.28, vz);
+        dummy.scale.set(1, vh, 1);
+        dummy.updateMatrix();
+        vMesh.setMatrixAt(vi, dummy.matrix);
+        vMesh.setColorAt(vi, occColors[vi % occColors.length]);
+        if (side === -1 && local < 16) {
+          sfcPts.push(new THREE.Vector3(vx + (local % 2 ? 0.5 : -0.5), vh * 0.6 + 0.15, vz));
+        }
+      }
+      if (vMesh.instanceColor) vMesh.instanceColor.needsUpdate = true;
+      occGroup.add(vMesh);
+
+      /* Hilbert / Z-Order Space-Filling Curve Path Ribbon */
+      var sfcCurve = new THREE.CatmullRomCurve3(sfcPts);
+      var sfcRibbon = new THREE.Mesh(
+        new THREE.TubeGeometry(sfcCurve, 64, 0.055, 6, false),
+        new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.92 })
+      );
+      occGroup.add(sfcRibbon);
+
+      /* ========== GROUP B: CGI 2025 -> BYTEDANCE RAG -> ACL 2026 PIPELINE ========== */
+      var mmGroup = new THREE.Group();
+      scene.add(mmGroup);
+
+      /* Layer 1: Real photo texture (shuttlecock.jpg) with detection bounding box overlay */
+      var imgCanvas = d.createElement("canvas");
+      imgCanvas.width = 640; imgCanvas.height = 420;
+      var ictx = imgCanvas.getContext("2d");
+      var drawVisionOverlay = function (imgEl) {
+        ictx.fillStyle = "#081226";
+        ictx.fillRect(0, 0, 640, 420);
+        if (imgEl) {
+          ictx.drawImage(imgEl, 0, 0, 640, 420);
+        }
+        ictx.fillStyle = "rgba(4, 9, 20, 0.72)";
+        ictx.fillRect(0, 0, 640, 42);
+        ictx.fillStyle = "#38bdf8";
+        ictx.font = "600 18px ui-monospace, Menlo, monospace";
+        ictx.fillText("CGI 2025 · VISUAL INPUT FRAME (681 IMGS)", 18, 27);
+        /* Crisp detection bounding box on shuttlecock */
+        ictx.strokeStyle = "#00f0ff";
+        ictx.lineWidth = 3;
+        ictx.strokeRect(218, 92, 165, 160);
+        ictx.fillStyle = "#0071e3";
+        ictx.fillRect(218, 64, 210, 28);
+        ictx.fillStyle = "#ffffff";
+        ictx.font = "600 15px ui-monospace, Menlo, monospace";
+        ictx.fillText("SHUTTLECOCK +6.0 mAP", 226, 83);
+      };
+      drawVisionOverlay(null);
+      var imgTex = new THREE.CanvasTexture(imgCanvas);
+      var loaderImg = new Image();
+      loaderImg.onload = function () { drawVisionOverlay(loaderImg); imgTex.needsUpdate = true; };
+      loaderImg.src = "/assets/img/shuttlecock.jpg";
+      var plane1 = makeMonitorPanel(THREE, 4.1, 2.68, imgTex, 0x00d4ff);
+      plane1.position.set(-1.3, 0.95, -2.5);
+      plane1.rotation.y = -0.18;
+      mmGroup.add(plane1);
+
+      /* Layer 2: Structured Fact Extraction & Hybrid RAG 1024-D */
+      var ragTex = makeHudTexture(640, 420, function (ctx, w, h) {
+        ctx.fillStyle = "#071022";
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.25)";
+        ctx.lineWidth = 2;
+        roundRect(ctx, 18, 18, w - 36, h - 36, 14);
+        ctx.stroke();
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "600 18px ui-monospace, Menlo, monospace";
+        ctx.fillText("BYTEDANCE RAG · FACT EXTRACTION", 36, 56);
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "700 28px -apple-system, sans-serif";
+        ctx.fillText("Object · Attr · Relation Graph", 36, 102);
+        var chips = ["1024-D Dense", "BM25 Lexical", "Top-3 Rerank", "Intent Router", "50+ Pages"];
+        var cx = 36, cy = 138;
+        chips.forEach(function (label, idx) {
+          ctx.fillStyle = idx < 2 ? "rgba(0, 113, 227, 0.35)" : "rgba(56, 189, 248, 0.14)";
+          roundRect(ctx, cx, cy, 172, 46, 10);
+          ctx.fill();
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = "#e0f2fe";
+          ctx.font = "600 16px ui-monospace, Menlo, monospace";
+          ctx.fillText(label, cx + 18, cy + 29);
+          cx += 188;
+          if (cx > 440) { cx = 36; cy += 66; }
+        });
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "500 16px ui-monospace, Menlo, monospace";
+        ctx.fillText("EXTRACT  ->  VECTOR + BM25  ->  GROUNDED EVIDENCE", 36, 360);
+      });
+      var plane2 = makeMonitorPanel(THREE, 4.1, 2.68, ragTex, 0x2563eb);
+      plane2.position.set(0.65, 0.1, 0.0);
+      plane2.rotation.y = -0.18;
+      mmGroup.add(plane2);
+
+      /* Layer 3: ACL 2026 Deterministic Logic Gate */
+      var aclTex = makeHudTexture(640, 420, function (ctx, w, h) {
+        ctx.fillStyle = "#061124";
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "rgba(0, 82, 217, 0.25)";
+        roundRect(ctx, 32, 110, 576, 110, 16);
+        ctx.fill();
+        ctx.strokeStyle = "#00f0ff";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.fillStyle = "#00e5ff";
+        ctx.font = "600 18px ui-monospace, Menlo, monospace";
+        ctx.fillText("ACL 2026 · DETERMINISTIC PROGRAM", 36, 56);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 34px ui-monospace, Menlo, monospace";
+        ctx.fillText("AND  /  OR  /  NOT", 126, 176);
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "700 26px ui-monospace, Menlo, monospace";
+        ctx.fillText("BLINK NET +16", 38, 282);
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "600 20px ui-monospace, Menlo, monospace";
+        ctx.fillText("Repaired 61 · Broken 45", 38, 324);
+        ctx.fillStyle = "#38bdf8";
+        ctx.fillText("0 False Edits (Dev 50 / Coord 97)", 38, 362);
+      });
+      var plane3 = makeMonitorPanel(THREE, 4.1, 2.68, aclTex, 0x00f0ff);
+      plane3.position.set(2.6, -0.75, 2.5);
+      plane3.rotation.y = -0.18;
+      mmGroup.add(plane3);
+
+      /* Glowing laser ray connectors shooting cleanly between staggered Planes 1 -> 2 -> 3 */
+      var rayPts = [
+        -1.3, 0.95, -2.4,  0.65, 0.1, -0.05,
+        -2.2, 0.1, -2.4,  -0.3, -0.7, -0.05,
+         0.65, 0.1, 0.05,  2.6, -0.75, 2.45,
+         1.6, 0.9, 0.05,   3.5, 0.05, 2.45
+      ];
+      var rayGeo = new THREE.BufferGeometry();
+      rayGeo.setAttribute("position", new THREE.Float32BufferAttribute(rayPts, 3));
+      var rays = new THREE.LineSegments(rayGeo, new THREE.LineBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.78 }));
+      mmGroup.add(rays);
+
+      /* ========== GROUP C: JD JOYCODE RSI + LEXBENCHSERVER + LEX MOLI LOOP ========== */
+      var rsiGroup = new THREE.Group();
+      scene.add(rsiGroup);
+
+      /* Main Hero Browser Frame: LexBenchServer 4,017 Tasks */
+      var lexTex = makeHudTexture(768, 480, function (ctx, w, h) {
+        ctx.fillStyle = "#060d1c";
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "#0f1c36";
+        ctx.fillRect(0, 0, w, 52);
+        ["#ef4444", "#f59e0b", "#22c55e"].forEach(function (c, i) {
+          ctx.fillStyle = c; ctx.beginPath(); ctx.arc(28 + i * 24, 26, 7, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "600 18px ui-monospace, Menlo, monospace";
+        ctx.fillText("lexbench-server · Kestra 10× Scheduler", 118, 32);
+
+        ctx.fillStyle = "#00e5ff";
+        ctx.font = "600 18px ui-monospace, Menlo, monospace";
+        ctx.fillText("BROWSER-AGENT EVALUATION BENCHMARK", 38, 102);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 58px -apple-system, sans-serif";
+        ctx.fillText("4,017 Tasks", 38, 174);
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "600 22px ui-monospace, Menlo, monospace";
+        ctx.fillText("3 Tiers · 98.7% Acc · 32m → 1.8m", 38, 218);
+
+        var agents = ["Lex moli 25.2k★", "Agent-TARS", "browser-use", "skyvern"];
+        agents.forEach(function (name, idx) {
+          var ax = 38 + (idx % 2) * 352;
+          var ay = 266 + Math.floor(idx / 2) * 86;
+          ctx.fillStyle = idx === 0 ? "rgba(0, 113, 227, 0.36)" : "rgba(255, 255, 255, 0.06)";
+          roundRect(ctx, ax, ay, 332, 66, 12);
+          ctx.fill();
+          ctx.strokeStyle = idx === 0 ? "#00f0ff" : "rgba(148, 197, 255, 0.3)";
+          ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "600 22px ui-monospace, Menlo, monospace";
+          ctx.fillText(name, ax + 24, ay + 41);
+        });
+      });
+      var lexMon = makeMonitorPanel(THREE, 4.3, 2.68, lexTex, 0x00f0ff);
+      lexMon.position.set(0.2, 0.4, 0.35);
+      rsiGroup.add(lexMon);
+
+      /* Left Companion Monitor: JD JoyCode Skill Self-Evolution (RSI) */
+      var rsiTex = makeHudTexture(512, 320, function (ctx, w, h) {
+        ctx.fillStyle = "#08142b"; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "#38bdf8"; ctx.font = "600 16px ui-monospace, Menlo, monospace";
+        ctx.fillText("JD.COM · JOYCODE", 28, 46);
+        ctx.fillStyle = "#ffffff"; ctx.font = "700 32px -apple-system, sans-serif";
+        ctx.fillText("Skill Self-Evolution", 28, 98);
+        ctx.fillStyle = "#94a3b8"; ctx.font = "500 18px ui-monospace, Menlo, monospace";
+        ctx.fillText("Trajectory  →  Skill Patch", 28, 162);
+        ctx.fillText("Verification → RSI Loop", 28, 200);
+        ctx.fillStyle = "rgba(0, 212, 255, 0.16)";
+        roundRect(ctx, 28, 234, 456, 52, 10); ctx.fill();
+        ctx.fillStyle = "#00f0ff"; ctx.font = "700 19px ui-monospace, Menlo, monospace";
+        ctx.fillText("RECURSIVE SELF-IMPROVEMENT", 76, 267);
+      });
+      var rsiMon = makeMonitorPanel(THREE, 2.95, 1.84, rsiTex, 0x2563eb);
+      rsiMon.position.set(-3.75, -0.45, -1.1);
+      rsiMon.rotation.y = 0.36;
+      rsiGroup.add(rsiMon);
+
+      /* Right Companion Monitor: Auto-Model Routing & Training */
+      var autoTex = makeHudTexture(512, 320, function (ctx, w, h) {
+        ctx.fillStyle = "#08142b"; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "#00e5ff"; ctx.font = "600 16px ui-monospace, Menlo, monospace";
+        ctx.fillText("JD.COM · JOYCODE", 28, 46);
+        ctx.fillStyle = "#ffffff"; ctx.font = "700 32px -apple-system, sans-serif";
+        ctx.fillText("Auto-Model Router", 28, 98);
+        ctx.fillStyle = "#94a3b8"; ctx.font = "500 18px ui-monospace, Menlo, monospace";
+        ctx.fillText("Decision Policy Strategy", 28, 162);
+        ctx.fillText("Auto-Model Training Pipe", 28, 200);
+        ctx.fillStyle = "rgba(37, 99, 235, 0.25)";
+        roundRect(ctx, 28, 234, 456, 52, 10); ctx.fill();
+        ctx.fillStyle = "#93c5fd"; ctx.font = "700 19px ui-monospace, Menlo, monospace";
+        ctx.fillText("ADAPTIVE DISPATCH CORE", 96, 267);
+      });
+      var autoMon = makeMonitorPanel(THREE, 2.95, 1.84, autoTex, 0x38bdf8);
+      autoMon.position.set(4.15, -0.45, -1.1);
+      autoMon.rotation.y = -0.36;
+      rsiGroup.add(autoMon);
+
+      /* Closed-Loop RSI Feedback Tube routed cleanly OUTSIDE & BEHIND monitors (zero text overlap!) */
+      var loopCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-3.8, -1.65, -1.3),
+        new THREE.Vector3(0.2, -1.85, -0.45),
+        new THREE.Vector3(4.2, -1.65, -1.3),
+        new THREE.Vector3(4.5, 1.05, -1.5),
+        new THREE.Vector3(0.2, 2.25, -1.2),
+        new THREE.Vector3(-4.1, 1.05, -1.5)
+      ], true);
+      var loopTube = new THREE.Mesh(
+        new THREE.TubeGeometry(loopCurve, 96, 0.045, 8, true),
+        new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0.7 })
+      );
+      rsiGroup.add(loopTube);
+
+      var packets = [];
+      for (var pk = 0; pk < 6; pk++) {
+        var pkt = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.14, 0),
+          new THREE.MeshBasicMaterial({ color: 0x00f0ff })
+        );
+        rsiGroup.add(pkt);
+        packets.push({ mesh: pkt, offset: pk / 6 });
+      }
+
+      /* ========== 3D-PROJECTED SEMANTIC CALLOUT PINS ========== */
+      var pinDefs = [
+        { id: "p-ego", group: occGroup, local: new THREE.Vector3(0, 2.05, 0.1), text: "EGO // STCOcc 10-FRAME", act: [0], cls: "" },
+        { id: "p-bbox", group: occGroup, local: new THREE.Vector3(3.45, 2.15, -2.2), text: "3D BBOX // 25-CLASS GT", act: [0], cls: "amber" },
+        { id: "p-sfc", group: occGroup, local: new THREE.Vector3(-6.2, 1.9, 0.8), text: "SFC // HILBERT · Z-ORDER", act: [0], cls: "" },
+        { id: "p-img", group: mmGroup, local: new THREE.Vector3(-1.3, 2.55, -2.5), text: "CGI 2025 // INPUT FRAME", act: [1], cls: "" },
+        { id: "p-rag", group: mmGroup, local: new THREE.Vector3(0.65, 1.72, 0.0), text: "BYTEDANCE // 1024-D + BM25", act: [1], cls: "amber" },
+        { id: "p-acl", group: mmGroup, local: new THREE.Vector3(2.6, 0.86, 2.5), text: "ACL 2026 // AND · OR · NOT", act: [1], cls: "" },
+        { id: "p-lex", group: rsiGroup, local: new THREE.Vector3(0.2, 2.05, 0.35), text: "LEXBENCH // 4,017 TASKS", act: [2], cls: "" },
+        { id: "p-rsi", group: rsiGroup, local: new THREE.Vector3(-3.75, 0.82, -1.1), text: "JOYCODE // SKILL RSI", act: [2], cls: "amber" },
+        { id: "p-auto", group: rsiGroup, local: new THREE.Vector3(4.15, 0.82, -1.1), text: "AUTO-MODEL // ROUTER", act: [2], cls: "" }
+      ];
+      var pinEls = pinDefs.map(function (pd) {
+        var el = d.createElement("span");
+        el.className = "w-pin" + (pd.cls ? " " + pd.cls : "");
+        el.textContent = pd.text;
+        if (labelsRoot) labelsRoot.appendChild(el);
+        return el;
+      });
+      var projVec = new THREE.Vector3();
 
       var resize = function () {
         var w = Math.max(1, window.innerWidth);
         var h = Math.max(1, window.innerHeight);
         renderer.setSize(w, h, false);
-        camera.fov = w < 720 ? 58 : 44;
+        camera.fov = w < 720 ? 54 : 42;
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
       };
@@ -481,146 +690,149 @@
           isLight = light;
           fogColor.setHex(light ? 0xf3f6fb : 0x03060d);
           scene.fog.color.copy(fogColor);
-          terrainUniforms.uLightMode.value = light ? 1.0 : 0.0;
-          terrainMat.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
-          terrainMat.needsUpdate = true;
-          pMat.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
-          pMat.needsUpdate = true;
-          coreInnerMat.color.setHex(light ? 0x0a2e7a : 0x051430);
-          coreInnerMat.emissive.setHex(light ? 0x0052d9 : 0x0077ff);
-          coreInnerWire.material.color.setHex(light ? 0x0284c7 : 0x00f0ff);
-          coreCage.material.color.setHex(light ? 0x0052d9 : 0x38bdf8);
-          fresnelUniforms.uColor1.value.setHex(0x0052d9);
-          fresnelUniforms.uColor2.value.setHex(light ? 0x0284c7 : 0x00f0ff);
-          keyLight.intensity = light ? 1.4 : 1.9;
+          roadUniforms.uLight.value = light ? 1.0 : 0.0;
+          roadMat.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+          roadMat.needsUpdate = true;
+          pMat.color.setHex(light ? 0x0284c7 : 0x38bdf8);
+          pMat.opacity = light ? 0.25 : 0.48;
+          sun.intensity = light ? 1.35 : 1.75;
         }
       };
 
-      var lastHudTick = 0;
-      var camCur = { x: 0, y: 2.6, z: 11.6, lx: window.innerWidth >= 980 ? -3.4 : 0, ly: -0.15, sw: 0, vs: 0.01, cs: 1.18 };
+      var camCur = { x: 8.6, y: 4.5, z: 10.6, lx: window.innerWidth >= 980 ? -2.8 : 0, ly: 0.4 };
       var firstFrame = true;
+      var lastHudTick = 0;
+      var smooth = function (t) { return t * t * (3 - 2 * t); };
+      var lerp = function (a, b, t) { return a + (b - a) * t; };
 
       var render = function (ms) {
         var t = ms * 0.001;
         state.smx += (state.mx - state.smx) * 0.06;
         state.smy += (state.my - state.smy) * 0.06;
 
-        var sp = Math.max(0, Math.min(1, state.storyProg));
         var pp = state.pageProg;
+        var sp = Math.max(0, Math.min(1, state.storyProg));
+        var heroZone = pp < 0.095;
+        var storyZone = state.inStory > 0.5;
+        var activeStage = storyZone ? state.act : (heroZone ? 0 : 3);
+        var contentDim = pp > 0.34 ? lerp(1.0, isLight ? 0.32 : 0.42, smooth(Math.min(1, (pp - 0.34) / 0.16))) : 1.0;
 
-        /* Fade background subtly once user scrolls past pinned 3D story into reading panels */
-        var contentDim = pp > 0.34 ? lerp(1.0, isLight ? 0.36 : 0.48, smooth(Math.min(1, (pp - 0.34) / 0.18))) : 1.0;
+        roadUniforms.uTime.value = reduced ? 1.4 : t;
+        roadUniforms.uDim.value = contentDim * (activeStage === 1 || activeStage === 2 ? 0.28 : 1.0);
 
-        terrainUniforms.uTime.value = reduced ? 1.2 : t;
-        terrainUniforms.uDim.value = contentDim * (isLight ? 0.65 : 1.0);
-        fresnelUniforms.uTime.value = reduced ? 0.5 : t;
-        fresnelUniforms.uDim.value = contentDim * (isLight ? 0.72 : 1.0);
-        pointUniforms.uTime.value = reduced ? 0.8 : t;
-        pointUniforms.uDim.value = contentDim * (isLight ? 0.25 : 0.9);
+        /* Animate Ego Vehicle LiDAR + Surrounding traffic + RSI packets */
+        if (!reduced) {
+          lidarRig.rotation.y = t * 1.45;
+          detMeshes.forEach(function (dg, idx) {
+            dg.position.z = dg.userData.baseZ + Math.sin(t * 0.65 + idx * 1.1) * 0.6;
+          });
+          packets.forEach(function (pk) {
+            var u = (t * 0.18 + pk.offset) % 1;
+            loopCurve.getPointAt(u, pk.mesh.position);
+            pk.mesh.rotation.y = t * 2.5;
+          });
+          bgPoints.rotation.y = t * 0.015;
+        }
 
-        /* Blend voxel formations: 0 -> 1 -> 2 */
-        var isFirst = sp < 0.5;
-        var morphT = isFirst ? smooth(sp / 0.5) : smooth((sp - 0.5) / 0.5);
-        var A = isFirst ? f0 : f1;
-        var B = isFirst ? f1 : f2;
+        /* Show active domain construct smoothly */
+        var targetOcc = (activeStage === 0 || activeStage === 3) ? 1.0 : 0.01;
+        var targetMm = activeStage === 1 ? 1.0 : 0.01;
+        var targetRsi = activeStage === 2 ? 1.0 : 0.01;
+        var blend = (firstFrame || reduced) ? 1.0 : 0.08;
 
-        /* Emphasize core in Hero & Act 03; emphasize voxels inside pinned story */
-        var heroFactor = 1.0 - smooth(Math.min(1, pp / 0.09));
-        var targetSW = state.inStory;
-        var targetCS = lerp(0.88, 1.18, heroFactor) * (targetSW > 0.2 ? lerp(0.16, 1.08, smooth(Math.max(0, (sp - 0.42) / 0.45))) : 1.0);
-        var targetVS = targetSW > 0.2 ? 1.0 : lerp(0.01, 0.32, 1.0 - heroFactor);
+        occGroup.scale.setScalar(lerp(occGroup.scale.x, targetOcc, blend));
+        occGroup.visible = occGroup.scale.x > 0.03;
+        mmGroup.scale.setScalar(lerp(mmGroup.scale.x, targetMm, blend));
+        mmGroup.visible = mmGroup.scale.x > 0.03;
+        rsiGroup.scale.setScalar(lerp(rsiGroup.scale.x, targetRsi, blend));
+        rsiGroup.visible = rsiGroup.scale.x > 0.03;
 
-        /* Cinematic Camera Targets */
+        /* Camera choreography per domain construct */
         var wideDesk = window.innerWidth >= 980;
         var tx, ty, tz, tlx, tly;
 
-        if (targetSW > 0.2) {
-          if (isFirst) {
-            tx = lerp(9.8, -6.5, morphT);
-            ty = lerp(5.4, 2.8, morphT);
-            tz = lerp(11.6, 10.6, morphT);
+        if (activeStage === 0) {
+          if (storyZone) {
+            var p0 = Math.min(1, sp / 0.34);
+            tx = lerp(9.2, 6.6, p0);
+            ty = lerp(4.8, 3.4, p0);
+            tz = lerp(11.4, 8.6, p0);
+            tlx = wideDesk ? -3.1 : 0;
+            tly = wideDesk ? 0.4 : -0.35;
           } else {
-            tx = lerp(-6.5, 2.8, morphT);
-            ty = lerp(2.8, 4.4, morphT);
-            tz = lerp(10.6, 11.4, morphT);
+            tx = 9.0 + Math.sin(t * 0.25) * 0.45;
+            ty = 4.6;
+            tz = wideDesk ? 12.2 : 14.5;
+            tlx = wideDesk ? -4.4 : 0;
+            tly = wideDesk ? 0.4 : 0.2;
           }
-          tlx = wideDesk ? -2.2 : 0;
-          tly = wideDesk ? 0.0 : -0.9;
-        } else if (heroFactor > 0.25) {
-          tx = Math.sin(t * 0.25) * 0.6;
-          ty = 2.6;
-          tz = wideDesk ? 11.6 : 15.2;
-          tlx = wideDesk ? -3.4 : 0;
-          tly = wideDesk ? -0.15 : 0.4;
+        } else if (activeStage === 1) {
+          var p1 = Math.max(0, Math.min(1, (sp - 0.34) / 0.35));
+          tx = lerp(3.4, 0.8, p1);
+          ty = lerp(2.2, 1.4, p1);
+          tz = lerp(15.8, 14.8, p1);
+          tlx = wideDesk ? -2.1 : 0;
+          tly = 0.05;
+        } else if (activeStage === 2) {
+          var p2 = Math.max(0, Math.min(1, (sp - 0.69) / 0.31));
+          tx = lerp(1.4, -0.8, p2);
+          ty = lerp(2.0, 1.5, p2);
+          tz = lerp(16.2, 15.2, p2);
+          tlx = wideDesk ? -2.6 : 0;
+          tly = 0.0;
         } else {
-          var orb = pp * Math.PI * 1.45;
-          tx = Math.sin(orb) * 14.5;
-          ty = 5.2 + Math.cos(orb * 0.8) * 1.8;
-          tz = Math.cos(orb) * 14.5;
-          tlx = 0;
-          tly = -0.8;
+          /* Calm receding road perspective behind reading cards */
+          var orb = pp * Math.PI * 0.9;
+          tx = Math.sin(orb) * 14.0;
+          ty = 6.2;
+          tz = Math.cos(orb) * 14.0;
+          tlx = 0; tly = 0.0;
         }
 
-        var easeAmt = (firstFrame || reduced) ? 1.0 : 0.085;
-        camCur.x += (tx - camCur.x) * easeAmt;
-        camCur.y += (ty - camCur.y) * easeAmt;
-        camCur.z += (tz - camCur.z) * easeAmt;
-        camCur.lx += (tlx - camCur.lx) * easeAmt;
-        camCur.ly += (tly - camCur.ly) * easeAmt;
-        camCur.sw += (targetSW - camCur.sw) * easeAmt;
-        camCur.vs += (targetVS - camCur.vs) * easeAmt;
-        camCur.cs += (targetCS - camCur.cs) * easeAmt;
+        camCur.x += (tx - camCur.x) * blend;
+        camCur.y += (ty - camCur.y) * blend;
+        camCur.z += (tz - camCur.z) * blend;
+        camCur.lx += (tlx - camCur.lx) * blend;
+        camCur.ly += (tly - camCur.ly) * blend;
         firstFrame = false;
 
-        for (var i = 0; i < COUNT; i++) {
-          var a = A[i], b = B[i];
-          var bob = reduced ? 0 : Math.sin(t * 1.15 + i * 0.14) * 0.08;
-          dummy.position.set(lerp(a.x, b.x, morphT), lerp(a.y, b.y, morphT) + bob, lerp(a.z, b.z, morphT));
-          dummy.scale.set(
-            lerp(a.sx, b.sx, morphT) * camCur.vs,
-            lerp(a.sy, b.sy, morphT) * camCur.vs,
-            lerp(a.sz, b.sz, morphT) * camCur.vs
-          );
-          dummy.rotation.set(0, lerp(a.ry, b.ry, morphT) + (sp > 0.5 && !reduced ? t * 0.14 : 0), 0);
-          dummy.updateMatrix();
-          voxels.setMatrixAt(i, dummy.matrix);
-        }
-        voxels.instanceMatrix.needsUpdate = true;
-
-        coreAssembly.scale.setScalar(Math.max(0.01, camCur.cs));
-        egoRibbon.material.opacity = camCur.sw * Math.max(0, 0.78 * (1.0 - sp * 1.8));
-        edgeMat.opacity = camCur.sw * Math.max(0, 0.65 * Math.sin(sp * Math.PI)) * (sp > 0.15 && sp < 0.85 ? 1.0 : 0.0);
-
-        if (!reduced) {
-          coreInner.rotation.y = t * 0.28;
-          coreInnerWire.rotation.y = t * 0.28;
-          coreInnerWire.rotation.x = -t * 0.14;
-          coreCage.rotation.y = -t * 0.16;
-          coreCage.rotation.x = t * 0.08;
-          gimbal1.rotation.z = t * 0.34;
-          gimbal2.rotation.z = -t * 0.22;
-          gimbal3.rotation.y = t * 0.18;
-          pointField.rotation.y = t * 0.018;
-        }
-
         camera.position.set(
-          camCur.x + state.smx * 1.35,
-          camCur.y - state.smy * 0.85,
+          camCur.x + state.smx * 1.15,
+          camCur.y - state.smy * 0.65,
           camCur.z
         );
         camera.lookAt(camCur.lx, camCur.ly, 0);
 
         renderer.render(scene, camera);
 
-        /* Throttle DOM telemetry text updates */
+        /* Project 3D semantic callout pins cleanly on desktop during Hero + Story */
+        var vw = window.innerWidth, vh = window.innerHeight;
+        var showPins = wideDesk && (activeStage < 3);
+        for (var k = 0; k < pinDefs.length; k++) {
+          var pd = pinDefs[k], el = pinEls[k];
+          if (!el) continue;
+          if (!showPins || pd.act.indexOf(activeStage) === -1 || pd.group.scale.x < 0.72) {
+            el.style.opacity = "0";
+            continue;
+          }
+          projVec.copy(pd.local).applyMatrix4(pd.group.matrixWorld).project(camera);
+          if (projVec.z > 1) {
+            el.style.opacity = "0";
+            continue;
+          }
+          var sx = (projVec.x * 0.5 + 0.5) * vw;
+          var sy = (-projVec.y * 0.5 + 0.5) * vh;
+          el.style.transform = "translate3d(" + (sx - 40).toFixed(1) + "px," + (sy - 14).toFixed(1) + "px,0)";
+          el.style.opacity = (storyZone && sx > vw * 0.42 && sx < vw - 155 && sy > 76 && sy < vh - 56) ? "1" : "0";
+        }
+
         if (ms - lastHudTick > 140) {
           lastHudTick = ms;
           if (camCoordEl) {
             camCoordEl.textContent = "CAM [" + camera.position.x.toFixed(1) + ", " + camera.position.y.toFixed(1) + ", " + camera.position.z.toFixed(1) + "]";
           }
           if (modeTagEl) {
-            var mi = targetSW > 0.2 ? (state.act + 1) : 0;
-            modeTagEl.textContent = modeTags[mi];
+            modeTagEl.textContent = modeTags[activeStage] || modeTags[0];
           }
         }
       };
@@ -634,7 +846,7 @@
         requestAnimationFrame(loop);
       }
     } catch (e) {
-      /* Graceful fallback: CSS blueprint grid remains fully visible */
+      /* Graceful fallback to blueprint CSS grid */
     }
   }
 
@@ -642,7 +854,7 @@
     if (worldApi && ev.detail) worldApi.setTheme(!!ev.detail.light);
   });
 
-  /* ---------- 6. GSAP ScrollTrigger Pinned Narrative + Lenis Smooth Scroll ---------- */
+  /* ---------- 7. GSAP ScrollTrigger Pinned Narrative + Lenis Smooth Scroll ---------- */
 
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
@@ -655,8 +867,7 @@
     gsap.ticker.lagSmoothing(0);
     $('a[href^="#"]').forEach(function (a) {
       a.addEventListener("click", function (e) {
-        var id = a.getAttribute("href");
-        var t = d.querySelector(id);
+        var t = d.querySelector(a.getAttribute("href"));
         if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -64, duration: .95 }); }
       });
     });
@@ -705,7 +916,6 @@
     });
   }
 
-  /* Active top-nav chapter highlight */
   var navLinks = $(".hud-nav a");
   $("section").forEach(function (sec) {
     if (!sec.id) return;

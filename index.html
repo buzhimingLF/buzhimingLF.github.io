@@ -120,6 +120,7 @@ d.addEventListener("DOMContentLoaded",function(){
 
 <!-- Persistent full-viewport WebGL 3D universe -->
 <canvas id="world3d" class="world-canvas" aria-hidden="true"></canvas>
+<div id="world-labels" class="world-labels" aria-hidden="true"></div>
 <div class="world-grid-bg" aria-hidden="true"></div>
 <div class="progress-rail" aria-hidden="true"><i id="scroll-prog"></i></div>
 
@@ -210,13 +211,13 @@ d.addEventListener("DOMContentLoaded",function(){
         <span class="corner tl"></span><span class="corner tr"></span>
         <span class="corner bl"></span><span class="corner br"></span>
         <div class="reticle-top">
-          <span>3D WORLD MODEL // ONLINE</span>
-          <span id="hud-cam-coords">CAM [10.4, 5.2, 13.8]</span>
+          <span>EGO // STCOcc 10-FRAME</span>
+          <span id="hud-cam-coords">CAM [0.0, 3.6, 11.2]</span>
         </div>
         <div class="reticle-bottom">
-          <span class="en">Agent &middot; Multimodal &middot; RSI</span>
-          <span class="zh" lang="zh-CN">智能体 &middot; 多模态 &middot; 递归自进化</span>
-          <span id="hud-mode-tag">CORE_SYNC</span>
+          <span class="en">LiDAR &middot; 3D Occupancy &middot; Agent RSI</span>
+          <span class="zh" lang="zh-CN">激光雷达 &middot; 3D 占用 &middot; 自进化 Agent</span>
+          <span id="hud-mode-tag">PERCEPTION_LIVE</span>
         </div>
       </div>
     </div>
@@ -280,7 +281,7 @@ d.addEventListener("DOMContentLoaded",function(){
       <!-- Subtle live 3D visual caption anchoring bottom-right of viewport -->
       <div class="story-readout" aria-hidden="true">
         <span class="readout-line"></span>
-        <span id="story-stage-label">FORMATION // OCCUPANCY_GRID_168</span>
+        <span id="story-stage-label">MOMENTA // EGO_OCCUPANCY_CORRIDOR</span>
       </div>
     </div>
   </div>
