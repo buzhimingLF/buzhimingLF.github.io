@@ -8,11 +8,33 @@
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  /* ---------- 1. UI Controls: ACL Tabs & Tongren Clinical Personas ---------- */
+  /* ---------- 1. UI Controls: ACL Tabs, Tongren Clinical Personas & Gliding Capsules ---------- */
+
+  var gliderUpdaters = [];
+  function attachGlider(container, btnSel) {
+    if (!container) return function () {};
+    var pill = d.createElement("span");
+    pill.className = "slide-bg";
+    pill.setAttribute("aria-hidden", "true");
+    container.insertBefore(pill, container.firstChild);
+    container.classList.add("has-glider");
+    var move = function () {
+      var act = container.querySelector(btnSel + ".active");
+      if (!act || !act.offsetWidth) { pill.style.opacity = "0"; return; }
+      pill.style.width = act.offsetWidth + "px";
+      pill.style.height = act.offsetHeight + "px";
+      pill.style.transform = "translate3d(" + act.offsetLeft + "px," + act.offsetTop + "px,0)";
+      pill.style.opacity = "1";
+    };
+    gliderUpdaters.push(move);
+    requestAnimationFrame(move);
+    return move;
+  }
 
   $("[data-tabs]").forEach(function (box) {
     var btns = $(".tab-btn", box);
     var panes = $(".tab-pane", box);
+    var syncTabGlider = attachGlider(box.querySelector(".tab-bar"), ".tab-btn");
     btns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var key = btn.getAttribute("data-tab");
@@ -20,6 +42,7 @@
         panes.forEach(function (p) {
           p.classList.toggle("active", p.getAttribute("data-pane") === key);
         });
+        syncTabGlider();
       });
     });
   });
@@ -27,10 +50,12 @@
   $("[data-personas]").forEach(function (box) {
     var pills = $(".p-pill", box);
     var readout = box.querySelector(".persona-readout");
+    var syncPersonaGlider = attachGlider(box.querySelector(".persona-pills"), ".p-pill");
     pills.forEach(function (pill) {
       pill.addEventListener("click", function () {
         pills.forEach(function (x) { x.classList.remove("active"); });
         pill.classList.add("active");
+        syncPersonaGlider();
         if (readout) {
           readout.classList.add("swapping");
           setTimeout(function () {
@@ -43,6 +68,79 @@
       });
     });
   });
+
+  var syncAllGliders = function () { gliderUpdaters.forEach(function (fn) { fn(); }); };
+  addEventListener("resize", syncAllGliders);
+  addEventListener("load", syncAllGliders);
+  $(".sw").forEach(function (r) { r.addEventListener("change", function () { setTimeout(syncAllGliders, 20); }); });
+
+  /* ---------- 1b. Aceternity Spotlight on Dark Transformer Showcase ---------- */
+
+  var shell = d.querySelector(".showcase-shell");
+  if (shell && finePointer) {
+    shell.addEventListener("pointermove", function (e) {
+      var r = shell.getBoundingClientRect();
+      shell.style.setProperty("--sx", (((e.clientX - r.left) / r.width) * 100).toFixed(2) + "%");
+      shell.style.setProperty("--sy", (((e.clientY - r.top) / r.height) * 100).toFixed(2) + "%");
+    }, { passive: true });
+  }
+
+  /* ---------- 1c. Animate UI Copy-Email Button (Icon Morph + Feedback) ---------- */
+
+  $("[data-copy]").forEach(function (btn) {
+    var timer = null;
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy") || "";
+      var lbl = btn.querySelector(".copy-lbl");
+      var done = function () {
+        btn.classList.add("copied");
+        if (lbl) {
+          var zhChecked = d.getElementById("l-zh") && d.getElementById("l-zh").checked;
+          lbl.textContent = zhChecked
+            ? (lbl.getAttribute("data-zh-done") || "已复制")
+            : (lbl.getAttribute("data-en-done") || "Copied!");
+        }
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.classList.remove("copied");
+          if (lbl) lbl.textContent = lbl.getAttribute("data-default") || text;
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+      } else {
+        fallbackCopy(text, done);
+      }
+    });
+  });
+
+  function fallbackCopy(text, cb) {
+    var ta = d.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    d.body.appendChild(ta);
+    ta.select();
+    try { d.execCommand("copy"); } catch (_) {}
+    d.body.removeChild(ta);
+    if (cb) cb();
+  }
+
+  /* ---------- 1d. Cult UI Subtle Magnetic Pull on Primary Pills ---------- */
+
+  if (finePointer && !reduced) {
+    $(".pill-solid, .pill-invert").forEach(function (el) {
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        var dx = Math.max(-4, Math.min(4, ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 4));
+        var dy = Math.max(-3.5, Math.min(3.5, ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 3.5));
+        el.style.transform = "translate3d(" + dx.toFixed(2) + "px," + dy.toFixed(2) + "px,0)";
+      }, { passive: true });
+      el.addEventListener("pointerleave", function () { el.style.transform = ""; });
+      el.addEventListener("pointerdown", function () { el.style.transform = "scale(.97)"; });
+      el.addEventListener("pointerup", function () { el.style.transform = ""; });
+    });
+  }
 
   /* ---------- 2. Flicker-Free CSS Reveal ---------- */
 
@@ -312,10 +410,12 @@
     });
     attnCanvas.addEventListener("pointerleave", function () { hoverNode = -1; });
 
+    var syncAttnGlider = attachGlider(d.querySelector(".attn-controls"), ".head-btn");
     $(".head-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
         headIdx = parseInt(btn.getAttribute("data-head"), 10) || 0;
         $(".head-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+        syncAttnGlider();
         drawAttn(performance.now());
       });
     });
@@ -370,6 +470,24 @@
         scrollTrigger: { trigger: "#transformer", start: "top 85%", end: "center center", scrub: 0.6 }
       }
     );
+  }
+
+  /* Aceternity-style Tracing Beam along the Projects stack */
+  var beamStack = d.querySelector("[data-beam]");
+  if (beamStack) {
+    if (reduced) {
+      beamStack.style.setProperty("--beam-p", "1");
+    } else {
+      ScrollTrigger.create({
+        trigger: beamStack,
+        start: "top 72%",
+        end: "bottom 58%",
+        scrub: true,
+        onUpdate: function (self) {
+          beamStack.style.setProperty("--beam-p", self.progress.toFixed(4));
+        }
+      });
+    }
   }
 
   $(".sw").forEach(function (r) { r.addEventListener("change", function () { setTimeout(ScrollTrigger.refresh, 60); }); });
