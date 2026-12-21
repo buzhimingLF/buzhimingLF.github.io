@@ -205,22 +205,8 @@ d.addEventListener("DOMContentLoaded",function(){
       </nav>
     </div>
 
-    <!-- Unobstructed viewport window letting the live 3D Fresnel Core + LiDAR Scan shine -->
-    <div class="hero-viewport-slot" aria-hidden="true">
-      <div class="hud-reticle">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <div class="reticle-top">
-          <span>EGO // STCOcc 10-FRAME</span>
-          <span id="hud-cam-coords">CAM [0.0, 3.6, 11.2]</span>
-        </div>
-        <div class="reticle-bottom">
-          <span class="en">LiDAR &middot; 3D Occupancy &middot; Agent RSI</span>
-          <span class="zh" lang="zh-CN">激光雷达 &middot; 3D 占用 &middot; 自进化 Agent</span>
-          <span id="hud-mode-tag">PERCEPTION_LIVE</span>
-        </div>
-      </div>
-    </div>
+    <!-- Unobstructed viewport space for the 5-layer 3D Multimodal Compute Stack -->
+    <div class="hero-viewport-slot" aria-hidden="true"></div>
   </div>
 </header>
 
@@ -238,7 +224,29 @@ d.addEventListener("DOMContentLoaded",function(){
 
         <div class="story-beats">
           <article class="story-beat active" data-beat="0">
-            <span class="beat-tag">MOMENTA GTP &middot; SPATIAL PERCEPTION</span>
+            <span class="beat-tag">ACL 2026 &amp; BYTEDANCE &middot; MULTIMODAL LLM</span>
+            <h2 class="en">Exploded Multimodal Stack &amp; Hybrid RAG</h2>
+            <h2 class="zh" lang="zh-CN">多模态大模型分层推理与混合 RAG 检索</h2>
+            <p class="en">Tokenizes visual &amp; textual inputs through cross-modal attention into structured fact graphs (1024-D dense + BM25 + rerank), gated by deterministic AND/OR/NOT verification.</p>
+            <p class="zh" lang="zh-CN">将视觉与文本 Token 经跨模态注意力映射到事实图谱（1024 维稠密 + BM25 + 重排），再由确定性 AND/OR/NOT 逻辑门执行忠实纠偏。</p>
+            <div class="beat-specs">
+              <span>BLINK NET +16</span><span>0 FALSE EDITS (DEV)</span><span>1024-D + BM25</span>
+            </div>
+          </article>
+
+          <article class="story-beat" data-beat="1">
+            <span class="beat-tag">JD JOYCODE &amp; LEXBENCH &middot; AGENT DAG &amp; RSI</span>
+            <h2 class="en">Recursive Self-Improvement &amp; Agent Orchestration</h2>
+            <h2 class="zh" lang="zh-CN">AI Agent 编排拓扑与递归自进化闭环</h2>
+            <p class="en">Closed-loop DAG linking Planner, LexBenchServer (4,017 tasks, 10&times; concurrency, Lex moli 25.2k&#9733;), Critic, JoyCode Skill evolution, and Auto-Model routing &amp; training.</p>
+            <p class="zh" lang="zh-CN">构建 Planner → 浏览器执行（LexBench 4017 任务 / Lex moli 25.2k&#9733;）→ Critic → JoyCode Skill 自进化 → Auto 模型路由的闭环 DAG。</p>
+            <div class="beat-specs">
+              <span>4,017 TASKS</span><span>32m &rarr; 1.8m</span><span>25.2k&#9733; MOLI</span>
+            </div>
+          </article>
+
+          <article class="story-beat" data-beat="2">
+            <span class="beat-tag">MOMENTA GTP &middot; 3D SPATIAL PERCEPTION</span>
             <h2 class="en">10-Frame 3D Occupancy &amp; Space-Filling Curves</h2>
             <h2 class="zh" lang="zh-CN">10 帧时序 3D 占用与空间填充曲线</h2>
             <p class="en">Temporal voxel fusion on STCOcc paired with 4 space-filling curve LiDAR tokenizers (16&ndash;4096 patches) and a 25-class 2D BEV / 3D ground-truth pipeline.</p>
@@ -247,41 +255,19 @@ d.addEventListener("DOMContentLoaded",function(){
               <span>10-FRAME STCOcc</span><span>4 SFC CURVES</span><span>25-CLASS GT</span>
             </div>
           </article>
-
-          <article class="story-beat" data-beat="1">
-            <span class="beat-tag">ACL 2026 &amp; BYTEDANCE &middot; REASONING GRAPH</span>
-            <h2 class="en">Visual Fact Decoupling &amp; Hybrid Dense RAG</h2>
-            <h2 class="zh" lang="zh-CN">视觉事实解耦纠偏与混合 RAG 检索</h2>
-            <p class="en">Extracts object, attribute &amp; relation graphs before executing deterministic AND/OR/NOT checks, alongside 50+ page 1024-D dense + BM25 + rerank retrieval.</p>
-            <p class="zh" lang="zh-CN">先抽取视觉对象、属性与关系图谱，再交由确定性逻辑程序执行纠偏；结合 50+ 子页面 1024 维稠密、BM25 与重排路由实现高精检索。</p>
-            <div class="beat-specs">
-              <span>BLINK NET +16</span><span>0 FALSE EDITS (DEV)</span><span>1024-D + BM25</span>
-            </div>
-          </article>
-
-          <article class="story-beat" data-beat="2">
-            <span class="beat-tag">JD JOYCODE &amp; LEXBENCH &middot; AGENT RSI CORE</span>
-            <h2 class="en">Recursive Self-Improvement &amp; Multi-Agent Orchestration</h2>
-            <h2 class="zh" lang="zh-CN">Agent 递归自进化与高并发评测核心</h2>
-            <p class="en">Trajectory-driven JoyCode Skill self-evolution, Auto-Model routing &amp; training pipelines, and LexBenchServer scaling 4,017 browser-agent tasks 10&times; alongside Lex moli (25.2k&#9733;).</p>
-            <p class="zh" lang="zh-CN">基于轨迹反馈驱动 JoyCode Skill 自进化（RSI）、Auto 模型路由决策与训练流水线，依托 LexBenchServer 实现 4017 任务 10 倍并发评测并联动 Lex moli（25.2k&#9733;）。</p>
-            <div class="beat-specs">
-              <span>4,017 TASKS</span><span>32m &rarr; 1.8m</span><span>25.2k&#9733; MOLI</span>
-            </div>
-          </article>
         </div>
 
         <div class="story-tabs" role="tablist" aria-label="3D Chapters">
-          <button type="button" class="story-tab active" data-goto="0"><span>01</span><em class="en">3D Occupancy</em><em class="zh" lang="zh-CN">3D 感知</em></button>
-          <button type="button" class="story-tab" data-goto="1"><span>02</span><em class="en">Fact Graph &amp; RAG</em><em class="zh" lang="zh-CN">事实图谱</em></button>
-          <button type="button" class="story-tab" data-goto="2"><span>03</span><em class="en">RSI Agent Core</em><em class="zh" lang="zh-CN">自进化核心</em></button>
+          <button type="button" class="story-tab active" data-goto="0"><span>01</span><em class="en">Multimodal Stack</em><em class="zh" lang="zh-CN">多模态分层</em></button>
+          <button type="button" class="story-tab" data-goto="1"><span>02</span><em class="en">Agent DAG &amp; RSI</em><em class="zh" lang="zh-CN">Agent 闭环</em></button>
+          <button type="button" class="story-tab" data-goto="2"><span>03</span><em class="en">3D Perception</em><em class="zh" lang="zh-CN">3D 感知</em></button>
         </div>
       </div>
 
       <!-- Subtle live 3D visual caption anchoring bottom-right of viewport -->
       <div class="story-readout" aria-hidden="true">
         <span class="readout-line"></span>
-        <span id="story-stage-label">MOMENTA // EGO_OCCUPANCY_CORRIDOR</span>
+        <span id="story-stage-label">MULTIMODAL // EXPLODED_STACK</span>
       </div>
     </div>
   </div>
